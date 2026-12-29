@@ -1,0 +1,67 @@
+module tasks.`2026-12-25-wh-daily`
+
+task WhDaily {
+  title "Wormhole daily — Conflict round 2"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: CREATIVITY
+    ## Outcome
+    Conflict round 2. Which convincing green test could hide a broken connected fleet? Same evidence: specs/wormhole-ready, 9b99a07a, 4226f7b4 scripts. Simulate a small business owner starting from a blank desktop. Inspect the current evolving implementation and find the smallest UX intervention for a usable first connection.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ9BMG0XBZPXXRKH89QM8RW
+
+    [[Investigate]] Read-only at integrated HEAD 507f188c1. **Claim:** the Fly fleet fixture is the green test that hides a broken fleet, and a small business owner cannot make a first connection. **Strongest observation** [[Observed]]: scripts/wormhole-fly-test.py passes 3/3 offline while the fixture requires the node identity to be a file (wormhole_fly.py:35) and runs `sleep infinity`; provision writes a directory, and the node returns no endpoint and no error when identity is not a directory (bbt-mux/src/wormhole/mod.rs:59-61). An executed probe shows the fixture refuses the directory shape provision produces. Second join [[Observed]]: the Settings row sends `ssh:{host}`, which wormhole/hosts.rs:19-28 refuses for the colon, and nothing in the tree writes `pin` or `machine.json`, so Connect always answers `unknown or duplicate host`. test-node.py runs with Wormhole off and the test-linux filter runs zero Wormhole tests. **Smallest UX intervention** [[Recommended]]: one Pair action on an unpaired Hosts row plus a status line naming the first failing step (reachable → program → node running → identity → paired → key matches → live), with the same step exposed in `ctl app status` and asserted by the fleet test. **Falsifier:** one unattended run from an empty run directory through product commands to a summary listing a remote-only seat. Six actionable checks with broken controls are in the report. [[Unverified]] compile state and Fly row count per app. **Check:** the land log and a 20-machine app. No builds, no repo edits; worktree clean. Remaining available for review.
+
+    ```json
+    {
+      "op_id": "01MAQ9K7PD40939J4X5T31556P",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-daily-conflict-round-2.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Grounded in actual files and executable evidence",
+            "reference": "reports/2026-12-25-wh-daily-conflict-round-2.den"
+          },
+          {
+            "criterion": "Offline fleet test green",
+            "reference": "python3 -B scripts/wormhole-fly-test.py — exit 0, 3 tests"
+          },
+          {
+            "criterion": "Fixture refuses provisioned identity shape",
+            "reference": "temp-dir probe of wormhole_fly.fleet — prints REFUSED, exit 0"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ9BMG0XBZPXXRKH89QM8RW\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDF99R4V24JEWEKR0Q8VCN\"}"
+    created = json"\"2026-12-25T19:03:03.548Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9BJ6CX0Z0WETST3DY6YXC\""
+    number = json"1794292861629074"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9K7PD40939J4X5T31556P\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-25-wh-daily-conflict-round-2.den]]\",\"reported_by\":\"seat:01MAQ9BMG0XBZPXXRKH89QM8RW\",\"summary\":\"[[Investigate]] Read-only at integrated HEAD 507f188c1. **Claim:** the Fly fleet fixture is the green test that hides a broken fleet, and a small business owner cannot make a first connection. **Strongest observation** [[Observed]]: scripts/wormhole-fly-test.py passes 3/3 offline while the fixture requires the node identity to be a file (wormhole_fly.py:35) and runs `sleep infinity`; provision writes a directory, and the node returns no endpoint and no error when identity is not a directory (bbt-mux/src/wormhole/mod.rs:59-61). An executed probe shows the fixture refuses the directory shape provision produces. Second join [[Observed]]: the Settings row sends `ssh:{host}`, which wormhole/hosts.rs:19-28 refuses for the colon, and nothing in the tree writes `pin` or `machine.json`, so Connect always answers `unknown or duplicate host`. test-node.py runs with Wormhole off and the test-linux filter runs zero Wormhole tests. **Smallest UX intervention** [[Recommended]]: one Pair action on an unpaired Hosts row plus a status line naming the first failing step (reachable → program → node running → identity → paired → key matches → live), with the same step exposed in `ctl app status` and asserted by the fleet test. **Falsifier:** one unattended run from an empty run directory through product commands to a summary listing a remote-only seat. Six actionable checks with broken controls are in the report. [[Unverified]] compile state and Fly row count per app. **Check:** the land log and a 20-machine app. No builds, no repo edits; worktree clean. Remaining available for review.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:58.787Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Grounded in actual files and executable evidence\",\"reference\":\"reports/2026-12-25-wh-daily-conflict-round-2.den\"},{\"criterion\":\"Offline fleet test green\",\"reference\":\"python3 -B scripts/wormhole-fly-test.py — exit 0, 3 tests\"},{\"criterion\":\"Fixture refuses provisioned identity shape\",\"reference\":\"temp-dir probe of wormhole_fly.fleet — prints REFUSED, exit 0\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:86627c9df22b5017ca210655a331b20cf5109652b84d056390150cf54cc23b05\",\"frontmatter_digest\":\"sha256:1f380778dd43594d04c7f3fa7f8387fa0c7b49b3737648501bb12de225baa9db\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"hJ/dt+HNPCJ1VPtpReLyt7wEtyGnenWiU/0MloPBzWlKXCvH0BGpRgwxbrivmcnauQG7SiiflvcAt0Dr0WQgDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10730\",\"event\":{\"id\":\"01MAQDFAC7MVZV5PZG27R5WK68\",\"sequence\":10730,\"hash\":\"911369c0d9b99bc2dcabc0cde4692fecb65207bbfd99c9bf4f5cd0cb06c58a40\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

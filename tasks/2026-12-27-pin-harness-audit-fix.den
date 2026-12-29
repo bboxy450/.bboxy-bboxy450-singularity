@@ -1,0 +1,50 @@
+module tasks.`2026-12-27-pin-harness-audit-fix`
+
+task PinHarnessAuditFix {
+  title "Pin the harness at the swarm.audit fix so the next build carries it"
+  verify $ git fetch -q origin main && git ls-tree origin/main crates/bboxy450-harness | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-27: Singularity restarted onto 0.3.20, "continue your work". 0.3.20 pins harness baec72b, one commit before the audit fix 28c7235, so `swarm.audit()` still refuses a solo seat in the running app ([[tasks/2026-12-26-solo-audit-and-canvas-skill]]).
+    Outcome: `main` pins harness 28c7235 so the next build carries the fix.
+    Acceptance: the pin on origin/main is 28c7235; the pin diff is worker.py and its test only. No build, no release.
+
+
+    ## Report from seat:01MASVSV22MYRN5HFXHD412X3F
+
+    main now pins harness 28c7235 (commit 0028f7d18, signed), so the next build carries the swarm.audit fix that 0.3.20 missed by one commit. The pin diff is worker.py and its test only; that test passed before the harness push. No build or release was run, so the running 0.3.20 still refuses the audit from a solo seat.
+
+    ```json
+    {
+      "op_id": "01MAV92J6DRSC9923H3MV56Q6C",
+      "commit": "0028f7d18b507ffb00fd9f0531e2381ceae5f695",
+      "report": null,
+      "verify_result": {
+        "command": "git fetch -q origin main && git ls-tree origin/main crates/bboxy450-harness | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"l6QGh91shQfon9QSvO0scCrXAxt+2uQqg0A1UdXcVqM=\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\"}"
+    closed = json"{\"by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"op_id\":\"01MAV92KS7FZRWH8VQM4YPX3Z1\"}"
+    created = json"\"2026-12-27T08:14:49.471Z\""
+    created_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    delegated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    id = json"\"01MAV923CN9V1XAQ0RMY8VQRCH\""
+    number = json"1794292861629188"
+    report = json"{\"commit\":\"0028f7d18b507ffb00fd9f0531e2381ceae5f695\",\"op_id\":\"01MAV92J6DRSC9923H3MV56Q6C\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"summary\":\"main now pins harness 28c7235 (commit 0028f7d18, signed), so the next build carries the swarm.audit fix that 0.3.20 missed by one commit. The pin diff is worker.py and its test only; that test passed before the harness push. No build or release was run, so the running 0.3.20 still refuses the audit from a solo seat.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T08:15:06.715Z\""
+    updated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    verify_result = json"{\"command\":\"git fetch -q origin main && git ls-tree origin/main crates/bboxy450-harness | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a70ed59fb29576940de57f8801b45e979c46a85d24861d7ffa4a3a7e0a3ad60d\",\"frontmatter_digest\":\"sha256:cb9bebfed1826f3a3895ed03b08fbadf7ff11e99692d786bc3b8605a8e01c089\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"sig\":\"a4n9ne/yVT8hjbrNg+hBaCkPfTAjDi9nkr37eterhrhJI4uEEttQOF7jMl28tJ5S105BBWL6jSiv+OXcY3SxCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11168\",\"event\":{\"id\":\"01MAV92MJHYH0DB52RP10DZPJG\",\"sequence\":11168,\"hash\":\"9e3a5e8c6eb39c5eb3ecd877aae932b71c9ebca99799e26703f553b6cb2eba16\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

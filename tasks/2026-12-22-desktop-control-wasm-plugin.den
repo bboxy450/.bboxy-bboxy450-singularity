@@ -1,0 +1,37 @@
+module tasks.`2026-12-22-desktop-control-wasm-plugin`
+
+task DesktopControlWasmPlugin {
+  title "Desktop control as a WASM plugin, tested in isolation"
+  verify $ cargo nextest run -p bboxy450-plugin-desktop
+  brief """
+    # Desktop control as a WASM plugin
+
+    Outcome: the desktop control logic (look, act, check) runs as a WASM plugin behind a narrow device interface, so it is tested in isolation against a scripted fake screen with nobody at the machine.
+
+    Operator, 2026-12-22, looking at the "A bboxy seat is using this Mac's screen" notice: "this desktop control i also think this should be WASM plugin as well, that way we can test it in isolation!"
+
+    ## Acceptance
+
+    - A design names what moves into the plugin, what stays native as device imports, and what is removed.
+    - The plugin runs against a fake device in a test with no screen, no permission prompt and no operator.
+    - `desktop.local(...)`, `desktop.up(...)` and `desktop.connect(...)` in Python keep their behaviour.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T00:12:16.542Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG3VMY8XXY6PJ1D9JP69F0K\""
+    number = json"1794292861628837"
+    reconciliation = json"[{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"disposition\":\"cancelled\",\"evidence\":[\"specs/desktop-plugin.den\"],\"fresh_accepted\":false,\"kind\":\"historical\",\"op_id\":\"01MAG46CWE2PKJS93G94154GFR\",\"previous_status\":\"claimed\",\"reason\":\"Operator, 2026-12-22: \\\"ok lets keep desktop control as is for now\\\". Design kept as draft spec specs/desktop-plugin.den; nothing built.\"}]"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T00:18:08.787Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:018a2d830dd93a6c688981a97e5f35025e85a4cc7d46d54502ccaf1d03252ddb\",\"frontmatter_digest\":\"sha256:ca5457320ff1d461cfdb4baa460fc66bbde22e24d4fda42cef2ab2d6c28e41ef\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"bH3dXR6rNcslXcmfdQX1RA3lTMOk84YheTDGRWsHMp7PZAt5U55QaCjIzYB5CCjjxfZOv6S3SYXQ3+VHL6VoBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9208\",\"event\":{\"id\":\"01MAG46DBXXPNJ8Z6840XKXGC8\",\"sequence\":9208,\"hash\":\"8e97949ea01e347b4708d283c9df294394f43408506d159f4845b96963b7f0e7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

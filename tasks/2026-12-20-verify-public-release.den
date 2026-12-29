@@ -1,0 +1,30 @@
+module tasks.`2026-12-20-verify-public-release`
+
+task VerifyPublicRelease {
+  title "Verify the public release revision and reader download after authorized publication"
+  verify $ make test-release-verification
+  paths "Makefile", "scripts/verify-release.py", "scripts/test-verify-release.py", "ATTRIBUTION.md"
+  brief """
+    ## Outcome
+    Follow-up to [[tasks/2026-12-20-proposal-watch-14]]. In an isolated Singularity worktree extend the existing Make release workflow with a read-only verification step. No publication, deployment, signing, credential changes or paid calls are authorized by this task.
+    ## Acceptance
+    Capture source SHA and version before build, reject drift before publish. Reuse the signed tag, archive checksum and versioned link in site/site.js. Check public release by exact tag, expected source commit URL in notes and the reader-facing ZIP bytes against the local digest. The distribution repository's main branch is not the source SHA. Bound network waits. Distinguish built, published but unverified, and verified. Allow repeating only the read check after failure. Never retry publishing automatically.
+    ## Verify
+    make test-release-verification
+    Run unattended offline fixtures for correct metadata and download, 404, wrong content with HTTP 200, prior release, same title with stale SHA, changed archive, timeout and source drift. Zero false positives or negatives. Ensure failed verification cannot reissue a publish. Use ordinary repository gates. A live witness belongs to the next separately authorized publication.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-20T21:46:03.561Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAAPPFN5QV77GENSKKT3WZ3G\""
+    number = json"1794292861628498"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T21:46:03.561Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:be00933f49e17fc11a1147bb1ae9dc5a683451d4df13de26886dfe2af17b590f\",\"frontmatter_digest\":\"sha256:7810016e8691b2c829aa77aff3ed005265b969d8b5d2bae23f85d046d5e3c469\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"2MUV8kLdZRShJT87mBqPQtqvoA2oUYnPqBXi3FKhuIBu3fUrPGGavfJuFO5YU/lh70UogDrrFqoE4CJSXSnBBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7291\",\"event\":{\"id\":\"01MAAPPG0EBS9PRKJ1CS5YKDPH\",\"sequence\":7291,\"hash\":\"bc4548c1da2ee11244a8f1523a9d35b278d73597aee6f6f2abf466c111f5c38c\"}}"
+  }
+}

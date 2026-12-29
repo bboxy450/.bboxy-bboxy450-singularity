@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-proposal-watch-96`
+
+task ProposalWatch96 {
+  title "Review Singularity proposal UID 96"
+  verify $ python_execute: verify UID 96 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 96 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 96 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep keyed gains and losses and decline a persona-specific evaluator
+
+    ```json
+    {
+      "op_id": "01MAF3ED9PBTTYVNBQBEW6Q6M9",
+      "commit": null,
+      "report": "[[reports/2026-12-22-proposal-watch-96.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 96 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep keyed gains and losses and decline a persona-specific evaluator",
+            "reference": "reports/2026-12-22-proposal-watch-96.den — Reviewed singularity UID 96 through matching UID 95. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-95.den]]. Repeats UID 69 on retaining losses and UID 83 on retrieval tr"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAF3EG9Q66RRQPSAB53XYMBA\"}"
+    created = json"\"2026-12-22T14:45:17.376Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAF3DF5GGRZHJJN5QBHE5RFT\""
+    number = json"1794292861628759"
+    report = json"{\"commit\":null,\"op_id\":\"01MAF3ED9PBTTYVNBQBEW6Q6M9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-proposal-watch-96.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep keyed gains and losses and decline a persona-specific evaluator\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T14:45:51.697Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 96 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep keyed gains and losses and decline a persona-specific evaluator\",\"reference\":\"reports/2026-12-22-proposal-watch-96.den — Reviewed singularity UID 96 through matching UID 95. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-95.den]]. Repeats UID 69 on retaining losses and UID 83 on retrieval tr\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0e896fe020a31e8ec9cf6097fdbd654bc64cb5498339506ccac079ecfad59efb\",\"frontmatter_digest\":\"sha256:fa759990bc2be531e2746d8ff125560f79bd2317bff8e3aa26bae277c7e21432\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"xN8nYrseaXcA8/86QcVcJ4bXKXqoNLJGYEKNf3KogGA4yY52vNlASih8R5TN78MkE7S7JxasyvpJBOeyeFBkBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8753\",\"event\":{\"id\":\"01MAF3EH1ZP4FKAKTMZWJDT86J\",\"sequence\":8753,\"hash\":\"f92889ac1bb7a29a04d146a3ac231269b7a86067a7b9f901c1c6e2e68d789fd0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

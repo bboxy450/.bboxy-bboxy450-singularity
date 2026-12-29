@@ -1,0 +1,57 @@
+module tasks.`2026-12-22-harness-default-profile-codex`
+
+task HarnessDefaultProfileCodex {
+  title "Set codex as the default bboxy harness profile on this machine"
+  verify $ test "$(cat ~/.bboxy450-harness/default-profile)" = codex
+  brief """
+    ## Outcome
+    ~/.bboxy450-harness/default-profile names codex, so a new harness seat starts on the codex profile.
+
+    ## Acceptance
+    - The file reads `codex`; harness_profiles reports default codex.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFTXKRMYE3KYXEPEGRDKCH3
+
+    default-profile file now reads codex (was claude); harness_profiles reports default codex.
+
+    ```json
+    {
+      "op_id": "01MAFTZSDPCC1KDKP3WSHRM2PS",
+      "commit": null,
+      "report": "[[reports/2026-12-22-harness-default-profile-codex.den]]",
+      "verify_result": {
+        "command": "test \"$(cat ~/.bboxy450-harness/default-profile)\" = codex",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "The file reads `codex`; harness_profiles reports default codex.",
+            "reference": "cat ~/.bboxy450-harness/default-profile -> codex; harness_profiles default=codex"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7uBRMZu82OAEI7PDJ/viHiKLeOPWyqhPyM5/RBGmLIo=\",\"signer\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\"}"
+    closed = json"{\"by\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"op_id\":\"01MAFTZW7MDCZF9HXJNYVJCNQ2\"}"
+    created = json"\"2026-12-22T21:36:39.286Z\""
+    created_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    delegated_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    id = json"\"01MAFTYPFY3E9W7PDXD7QEQ2HZ\""
+    number = json"1794292861628813"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFTZSDPCC1KDKP3WSHRM2PS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-harness-default-profile-codex.den]]\",\"reported_by\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"summary\":\"default-profile file now reads codex (was claude); harness_profiles reports default codex.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T21:37:18.354Z\""
+    updated_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    verify_result = json"{\"command\":\"test \\\"$(cat ~/.bboxy450-harness/default-profile)\\\" = codex\",\"evidence\":[{\"criterion\":\"The file reads `codex`; harness_profiles reports default codex.\",\"reference\":\"cat ~/.bboxy450-harness/default-profile -> codex; harness_profiles default=codex\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:792139b2e90fefdc970692b3820131aaf35c91107fee573371cc8fc53e293a8c\",\"frontmatter_digest\":\"sha256:4c2440f001ab88d7d3fe41eb662faeb16113064f5433284428bd768473b34cd7\",\"signer\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"sig\":\"gmvEVYetDFRXWRyLMC6zgn0SC/epFQ4CqC3ABqoYWSLGVFi7DfYffVNErXffvZn9hpi+NsamVk2Fsq/Ysk8aCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9065\",\"event\":{\"id\":\"01MAFTZX4QRRKY0JHVXGQCFJSH\",\"sequence\":9065,\"hash\":\"388cb49e91f658f4f032e0f9cba212e60a6751af1e0393b95c98ddc147e14ea8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

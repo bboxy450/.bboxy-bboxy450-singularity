@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-26`
+
+task ProposalWatch26 {
+  title "Evaluate Singularity proposal UID 26"
+  verify $ python_execute: verify UID 26 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 26 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 26 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 26. Keep strict parsing and discard a separate JSON grading layer
+
+    ```json
+    {
+      "op_id": "01MABB9MCNMVGTM7VJVB0T54SZ",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-26.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 26 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 26. Keep strict parsing and discard a separate JSON grading layer",
+            "reference": "reports/2026-12-20-proposal-watch-26.den — Read-only singularity inbox 26–1. Matched UID 25 to [[reports/2026-12-20-proposal-watch-25]]. UID 26 addresses grading submissions, distinct from UID 20 replay and UID 21 token ordering.\n\nDiscard a new JSON edit grader a"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABB9Q0224N5CRHCEYKF8H7S\"}"
+    created = json"\"2026-12-21T03:45:17.523Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABB88CC4W3NK172J0Y78JQZ\""
+    number = json"1794292861628525"
+    report = json"{\"commit\":null,\"op_id\":\"01MABB9MCNMVGTM7VJVB0T54SZ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-26.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 26. Keep strict parsing and discard a separate JSON grading layer\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T03:46:05.624Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 26 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 26. Keep strict parsing and discard a separate JSON grading layer\",\"reference\":\"reports/2026-12-20-proposal-watch-26.den — Read-only singularity inbox 26–1. Matched UID 25 to [[reports/2026-12-20-proposal-watch-25]]. UID 26 addresses grading submissions, distinct from UID 20 replay and UID 21 token ordering.\\n\\nDiscard a new JSON edit grader a\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b8e791c18de820736819c4936077124f53adac9192c85eb6139e4ffd66dbec1e\",\"frontmatter_digest\":\"sha256:9f2d468426ef1052df9b4931e7325226ad0f41b770d1d14beea2ba1f16daf8a0\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"cWPY4sQB+RzjR5ZPZDg6zzErASkgLM9Z6k+2W+u6TcgrjN1bbvsX2bHDznXvw3esiQvqOV5MKMcSb/CzTGBADw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7457\",\"event\":{\"id\":\"01MABB9QRXETKEY4N9EP92CS4R\",\"sequence\":7457,\"hash\":\"3a915a6cc584b4cb702ef228800e1eb0d589d6d0d63e42fbf1fee3f877579e32\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

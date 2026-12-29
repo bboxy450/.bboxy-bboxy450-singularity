@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-shell-10`
+
+task Shell10 {
+  title "Turtle play • a turtle that keeps secrets"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — a turtle that keeps secrets. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-10.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZJ80DRV5NZAZG99724T3
+
+    The understudy turns one veil placement into a persistent private reminder and a redacted preview. Keep the recursive wedding joke playable without activation. Only block types reach the prompt. Crossed [[reports/2026-12-23-futures-01.den]] and [[reports/2026-12-23-futures-07.den]]. Proposal only, no implementation or publication.
+
+    ```json
+    {
+      "op_id": "01MAK951R7465CWKCPJQDBFNJ0",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-10.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source context",
+            "reference": "f6ab8084425075082972caeb915842e555e3a308"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZJ80DRV5NZAZG99724T3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9NVQ4NCT76JNR5NM5SFX5\"}"
+    created = json"\"2026-12-24T05:40:36.836Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK91J9KH63XSKX8TDKKMSRW\""
+    number = json"1794292861628959"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK951R7465CWKCPJQDBFNJ0\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-shell-10.den]]\",\"reported_by\":\"seat:01MAJSZJ80DRV5NZAZG99724T3\",\"summary\":\"The understudy turns one veil placement into a persistent private reminder and a redacted preview. Keep the recursive wedding joke playable without activation. Only block types reach the prompt. Crossed [[reports/2026-12-23-futures-01.den]] and [[reports/2026-12-23-futures-07.den]]. Proposal only, no implementation or publication.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:42.403Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source context\",\"reference\":\"f6ab8084425075082972caeb915842e555e3a308\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:974f4a1820e9fafa67ce7a0182356c545002693dbe063f0115a55f03ed4b9aa6\",\"frontmatter_digest\":\"sha256:19a1c30cdfcedceff2e528a92c27a2fdffcb555074b74d96d6a0ae29ad90b0d8\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"nNT1juwEU+uAFvbRfCY/ZcIE/mdeDiwAO5pPAYYLsk4DMo/+BWhGiWpQy3H1yEw0G01sNe3e49b3QOVNVs/cCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10005\",\"event\":{\"id\":\"01MAK9NWXWD30FZT18SWK3PCYM\",\"sequence\":10005,\"hash\":\"b3a3254f0a7657269f824921ff1be92c97daa1a754f1dec585009069b44107d2\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

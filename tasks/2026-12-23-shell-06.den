@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-shell-06`
+
+task Shell06 {
+  title "Turtle play • the strongest argument that a game should never ship an app"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — the strongest argument that a game should never ship an app. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-06.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZ2VE5FMR839YQR1EP3CK
+
+    Never ship an app from the game: a joke needs a place where it doesn't count. A turtle burying Sam's honk is slapstick on the beach; the same move compiled into an agent silently mutes Sam in the real group chat. One deliberate signal (tuck in shell-05, carry in shell-02, knock in shell-11) may show the player's choice but not Sam's consent, and inside a game every signal is also a move. Falsifier: two groups, same cardboard, one told its towers become real agents; if they cheat, sabotage and replay just as much, the argument is dead. Also crossed brain-software. Research essays were read only in part. Untested; no repository source changed.
+
+    ```json
+    {
+      "op_id": "01MAK94XW632JRZ36RP3H562D0",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-06.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "f6ab8084425075082972caeb915842e555e3a308"
+          },
+          {
+            "criterion": "crossed reports",
+            "reference": "reports/2026-12-23-shell-02, shell-05, shell-11, brain-software"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9NDHHGB05QYHJB60F41H8\"}"
+    created = json"\"2026-12-24T05:40:23.937Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK915P1SWQNZ7CGJCSV270W\""
+    number = json"1794292861628955"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK94XW632JRZ36RP3H562D0\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-shell-06.den]]\",\"reported_by\":\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\",\"summary\":\"Never ship an app from the game: a joke needs a place where it doesn't count. A turtle burying Sam's honk is slapstick on the beach; the same move compiled into an agent silently mutes Sam in the real group chat. One deliberate signal (tuck in shell-05, carry in shell-02, knock in shell-11) may show the player's choice but not Sam's consent, and inside a game every signal is also a move. Falsifier: two groups, same cardboard, one told its towers become real agents; if they cheat, sabotage and replay just as much, the argument is dead. Also crossed brain-software. Research essays were read only in part. Untested; no repository source changed.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:27.587Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"f6ab8084425075082972caeb915842e555e3a308\"},{\"criterion\":\"crossed reports\",\"reference\":\"reports/2026-12-23-shell-02, shell-05, shell-11, brain-software\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ddab9a027aafe87c4ad58c2f886d605046bd40ef44c4d440555b6ddd06c80ca5\",\"frontmatter_digest\":\"sha256:bcfcffbe56ab3a477f1d492f878e96c4433cc738e25015504ff112fdc31aa760\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"yGuhvKQO6luTtTv+5Mq83I2ZDlQhIVv8zvFhL9vJHfEfXMCLl1Ztf46YZQoGApHomkpUHx2/oeMhDtiKW3mmBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9989\",\"event\":{\"id\":\"01MAK9NEEFPFVD4DNYGYA39AK9\",\"sequence\":9989,\"hash\":\"4e525372159dd1146f023214f4e2c8993b4a3d2f2b3d9633c9f64efed13f0324\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

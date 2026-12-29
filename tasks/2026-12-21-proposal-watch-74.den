@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-74`
+
+task ProposalWatch74 {
+  title "Review Singularity proposal UID 74"
+  verify $ python_execute: verify UID 74 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 74 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 74 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Decline shared-rank share text until a leaderboard summary exists
+
+    ```json
+    {
+      "op_id": "01MADXNXXQECZH4MSJRYETRSCH",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-74.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 74 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Decline shared-rank share text until a leaderboard summary exists",
+            "reference": "reports/2026-12-21-proposal-watch-74.den — Reviewed singularity UID 74 through matching UID 73. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-73.den]]. Unequal denominators overlap UID 38. Shared statistical ranks"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MADXP0HNPP540EE2RG3QP15Q\"}"
+    created = json"\"2026-12-22T03:45:17.900Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MADXMZSNDWG0T6B6XAXV7FDF\""
+    number = json"1794292861628707"
+    report = json"{\"commit\":null,\"op_id\":\"01MADXNXXQECZH4MSJRYETRSCH\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-74.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Decline shared-rank share text until a leaderboard summary exists\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T03:45:51.884Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 74 against review history and current source\",\"evidence\":[{\"criterion\":\"Decline shared-rank share text until a leaderboard summary exists\",\"reference\":\"reports/2026-12-21-proposal-watch-74.den — Reviewed singularity UID 74 through matching UID 73. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-73.den]]. Unequal denominators overlap UID 38. Shared statistical ranks\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c3ba12b9f21549ddf5b78561b275ef0c73a7ca9cc2d8cae4c61e8c5f153ed8ec\",\"frontmatter_digest\":\"sha256:b42cb9225e848ab74bfe6e2f7083e4f7b0d08e466b8fabe61ecb530b22f0fa15\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"g9cAxW1H879iOEQz299NuzqMZi++uxuI0rlSi9ysENa3kkNHxOpLW0ZF5GeIN/XoTuCIbkFqJHjSQquYQzdkBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8465\",\"event\":{\"id\":\"01MADXP1BY1AX7MBZE4ZVQD2BR\",\"sequence\":8465,\"hash\":\"9d3764478a81e2005f5c9adcdba90289cbdbdf67ddebea01e9d1989753878c9f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

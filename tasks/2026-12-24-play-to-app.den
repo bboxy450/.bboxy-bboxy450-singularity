@@ -1,0 +1,51 @@
+module tasks.`2026-12-24-play-to-app`
+
+task PlayToApp {
+  title "Close Velvet Glitch gaps from play to tested software"
+  verify $ make -C /Users/feral/mydev/bboxy450-velvet-glitch test-formal
+  brief """
+    Outcome — Turn wordless play into usable software with replayable evidence. Scope Velvet Glitch repo. Acceptance — test distinct player policies, actual app, replay, mobile and desktop, publish signed Pages and distinguish measured results from human and market hypotheses.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Night Flight shipped with a playable offline software builder and measured limits
+
+    ```json
+    {
+      "op_id": "01MAMD8VAKTSSCXPGJWZY0TTTD",
+      "commit": null,
+      "report": "[[reports/2026-12-24-play-to-app.den]]",
+      "verify_result": {
+        "command": "make -C /Users/feral/mydev/bboxy450-velvet-glitch test-formal",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Night Flight shipped with a playable offline software builder and measured limits",
+            "reference": "reports/2026-12-24-play-to-app.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAMD9269XAKJ4T8ZJJVJX19Z\"}"
+    created = json"\"2026-12-24T16:05:50.488Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAMCTCR8Z6CP58BX4DCZDD2Z\""
+    number = json"1794292861629005"
+    report = json"{\"commit\":null,\"op_id\":\"01MAMD8VAKTSSCXPGJWZY0TTTD\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-24-play-to-app.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Night Flight shipped with a playable offline software builder and measured limits\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T16:13:55.709Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"make -C /Users/feral/mydev/bboxy450-velvet-glitch test-formal\",\"evidence\":[{\"criterion\":\"Night Flight shipped with a playable offline software builder and measured limits\",\"reference\":\"reports/2026-12-24-play-to-app.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9bf9d459a3622cdfeb616628de3ef262fcf6cc245756dce7485b617d8d3bfafe\",\"frontmatter_digest\":\"sha256:e32b79528cddf63e2d2c1feb2a5902ff3fc68333b2dc0bcca050f2d1b099cf6a\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"QCoH5ZE6Swh7XcPNhfPORJ2qJgTrUBKs72VwGcu9bRAfFoUeKA1a2l+81U80y+iNX7182f3cCXLWSAzsdpdpBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10187\",\"event\":{\"id\":\"01MAMD97DG8AB0SDE1WJ2KQC8N\",\"sequence\":10187,\"hash\":\"fdff69426a330aa70d56e158095260218575ed350e6d7d01a07c0e4bd6e5d54d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

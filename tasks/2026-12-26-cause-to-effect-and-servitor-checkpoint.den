@@ -1,0 +1,31 @@
+module tasks.`2026-12-26-cause-to-effect-and-servitor-checkpoint`
+
+task CauseToEffectAndServitorCheckpoint {
+  title "Carry the cause to the effect, and checkpoint/restore for servitors"
+  verify $ test -s .bboxy/research/blood-browser.md
+  brief """
+    Operator, 2026-12-26: "go implement all recommendations" of [[research/blood-browser.md]]. Reading taken: build recommendations 1 and 2; recommendations 3 (value provenance) and 4 (Blood Browser as an engine) are "do not build" and stay unbuilt.
+
+    Outcome 1, cause to effect: the bus event a tool call produces names the operation that caused it, the id passes through wakes, and one SQL view (`effects`) answers "what did this run change". Reuse `Envelope.cause` and the `calls` table; no new MCP tool.
+
+    Outcome 2, servitor checkpoint: one checkpoint slot per WASM servitor, taken between host calls, refused with a named reason while a host call is pending, voided when the plugin's SQLite revision changes; restore returns the servitor to the saved state. Exposed as Python names, no new MCP tool.
+
+    Acceptance: a test per outcome that fails without the change (broken control); models/coverage updated where lifecycle or persistence changes; signed commits with a Task trailer on origin/main. The verify line is provisional and is amended once the code is read.
+    """
+
+  managed {
+    assignee = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"9FJEiHp43w7Mw9GlOodL9OOPo5ht3EULDLhNuGjb300=\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\"}"
+    created = json"\"2026-12-26T18:17:01.907Z\""
+    created_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    delegated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    id = json"\"01MASS41QJDZJX8N08V49FQBK4\""
+    number = json"1794292861629155"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T18:17:18.412Z\""
+    updated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    provenance = json"{\"digest\":\"sha256:1e5d5bc21deee79587cc111dea27e5191771efcc0c85586396c2c28f0cffdad4\",\"frontmatter_digest\":\"sha256:43a0b745d021ab5ec0ba8d40a11cd3d0aa6e19261e127dda0baa42774c4cdaf9\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\",\"sig\":\"pWTYZpQXUnKsYipRV55x6L4BHqxjmIJoPyI4BFKklJFtfMOCNT1NhMjSO1vN1HV49ZQ2BVFvgUGEnLB9ep3LBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10955\",\"event\":{\"id\":\"01MASS4JFWETZA7F8FS258CQF2\",\"sequence\":10955,\"hash\":\"68627171bdab89a83f0866c759c5b200f5ca1810f10589eae76389f310bb891d\"}}"
+  }
+}

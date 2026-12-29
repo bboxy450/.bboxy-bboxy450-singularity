@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-turtle-prompts`
+
+task TurtlePrompts {
+  title "A fun turtle game that builds real agent software through play"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Design gameplay that composes prompts and generates working agents through block movement. Acceptance — Name the fun, the app, the translation, and how the player rejects a wrong interpretation. Research only. Verify git rev-parse HEAD and inspect competing designs.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Games that compose agents through play
+
+    ```json
+    {
+      "op_id": "01MAK9R5C5JHP7Q0FJR8W26P2B",
+      "commit": null,
+      "report": "[[reports/2026-12-23-turtle-prompts.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Games that compose agents through play",
+            "reference": "reports/2026-12-23-turtle-prompts.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9R99Y38CE29RED9T92AJR\"}"
+    created = json"\"2026-12-24T05:40:08.594Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK90PFWRJ8QNENGY34F8NVB\""
+    number = json"1794292861628948"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK9R5C5JHP7Q0FJR8W26P2B\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-turtle-prompts.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Games that compose agents through play\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:53:01.640Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Games that compose agents through play\",\"reference\":\"reports/2026-12-23-turtle-prompts.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:062ffb9a7f2afbfcf4847c576603711653c90baab2a27d61031c3879ea4d3db9\",\"frontmatter_digest\":\"sha256:6d17bba0571dc77412de4855ef568ffc5a08e26a8da5753694302cd3c9daf70a\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"rosteb1jgrTeCEWOk8LOLe1hvsCn3RzB+oBMaaxDlKGcQ4hazqJmHDZVMohfVixneIzObujbXggC7aYeYpiLAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10029\",\"event\":{\"id\":\"01MAK9RA9SE81QSKS0MYBAS5MR\",\"sequence\":10029,\"hash\":\"785d022cc86d20263735cac1db580664f9867aab70c7f69f0bdcefda07c20628\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

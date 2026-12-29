@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-37`
+
+task ProposalWatch37 {
+  title "Review Singularity proposal UID 37"
+  verify $ python_execute: verify UID 37 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 37 against code, decisions and active work.
+    ## Acceptance
+    Deduplicate by UID and content. Record evidence, disposition and a bounded test for any adoption. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 37 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Discard a dedicated benchmark reweighting view for now
+
+    ```json
+    {
+      "op_id": "01MABY6D9D2V8GCK6FQ9G1QYQT",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-37.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 37 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Discard a dedicated benchmark reweighting view for now",
+            "reference": "reports/2026-12-21-proposal-watch-37.den — Reviewed singularity UID 37 through matching UID 36. History from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-36.den]]. Workload mix repeats UID 19. Interactive scenario weights "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABY6FWG47B9KW1ME5DP2YCD\"}"
+    created = json"\"2026-12-21T09:15:28.720Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABY4V4WP742EX616WYZQ2NC\""
+    number = json"1794292861628559"
+    report = json"{\"commit\":null,\"op_id\":\"01MABY6D9D2V8GCK6FQ9G1QYQT\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-37.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Discard a dedicated benchmark reweighting view for now\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T09:16:22.968Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 37 against review history and current source\",\"evidence\":[{\"criterion\":\"Discard a dedicated benchmark reweighting view for now\",\"reference\":\"reports/2026-12-21-proposal-watch-37.den — Reviewed singularity UID 37 through matching UID 36. History from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-36.den]]. Workload mix repeats UID 19. Interactive scenario weights \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:96e5609640687c717789c8a40c448e873d88655a78761bd280344436f589b51b\",\"frontmatter_digest\":\"sha256:a2d39ef54758bf3e928e761dd73ae5d80c7d236370ef3eda3479e6d53e7b335c\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"mFDYaawgB3h31eL9NS2rZ6rgxCVGTP3q0ehYpqqT+V3VXkRNd/pBRZhSq343xHgjJWG73SgkLtfzrC3Ip1zQAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7649\",\"event\":{\"id\":\"01MABY6GMXJR3G56C3HY0W89Q5\",\"sequence\":7649,\"hash\":\"dc16446478bdc2b440fff0f0d7f0b208e79b7b9cd65a5cdc3d7810bba971a1cc\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

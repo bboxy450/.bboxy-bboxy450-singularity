@@ -1,0 +1,60 @@
+module tasks.`2026-12-23-markdown-table-width`
+
+task MarkdownTableWidth {
+  title "Fix clipped Markdown tables in rich replies"
+  verify $ make test-markdown-table
+  paths "crates/bbt-doc/", "crates/bbt-ui/", "crates/bboxy450-harness/", "crates/bboxy450-term/", "Makefile"
+  brief """
+    ## Outcome
+    Land a quick fix on main for clipped Markdown table columns in chat.
+    ## Acceptance
+    Reproduce wide two-column table from screenshot. Ensure widths fit available space and later columns remain readable at wide and narrow widths. Preserve other layouts.
+    ## Verify
+    `cargo nextest run --locked -p bboxy450-harness --features embedded --lib -E 'test(transcript_table_columns)'` or existing focused equivalent.
+
+    ## Report from seat:01MAHYNBT9CPD4HGQF7ZHPDCBD
+
+    Fixed clipped Markdown table columns in wide replies
+
+    ```json
+    {
+      "op_id": "01MAKG907RVQMCCH3YGY46VAK8",
+      "commit": "5ce6c3cdff703e38411ff4d71654bf25f667b5ca",
+      "report": "[[reports/2026-12-23-markdown-table-width.den]]",
+      "verify_result": {
+        "command": "cargo nextest run --locked -p bboxy450-harness --features embedded --lib -E 'test(transcript_table_columns)'",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Fixed clipped Markdown table columns in wide replies",
+            "reference": "Harness 31d4d3a3625ac96d0fdcdd16a9c8ea5ba439e685 src/frontends/gui/rich.rs excludes measured rows from prose widening. At width 1322 the second cell previously started at 1263 and spanned 1262 pixels. The regression failed before and passed after at 360, 1322, 1600 and 1322. Singularity b519c70c pins the fix.\n\nVerified on origin/main at 5ce6c3cdff7"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"crates/bbt-doc/\",\"crates/bbt-ui/\",\"crates/bboxy450-harness/\",\"crates/bboxy450-term/\",\"Makefile\",\"Cargo.lock\",\"crates/bbt-mux/src/logic/dream-c1-worker-build.txt\"]"
+    assignee = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"x47ycBtNbc80gYQc+SyXaPrAMI3i+S9Bj1lBbgf72C4=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAKG93XX7CR91ZJN77JA79WY\"}"
+    created = json"\"2026-12-24T02:09:31.642Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAJWZ25CSD8GRJ2CMXHBYZNP\""
+    number = json"1794292861628941"
+    report = json"{\"commit\":\"5ce6c3cdff703e38411ff4d71654bf25f667b5ca\",\"op_id\":\"01MAKG907RVQMCCH3YGY46VAK8\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-23-markdown-table-width.den]]\",\"reported_by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"summary\":\"Fixed clipped Markdown table columns in wide replies\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-24T07:47:04.560Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify = json"\"cargo nextest run --locked -p bboxy450-harness --features embedded --lib -E 'test(transcript_table_columns)'\""
+    verify_result = json"{\"command\":\"cargo nextest run --locked -p bboxy450-harness --features embedded --lib -E 'test(transcript_table_columns)'\",\"evidence\":[{\"criterion\":\"Fixed clipped Markdown table columns in wide replies\",\"reference\":\"Harness 31d4d3a3625ac96d0fdcdd16a9c8ea5ba439e685 src/frontends/gui/rich.rs excludes measured rows from prose widening. At width 1322 the second cell previously started at 1263 and spanned 1262 pixels. The regression failed before and passed after at 360, 1322, 1600 and 1322. Singularity b519c70c pins the fix.\\n\\nVerified on origin/main at 5ce6c3cdff7\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:72bc89ea30ae81cfd3cbb65d505483a4fa9e2cf173739193759571792241326a\",\"frontmatter_digest\":\"sha256:4c469f9e1d58b322b59e460e56b175efc0f9befb7bf17c452e6dc2ee56db28ad\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"dRVck9zOCgWK7+6jsbDCsfA7Beyl6R1p4ZzZcWwo1OLrr6kJsQxiXw288XgF/89wbcWCCeZZTtEGriZqk+VRDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10149\",\"event\":{\"id\":\"01MAKG94VNYEPR01YNP2AEXSM0\",\"sequence\":10149,\"hash\":\"5ff44b885735f62f037fc05be085e1aa52ec51be4fc47a71879c175401a3e9b4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

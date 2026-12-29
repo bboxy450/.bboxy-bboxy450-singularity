@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-futures-05`
+
+task Futures05 {
+  title "An art form or ritual that creates useful executable artifacts"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: An art form or ritual that creates useful executable artifacts. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-05.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSYZ4S9M4Z2YA93YPRCV9B
+
+    [[Brainstorm]] The Breaking: a vow ritual modelled on the broken wedding glass. A person says one vow aloud before first use ("Never show Tom's pictures unless I ask"), the software stages that betrayal in a sandbox, and they confirm "that". What remains is a shard: the sentence, the deterministic betrayal trace and a check that fails on it, signed by them, which is a broken control authored by a non-engineer that every later revision must still catch. Strongest objection: people nod at any plausible betrayal and one trace underdetermines the vow. Smallest experiment: five people, one existing servitor, one vow each, two staged betrayals with one near-miss decoy; count decoys refused. Coexists with TILT, TLA+ broken controls and change ringing as folk precedent. Removed: requirements interviews and acceptance by nodding. No files edited, peers unread.
+
+    ```json
+    {
+      "op_id": "01MAJTDQXBJAWHD0C6JES13CS2",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-05.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYZ4S9M4Z2YA93YPRCV9B\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTGS62P2306E96MAE8ZV00\"}"
+    created = json"\"2026-12-24T01:24:19.424Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTC9444FHPVXH213CWWSDW\""
+    number = json"1794292861628908"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTDQXBJAWHD0C6JES13CS2\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-futures-05.den]]\",\"reported_by\":\"seat:01MAJSYZ4S9M4Z2YA93YPRCV9B\",\"summary\":\"[[Brainstorm]] The Breaking: a vow ritual modelled on the broken wedding glass. A person says one vow aloud before first use (\\\"Never show Tom's pictures unless I ask\\\"), the software stages that betrayal in a sandbox, and they confirm \\\"that\\\". What remains is a shard: the sentence, the deterministic betrayal trace and a check that fails on it, signed by them, which is a broken control authored by a non-engineer that every later revision must still catch. Strongest objection: people nod at any plausible betrayal and one trace underdetermines the vow. Smallest experiment: five people, one existing servitor, one vow each, two staged betrayals with one near-miss decoy; count decoys refused. Coexists with TILT, TLA+ broken controls and change ringing as folk precedent. Removed: requirements interviews and acceptance by nodding. No files edited, peers unread.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:47.003Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2aec86ea5552890656c4cd3760224740a80a36bbb1fc0e2d2b6e8270344d3ca0\",\"frontmatter_digest\":\"sha256:a3fb9f6ca441bafd0d3b8dbf343344957b310010e6c0d15a4375a827ec25310e\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"Hm4jTbuWp+xDguNF4R6WbynkfnKcXqQn2MBlr//OqEiBG/FSx0g4FL+xdSgsOpmQX/Z9Eh6ORNdnnBcDFtQ9Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9671\",\"event\":{\"id\":\"01MAJTGT2JRZFRM33MSSJCYZXN\",\"sequence\":9671,\"hash\":\"b57fe5748ab21a4ae1aa34374db559948eb8a236ca4ba8b95e33dcf7a39bf2d1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

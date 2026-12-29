@@ -1,0 +1,37 @@
+module tasks.`2026-12-22-every-system-pluggable`
+
+task EverySystemPluggable {
+  title "Every system takes plugins: swappable tasks, external wallet plugins, KB semantics unchanged"
+  verify $ make test-formal-contracts
+  brief """
+    ## Outcome
+    bboxy is the opinionated layer: it owns the semantics of each system (signing, role policy, delegation, acceptance, record meaning). Under it, the transport or implementation of each system is a plugin. Tasks, chat (messages and channels) and wallets can each be swapped for an external provider, and the knowledge base keeps its bboxy semantics whichever provider stores it.
+
+    ## Acceptance
+    - plugin-host spec lists, per system, its contract or the reason it has none.
+    - A wallet contract exists with a conformance check and one working provider.
+    - A chat contract carries messages and channels to an external system without changing message_* semantics.
+        - A task provider can be swapped without changing task_* semantics.
+    - KB semantics are checked by the same conformance suite for every data_source provider.
+
+    Depends on [[tasks/2026-12-22-plugin-infrastructure-hardening.den]].
+
+    Asked: operator 2026-12-22
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-22T22:30:30.111Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFY19Q7YYC9WZM2BHQTD571\""
+    number = json"1794292861628829"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T22:32:00.431Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:cd98789ed65910395c867b143767baf3234563f45e682951fb7645f3555918e5\",\"frontmatter_digest\":\"sha256:127d7eda58d1c3f1d72c6e91361e05f25e16b988ed5e2d294662195729e1eb02\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"NEt9BxLc4uh9NDxvobfxHb1J0zXE2h6Mcogw67SnfQjl26fkq/TbpR9jNrpjqDRVgnvNDKpYFfTZl1+ZieWtDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9168\",\"event\":{\"id\":\"01MAFY428QMWAB1V3J3WQW4DZQ\",\"sequence\":9168,\"hash\":\"731b3471e77d060689accabe41723b178620439592188f3266fad215a825b4fb\"}}"
+  }
+}

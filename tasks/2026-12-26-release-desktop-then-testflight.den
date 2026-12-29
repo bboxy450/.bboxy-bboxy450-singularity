@@ -1,0 +1,29 @@
+module tasks.`2026-12-26-release-desktop-then-testflight`
+
+task ReleaseDesktopThenTestflight {
+  title "Cut a new desktop release, then push the mobile app to TestFlight"
+  verify $ gh release view --repo bboxy450/bboxy450-singularity --json tagName,isDraft
+  brief """
+    Operator, 2026-12-26: "after that push new mobile app and cut new desktop release, desktop first then mobile app to test flight". "After that" is the landing of [[tasks/2026-12-26-cause-to-effect-and-servitor-checkpoint]] (the causality graph).
+
+    Order: 1. desktop release from origin/main containing the causality graph: version bump, `make release` (signed, notarized, stapled), `make publish-release`, cask bump and site deploy as earlier releases did. 2. mobile app build uploaded to TestFlight, following [[tasks/2026-12-19-mobile-testflight]].
+
+    Acceptance: the GitHub release exists with its signed artifact; the cask names the new version; TestFlight shows the new build number. The verify line is provisional until the earlier release tasks are read.
+    """
+
+  managed {
+    assignee = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"9FJEiHp43w7Mw9GlOodL9OOPo5ht3EULDLhNuGjb300=\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\"}"
+    created = json"\"2026-12-26T18:46:54.002Z\""
+    created_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    delegated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    id = json"\"01MASTTQXHMEMYD0F6N39WDKY3\""
+    number = json"1794292861629160"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T18:46:57.799Z\""
+    updated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    provenance = json"{\"digest\":\"sha256:a4b628a49ddb97395888f23f6e4ecb41729876b28f67ebb851dab2c5b1944d1a\",\"frontmatter_digest\":\"sha256:46dafca2b34cebcdf2efbbc2548eb5160b5da1ed525fbd177ebd738086e2e9f0\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\",\"sig\":\"1kOLx2GyirPZglNAoHTdTsD5ms4Rw09GOMyaEPOGedRMSX6P4NKzXdGhDj+xx/MSJtwT2QMtZU2VYyh5o2/NDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10993\",\"event\":{\"id\":\"01MASTTW5G2VY0QM86DH345EV1\",\"sequence\":10993,\"hash\":\"2e71b39ccb9512c64080a7adcf3f1d65e56af7445a931c6e5d0e2341a2556284\"}}"
+  }
+}

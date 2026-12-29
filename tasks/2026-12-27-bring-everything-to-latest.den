@@ -1,0 +1,50 @@
+module tasks.`2026-12-27-bring-everything-to-latest`
+
+task BringEverythingToLatest {
+  title "Bring the shared checkout and everything around it to latest main"
+  verify $ git fetch -q origin main && test "$(git rev-list --count HEAD..origin/main)" = 0 && git submodule status crates/bboxy450-harness | grep -q '^ '
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-27: "pull main update everything make sure that we are everywhere on latest ... everything is top-notch".
+    Outcome: the shared checkout /Users/feral/mydev/bboxy450-term is on origin/main with no local work lost, the harness submodule matches its pin, and the installed app, cask and sibling checkouts are reported against their latest.
+    Acceptance: HEAD is not behind origin/main; submodule in sync; every uncommitted or untracked record that existed before is still present or already on main; stale files removed on main are gone.
+
+
+    ## Report from seat:01MASVSV22MYRN5HFXHD412X3F
+
+    The shared term checkout moved from fb47c3211 (72 behind) to origin/main 0028f7d18 with git reset --keep after confirming its one local commit was already upstream and every overlapping local file was byte-identical to main; 357 untracked and 4 modified local KB records are untouched. Harness submodule synced to pin 28c7235. Sibling checkouts fast-forwarded to origin/main with local edits carried over: bboxy450-harness (232 behind), bboxy450-term-mobile (8), ~/.codex (2), ~/.claude (1); ~/.agents was current. Stale canvas skill gone. No build, release or publish of local records.
+
+    ```json
+    {
+      "op_id": "01MAWAZKP54YNGWKVR9P6NXDQN",
+      "commit": "0028f7d18b507ffb00fd9f0531e2381ceae5f695",
+      "report": null,
+      "verify_result": {
+        "command": "git fetch -q origin main && test \"$(git rev-list --count HEAD..origin/main)\" = 0 && git submodule status crates/bboxy450-harness | grep -q '^ '",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"l6QGh91shQfon9QSvO0scCrXAxt+2uQqg0A1UdXcVqM=\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\"}"
+    closed = json"{\"by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"op_id\":\"01MAWAZNCFP3PGH8VJJJYAV290\"}"
+    created = json"\"2026-12-27T18:05:17.239Z\""
+    created_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    delegated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    id = json"\"01MAWAV8RSQ0S622VBKKS4A60W\""
+    number = json"1794292861629190"
+    report = json"{\"commit\":\"0028f7d18b507ffb00fd9f0531e2381ceae5f695\",\"op_id\":\"01MAWAZKP54YNGWKVR9P6NXDQN\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"summary\":\"The shared term checkout moved from fb47c3211 (72 behind) to origin/main 0028f7d18 with git reset --keep after confirming its one local commit was already upstream and every overlapping local file was byte-identical to main; 357 untracked and 4 modified local KB records are untouched. Harness submodule synced to pin 28c7235. Sibling checkouts fast-forwarded to origin/main with local edits carried over: bboxy450-harness (232 behind), bboxy450-term-mobile (8), ~/.codex (2), ~/.claude (1); ~/.agents was current. Stale canvas skill gone. No build, release or publish of local records.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T18:07:41.663Z\""
+    updated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    verify_result = json"{\"command\":\"git fetch -q origin main && test \\\"$(git rev-list --count HEAD..origin/main)\\\" = 0 && git submodule status crates/bboxy450-harness | grep -q '^ '\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:75507f9cc6fda38bcc48183de18006578c334014dc81f54751703692d1bd15a6\",\"frontmatter_digest\":\"sha256:75151457b4857daa892b5f6ee93b9d1285737a58c67b00d801a19060d5ee0909\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"sig\":\"RMiU0WuWsR9jM8BhFbG5CQ4KA/t+Ofu03FKiPF0/UgFST2kkW+vHZw1v+8vkJXvrRSDt0yvgjaTmxkSp1Hw2DA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11191\",\"event\":{\"id\":\"01MAWAZP6YRRFHBXSFKFMRXZA6\",\"sequence\":11191,\"hash\":\"952b9357b0e1b376582843230e7fd816f6a45397068519ab4e88f0e5a8c92340\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

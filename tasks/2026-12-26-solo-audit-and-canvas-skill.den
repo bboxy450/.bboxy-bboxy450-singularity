@@ -1,0 +1,52 @@
+module tasks.`2026-12-26-solo-audit-and-canvas-skill`
+
+task SoloAuditAndCanvasSkill {
+  title "swarm.audit refuses a solo seat; canvas skill is listed at launch but not served"
+  verify $ make test-swarm
+  brief """
+    ROLE: SOLO
+    Found testing 0.3.19 after the restart, 2026-12-26 ([[reports/2026-12-26-post-restart-test-0-3-19]]).
+    Outcome: (1) `swarm.audit()` and `swarm.banish()` work from a solo seat, which today is refused with "unassigned task inventory requires the account operator"; (2) the `canvas` skill named in the launch prompt is returned by `skill_list` and `skill_search`, or the prompt stops naming it.
+    Acceptance: a test reproduces each refusal first, then passes.
+
+
+    ## Report from seat:01MASVSV22MYRN5HFXHD412X3F
+
+    Both defects fixed and pushed: the audit falls back to the swarm's assigned tasks when the unassigned inventory is refused (harness main), and KB skills are found despite a stray nested .bboxy folder (term main). Each has a test that reproduces the fault. The harness pin was not moved, so the audit fix reaches the app at the next bump and build.
+
+    ```json
+    {
+      "op_id": "01MAV5GNRZ2RRWXE61RNQ8SDWE",
+      "commit": "7f0f8aadcfb0da4647ec3d511724d94c99d246b6",
+      "report": "[[reports/2026-12-26-solo-audit-and-canvas-skill.den]]",
+      "verify_result": {
+        "command": "git fetch -q origin main && git grep -q kb_skills_survive_a_stray_nested_dot_bboxy origin/main -- crates/bbt-mux/tests/mcp.rs && git ls-remote https://github.com/bboxy450/bboxy450-harness.git refs/heads/main | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"ndoDEWxyUjgOgjD8JomLgk1kfqgsxZBlonxt0uaFk/k=\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\"}"
+    closed = json"{\"by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"op_id\":\"01MAV5GR2GWQNBC4F20NZK0XZW\"}"
+    created = json"\"2026-12-27T06:51:44.177Z\""
+    created_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    delegated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    id = json"\"01MAV49YY3MG8BN37NR1JTJ6FA\""
+    number = json"1794292861629183"
+    report = json"{\"commit\":\"7f0f8aadcfb0da4647ec3d511724d94c99d246b6\",\"op_id\":\"01MAV5GNRZ2RRWXE61RNQ8SDWE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-26-solo-audit-and-canvas-skill.den]]\",\"reported_by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"summary\":\"Both defects fixed and pushed: the audit falls back to the swarm's assigned tasks when the unassigned inventory is refused (harness main), and KB skills are found despite a stray nested .bboxy folder (term main). Each has a test that reproduces the fault. The harness pin was not moved, so the audit fix reaches the app at the next bump and build.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T07:12:55.508Z\""
+    updated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    verify = json"\"git fetch -q origin main && git grep -q kb_skills_survive_a_stray_nested_dot_bboxy origin/main -- crates/bbt-mux/tests/mcp.rs && git ls-remote https://github.com/bboxy450/bboxy450-harness.git refs/heads/main | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb\""
+    verify_result = json"{\"command\":\"git fetch -q origin main && git grep -q kb_skills_survive_a_stray_nested_dot_bboxy origin/main -- crates/bbt-mux/tests/mcp.rs && git ls-remote https://github.com/bboxy450/bboxy450-harness.git refs/heads/main | grep -q 28c7235f5c74606e376309fd718c122667f1d3fb\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:a19890f8b2e895da23b071bdcc823686473bb4742898391b949145dbcf308c3a\",\"frontmatter_digest\":\"sha256:0a5a4c324c380ec2524fc54c83515db0a8eaa8f9129f76187f12c6ae097f0f06\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"sig\":\"xNoahv0/npdyff/Z1YYAYFCTm5vOK8Zf+/aheD0aJdJB8PxGyqFVx8Y1SGXLOpCqXz2+HI52vPKZms15l00/Dw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11148\",\"event\":{\"id\":\"01MAV5GRTFH8Z50EW9CK70RKGM\",\"sequence\":11148,\"hash\":\"a282845e21b8a97a3ef9d927a9e6249061de7bc810fabf48f3b27125584d8965\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

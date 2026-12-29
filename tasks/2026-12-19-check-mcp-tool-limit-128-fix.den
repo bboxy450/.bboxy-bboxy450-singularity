@@ -1,0 +1,62 @@
+module tasks.`2026-12-19-check-mcp-tool-limit-128-fix`
+
+task CheckMcpToolLimit128Fix {
+  title "Check whether the MCP bboxy 128-tool limit is fixed on main"
+  verify $ git fetch -q origin && git log origin/main -i --oneline -E --grep='128|tool limit|too many tools' | head -20
+  brief """
+    ## Outcome
+    Answer: is the 'mcp bboxy: tool limit 128' problem fixed on origin/main? Name the commit(s) and current tool count.
+
+    ## Acceptance
+    - Commit evidence on origin/main, plus the current catalogue size observed.
+    - Read-only.
+
+    Asked: operator 2026-12-19
+
+    ## Report from seat:01MA5KSJNRXRXY3VRWXFCDZG83
+
+    Fixed: 2c7916264 (harness 2953cf2 tool_search) is on origin/main and in v0.3.9..v0.3.11.
+
+    ```json
+    {
+      "op_id": "01MA5KXWWW15TK1NRQXZ05YH1N",
+      "commit": null,
+      "report": "[[reports/2026-12-19-check-mcp-tool-limit-128-fix.den]]",
+      "verify_result": {
+        "command": "git fetch -q origin && git log origin/main -i --oneline -E --grep='128|tool limit|too many tools' | head -20",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Commit evidence on origin/main",
+            "reference": "https://github.com/bboxy450/bboxy450-singularity/commit/2c791626467762c8faa04a4c4a5ccfe79f58d27b"
+          },
+          {
+            "criterion": "Catalogue size observed",
+            "reference": "orient tools = 126 in this seat"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"yjYTBX8ziAnx5m0FTdtckcOsttHjz7rAo8YnfLuehoQ=\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\"}"
+    closed = json"{\"by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"op_id\":\"01MA5KXZFBXF7ZB982T0XKZPFS\"}"
+    created = json"\"2026-12-18T22:20:56.861Z\""
+    created_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    delegated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    id = json"\"01MA5KWXTXGRKJ5X9QSFCSMATZ\""
+    number = json"1794292861628389"
+    report = json"{\"commit\":null,\"op_id\":\"01MA5KXWWW15TK1NRQXZ05YH1N\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-check-mcp-tool-limit-128-fix.den]]\",\"reported_by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"summary\":\"Fixed: 2c7916264 (harness 2953cf2 tool_search) is on origin/main and in v0.3.9..v0.3.11.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-18T22:21:31.648Z\""
+    updated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    verify_result = json"{\"command\":\"git fetch -q origin && git log origin/main -i --oneline -E --grep='128|tool limit|too many tools' | head -20\",\"evidence\":[{\"criterion\":\"Commit evidence on origin/main\",\"reference\":\"https://github.com/bboxy450/bboxy450-singularity/commit/2c791626467762c8faa04a4c4a5ccfe79f58d27b\"},{\"criterion\":\"Catalogue size observed\",\"reference\":\"orient tools = 126 in this seat\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a7e2c251c88d351140ed3605c9dcff4204b1cf2e95387105560e5554c10b20bd\",\"frontmatter_digest\":\"sha256:89cb2f9d9d725e9d99b541ebd1e2f763b6cdcf8be3686e10808fdccc6ba51dd6\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"sig\":\"oBuPYquBp+C+6upIy2IvG59r9A8NpVABBx145bigegedslTOG+acd1iBSFzQm/BT4Jya3F0HER8UCo4q3XbQCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6616\",\"event\":{\"id\":\"01MA5KY07WN8S6NF8DKQ99GAWG\",\"sequence\":6616,\"hash\":\"d25c27edcd2ab099f391c86e740c31f6c636d11cb00ccba5eb58838e571f62e9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

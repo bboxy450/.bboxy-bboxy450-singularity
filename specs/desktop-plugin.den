@@ -1,0 +1,85 @@
+module specs.`desktop-plugin`
+
+spec DesktopPlugin {
+  title "Desktop control as a WASM plugin behind a narrow device interface"
+  status Draft
+  body """
+    # Desktop control as a WASM plugin
+
+    Status: draft, 2026-12-22. Task: [[tasks/2026-12-22-desktop-control-wasm-plugin]].
+
+    **Intent.** Every decision desktop control makes runs in a WASM plugin. The native side keeps only the calls that need the operating system. The plugin is then tested against a scripted fake device, with no screen, no permission and no operator.
+
+    ## 1. Today
+
+    ```mermaid
+    flowchart LR
+      P[worker.py: RFB client, shot, tap, type, wait] -->|RFB on stdio| S[harness screen: RFB server]
+      S --> T[Screen trait: size, frame, pointer, key, stopped]
+      T --> F[Fake]
+      T --> M[mod mac: CoreGraphics, Accessibility, event tap]
+    ```
+
+    | Part | Where | Tested without a screen |
+    |---|---|---|
+    | RFB client, key names, typing, wait for change | `crates/bboxy450-harness/src/python_execute/worker.py` (class from line 1799) | Through `--fake` only |
+    | RFB server | `crates/bboxy450-harness/src/screen.rs` `serve` | Yes, `tests/desktop_local.rs` |
+    | Click policy (Accessibility press or posted event) | `screen.rs` `click` | Yes, pure function |
+    | Window choice, coordinates, keysym to key code, Esc stop, the notice | `screen.rs` `mod mac`, mixed with the FFI | No |
+
+    ## 2. The cut
+
+    The existing `Screen` trait is already the right line. It becomes the plugin's device imports, widened by what `mod mac` decides today.
+
+    | Device import (native, no decisions) | Replaces |
+    |---|---|
+    | `windows()` -> id, pid, owner, layer, bounds | `mac::windows` |
+    | `capture(display or window id)` -> pixels | `CGDisplayCreateImage`, `CGWindowListCreateImage` |
+    | `post_pointer`, `post_key`, `post_text` (to the display or to a pid) | `CGEventPost`, `CGEventPostToPid` |
+    | `press_at(pid, x, y)` -> bool | Accessibility press |
+    | `stop_requested()` -> bool | the Esc event tap |
+    | `notify(title, text)` | the `osascript` notice |
+
+    Everything else moves into the plugin `desktop`: which window an app name means, point and pixel mapping, the click policy, keysym and key-name tables, typing, wait-for-change, the stop rule (the person's Esc outranks the client), and the notice text.
+
+    Python sees one object, as for every plugin: `plugins.desktop.open(app="Notes")`, then `shot`, `tap`, `type`, `key`, `wait`, `close`. `desktop.local(...)` keeps working as a thin name for it.
+
+    ## 3. What is removed
+
+    - The RFB hop for this machine: the `harness screen` subprocess and the stdio server are not needed when the plugin calls the device directly.
+    - The second copy of the logic: the Python client keeps RFB only for `desktop.connect` and `desktop.up` (a VNC server that already exists), or the plugin takes those over through a socket import and the Python class goes entirely. Decide by size after the first step.
+
+    ## 4. Tests in isolation
+
+    A fake device is a Rust struct in the plugin's test: a list of windows, a framebuffer, a log of posted events, a switch for `stop_requested`. Cases, chosen the TLA+ way:
+
+    - State: connection (closed, open, stopped), last frame sent, buttons held, target window id.
+    - Safety: after `stop_requested` no event is posted; no event is posted outside the target window's bounds; every button pressed is released on close.
+    - Reordering: the window moves or closes between `shot` and `tap`; the app's front window changes (A, B, A).
+    - Broken control: remove the stop check, the test must fail.
+
+    The native imports keep one real-machine check each, as today.
+
+    ## 5. Through the wormhole
+
+    A remote machine's screen is the same plugin with its device imports on the far side ([[wormhole]] lane `desktop`). No second implementation.
+
+    ## 6. Order
+
+    1. Plugin crate with the fake device and the tests of section 4; logic moved out of `mod mac`, which shrinks to the imports.
+    2. Host grant `screen` for the imports; `plugins.desktop` in Python; `desktop.local` routed to it.
+    3. Remove `harness screen` for local use.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T00:12:55.762Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG3WV8SMHPA8RM6D4GMS9SD\""
+    number = json"1794292861628838"
+    updated = json"\"2026-12-23T00:12:55.762Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:37dda467b17967254c0099bd3b312c081bd00da5a78212ab85331847372b0bc5\",\"frontmatter_digest\":\"sha256:ab634d4f98bcafabdebcb6b507733fb244016ce090e48c4728682d3dfadfb952\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"vUmQhX3UpOplDz9Ef1NGfKxAQUIfFo9lpnUE8yB/hct8eB1hJNNieleg3oskF4PFNyKD38SkyBMsPoI8ZdrxDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9206\",\"event\":{\"id\":\"01MAG3WVP1BSJ2T4NHJN31X9H9\",\"sequence\":9206,\"hash\":\"c7ab322e68b7119e0b0ed2a3b5920e99f4ef892a443c3fe86e78e47e9c9665b3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

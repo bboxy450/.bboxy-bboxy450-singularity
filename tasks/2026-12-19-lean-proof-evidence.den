@@ -1,0 +1,52 @@
+module tasks.`2026-12-19-lean-proof-evidence`
+
+task LeanProofEvidence {
+  title "Strengthen Singularity Lean proof evidence from Rattle SWOT"
+  verify $ python3 scripts/test-lean-evidence.py && git diff --check
+  paths "scripts/lean.py", "scripts/test-lean-evidence.py", "Makefile", "verification/README.md", "ATTRIBUTION.md"
+  brief """
+    Outcome: improve implementation-to-proof traceability or validation in the existing Lean gate. Acceptance: inspect current gaps, add focused positive and negative tests, document limits, signed fast push to main without CI as requested. Verify with python3 scripts/test-lean-evidence.py && git diff --check
+
+    ## Report from seat:01MA7QJ6XBSCKHAP88G5F5NP5F
+
+    Signed and pushed isolated Lean checks and complete input hashes, verified three real kernel regression tests.
+
+    ```json
+    {
+      "op_id": "01MA7R51ZCTBB2B3WNMMW0MPWR",
+      "commit": "35604ea1cafc80b2b076c77e7e95721c7364fddf",
+      "report": "[[reports/2026-12-19-lean-proof-evidence.den]]",
+      "verify_result": {
+        "command": "python3 scripts/test-lean-evidence.py && git diff --check",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Snapshot checks and refusal controls",
+            "reference": "https://github.com/bboxy450/bboxy450-singularity/blob/35604ea1cafc80b2b076c77e7e95721c7364fddf/scripts/test-lean-evidence.py — 3 passed"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"lkIFIqFLeO1E6dwpBEbeJ8HqNpzxy7sGbAgGscWvWKo=\",\"signer\":\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\"}"
+    closed = json"{\"by\":\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\",\"op_id\":\"01MA7R54C437FKN3JX6SJEF4A1\"}"
+    created = json"\"2026-12-19T18:12:10.243Z\""
+    created_by = json"\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\""
+    delegated_by = json"\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\""
+    id = json"\"01MA7R243T69YBHKQDXHK7DHT1\""
+    number = json"1794292861628433"
+    report = json"{\"commit\":\"35604ea1cafc80b2b076c77e7e95721c7364fddf\",\"op_id\":\"01MA7R51ZCTBB2B3WNMMW0MPWR\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-lean-proof-evidence.den]]\",\"reported_by\":\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\",\"summary\":\"Signed and pushed isolated Lean checks and complete input hashes, verified three real kernel regression tests.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T18:13:49.367Z\""
+    updated_by = json"\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\""
+    verify_result = json"{\"command\":\"python3 scripts/test-lean-evidence.py && git diff --check\",\"evidence\":[{\"criterion\":\"Snapshot checks and refusal controls\",\"reference\":\"https://github.com/bboxy450/bboxy450-singularity/blob/35604ea1cafc80b2b076c77e7e95721c7364fddf/scripts/test-lean-evidence.py — 3 passed\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:4f36a68b93cafabab0e8ab50ecee85c0de66d91eaaf14d0250de2605dc9c4975\",\"frontmatter_digest\":\"sha256:9c6eeeecc1097b3a2a89dda82cfa99d8931c778915f6c00e2d30196ecada44cf\",\"signer\":\"seat:01MA7QJ6XBSCKHAP88G5F5NP5F\",\"sig\":\"O8kaNyWYNLZRPAkVQMGXSIH3duYMCdzywxZUgEoRZC7yA0SoI4XP2Bgvfs/C9m8xyfeYsI1PIynQrTCjh4qvBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6894\",\"event\":{\"id\":\"01MA7R55975E6X2SPW7VNGXF2Y\",\"sequence\":6894,\"hash\":\"9eb5e52d61572e71f501a00a0d9b2c5149b897450443249fd664499a2caea598\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

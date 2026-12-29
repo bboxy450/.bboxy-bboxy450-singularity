@@ -1,0 +1,30 @@
+module tasks.`2026-12-20-message-receipt-order`
+
+task MessageReceiptOrder {
+  title "Check duplicate sends and receipt ordering in the local messaging fixture"
+  verify $ cargo nextest run -p bboxy450-term-mux --test it -E 'test(messaging::receipt_order)'
+  paths "crates/bbt-mux/tests/messaging.rs"
+  brief """
+    ## Outcome
+    Test only, in an isolated worktree after release. Reuse Fixture from messaging.rs. See [[reports/2026-12-20-proposal-watch-28]].
+    ## Acceptance
+    Run 12 unique permutations of A,A,B and recipient acknowledgement for B with predetermined IDs. Include a substantive request beginning with thanks. Reuse identical send operation for A. Assert exactly two retained messages with correct bodies, one per ID, no additional reply or request from receipt, and no duplicate A in dispatch. Respect coalescing. In six early acknowledgement cases require refusal without side effects, then acknowledge after B exists. Otherwise verify B's acknowledgement immediately. Check receipt evidence separately from work completion. No real sends or live seats, no text filter, no production change. Do not claim exactly-once execution. Keep ordinary gates.
+    ## Verify
+    cargo nextest run -p bboxy450-term-mux --test it -E 'test(messaging::receipt_order)'
+    Require nonzero test selection and all 12 orders.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-21T04:46:42.351Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABERPW9KVS80WRD0FVF2VX2\""
+    number = json"1794292861628533"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T04:46:42.351Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:0b49c1edb20481eaf52cc2a123857a3694c29c97d9adafd3b6e6cb4d20b4a031\",\"frontmatter_digest\":\"sha256:7944fc29c9c30c42fcf7b269264e7f90eecac68d25755631dcb0e4e64f37ef77\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"fEvEZGJQ47QIoN+8IE/rdIUvZIYrR1gi3XG1htFF4FQsvc1a5JVtCt4xms0rZ4mspV9937Drjn2xMbEaiCKFDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7491\",\"event\":{\"id\":\"01MABERQ8SKGH6V9VBMACSSHYY\",\"sequence\":7491,\"hash\":\"0ee0530d001f1d2052f3c7f062b57446cb73ddec3467bbdb9059e75a2da77375\"}}"
+  }
+}

@@ -1,0 +1,29 @@
+module tasks.`2026-12-21-canvas-covered-stroke`
+
+task CanvasCoveredStroke {
+  title "Check a covered stroke after recreating the headless canvas renderer"
+  verify $ cargo nextest run -p bboxy450-ui --test canvas
+  paths "crates/bbt-ui/tests/canvas.rs"
+  brief """
+    ## Outcome
+    Extend the native headless canvas tests with an occluded stroke and a reveal after renderer recreation. Reuse the host document, render path and existing image tolerance. See [[reports/2026-12-21-proposal-watch-70.den]] and [[decisions/d1794292861628161-live-composable-wasm-artifacts.den]]. No runtime edits, golden updates or claim of a live WASM swap.
+    ## Acceptance
+    Render an isolated visible stroke as reference. Add a fully opaque cover with margin, recreate ChromeRenderer with the same document, rebuild the draw list and compare the covered result. Remove only the cover with the existing canvas action. The revealed region must match the original visible stroke and differ from blank. A separate fixture missing the stroke must match while covered and fail the same comparison after reveal. Keep the test deterministic and offline.
+    ## Verify
+    cargo nextest run -p bboxy450-ui --test canvas
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T01:45:56.953Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MADPTEM09DH69H9W1A4AQ8MG\""
+    number = json"1794292861628697"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T01:45:56.953Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:d351f07a04d507b71b4dd92be9fd8d178a029358b463076ab92e75aaee380de7\",\"frontmatter_digest\":\"sha256:d4edb30789d4709e786699724dabc9dda3441ac63e5996784a57b52fc3c902ba\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"kl2n5kQsI4VpFWM6OrhE6xkBmSV8lEHVAX+S3ahIwGzQv+so7JTk4xoaS1wwr0yucItUnQmERrAoNSbvIfQiCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8395\",\"event\":{\"id\":\"01MADPTF24DEMEE1YQ3T889EAR\",\"sequence\":8395,\"hash\":\"5d3760f9612161f8eceb1c2265a8cca06c009e7814efc64b2b132e344fcfdb13\"}}"
+  }
+}

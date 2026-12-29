@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-five-cycles`
+
+task FiveCycles {
+  title "Five cycles in one shared swarm chat"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Five cycles of creative debate about B2B built by play in one swarm chat. All discussion goes to group only, no DMs. Acceptance — inspect published group posts for each cycle and retain evidence with competing interpretations. Verify git rev-parse HEAD and chat ledger.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Five shared rounds reviewed
+
+    ```json
+    {
+      "op_id": "01MAKAECVX3FWQAMVRMY8PR0ZY",
+      "commit": null,
+      "report": "[[reports/2026-12-23-five-cycles.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Five shared rounds reviewed",
+            "reference": "reports/2026-12-23-five-cycles.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAKAEFTP9EEFPXDGX6TGAC18\"}"
+    created = json"\"2026-12-24T05:43:59.020Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK97QV6MND9ZM8MQQE9SJ5N\""
+    number = json"1794292861628975"
+    report = json"{\"commit\":null,\"op_id\":\"01MAKAECVX3FWQAMVRMY8PR0ZY\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-five-cycles.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Five shared rounds reviewed\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T06:05:09.289Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Five shared rounds reviewed\",\"reference\":\"reports/2026-12-23-five-cycles.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6d99550badd30197e971ec38bf019ec22531af5298ffd298b97eee7dc1b47ebb\",\"frontmatter_digest\":\"sha256:04faf93d0a3355a904056741c852cdff028be15a05e033a56a8969cf072a65cc\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"JSSM7RVXx7lr3XZUE0MjADcStfLaEQ6LWtF7MzgDbWJWfwVGTLJjvKNc7Yr+hTCmlgoDHZNlo7qO8SDInLYiDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10077\",\"event\":{\"id\":\"01MAKAEGWRBT2R58AAE7R48WE5\",\"sequence\":10077,\"hash\":\"be021c4ba479ee1802061beec2b3b298232d4880346619317a80736f9e23746b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

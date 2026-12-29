@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-proposal-watch-99`
+
+task ProposalWatch99 {
+  title "Review Singularity proposal UID 99"
+  verify $ python_execute: verify UID 99 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 99 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 99 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Add an equal-total regression to paired Python previews
+
+    ```json
+    {
+      "op_id": "01MAF8MBY8A2KP8V8R88GRC0D0",
+      "commit": null,
+      "report": "[[reports/2026-12-22-proposal-watch-99.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 99 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Add an equal-total regression to paired Python previews",
+            "reference": "reports/2026-12-22-proposal-watch-99.den — Reviewed singularity UID 99 back to matching UID 98. Paginated history from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-98.den]]. UID 31 covers keyed alignment and malformed IDs,"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAF8MEGMBEZM7ZFGTBTTERW5\"}"
+    created = json"\"2026-12-22T16:15:20.452Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAF8JBKBNHFXV0K0VB4CPMW2\""
+    number = json"1794292861628783"
+    report = json"{\"commit\":null,\"op_id\":\"01MAF8MBY8A2KP8V8R88GRC0D0\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-proposal-watch-99.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Add an equal-total regression to paired Python previews\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T16:16:29.291Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 99 against review history and current source\",\"evidence\":[{\"criterion\":\"Add an equal-total regression to paired Python previews\",\"reference\":\"reports/2026-12-22-proposal-watch-99.den — Reviewed singularity UID 99 back to matching UID 98. Paginated history from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-98.den]]. UID 31 covers keyed alignment and malformed IDs,\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:defbc085bf4b3044f2d431705891939f27caacfa699b4d27566cf920705b0fed\",\"frontmatter_digest\":\"sha256:a64336b1ed320367f7bd78538bbcca3971aeb4931875f6801d09223c960d1b11\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"Hkw7r8j+4RqwmDV5o1ewkAeqFMFJ17lR7D5ZpXyNLH8v7vikeeqYiouTvZnHX3VaGQmFusCh9dstdfY6jxRqCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8877\",\"event\":{\"id\":\"01MAF8MF8G5ZC5P6A5S7ZT3C5B\",\"sequence\":8877,\"hash\":\"c7b9fcb54ab8d6f6a4024d2cbbe020df490f536a24f50cf3a89a30802090983e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

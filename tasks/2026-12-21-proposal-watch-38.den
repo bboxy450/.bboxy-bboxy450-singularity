@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-38`
+
+task ProposalWatch38 {
+  title "Review Singularity proposal UID 38"
+  verify $ python_execute: verify UID 38 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 38 against code, decisions and active work.
+    ## Acceptance
+    Check UID and content, record evidence and disposition, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 38 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Discard dataset omission rankings for current per-case benchmarks
+
+    ```json
+    {
+      "op_id": "01MABZWJYXNC15ZRWKKQEPNRN6",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-38.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 38 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Discard dataset omission rankings for current per-case benchmarks",
+            "reference": "reports/2026-12-21-proposal-watch-38.den — Reviewed singularity UID 38 through matching UID 37. History from [[reports/2026-12-20-proposal-watch.den]] to [[reports/2026-12-21-proposal-watch-37.den]]. Ranking sensitivity repeats UID 37. Missing datasets and unequa"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABZWNF00BVW3N6X3YYQDEDC\"}"
+    created = json"\"2026-12-21T09:45:19.419Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABZVG31GB6HWBBQFJFKJJYS\""
+    number = json"1794292861628561"
+    report = json"{\"commit\":null,\"op_id\":\"01MABZWJYXNC15ZRWKKQEPNRN6\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-38.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Discard dataset omission rankings for current per-case benchmarks\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T09:45:58.155Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 38 against review history and current source\",\"evidence\":[{\"criterion\":\"Discard dataset omission rankings for current per-case benchmarks\",\"reference\":\"reports/2026-12-21-proposal-watch-38.den — Reviewed singularity UID 38 through matching UID 37. History from [[reports/2026-12-20-proposal-watch.den]] to [[reports/2026-12-21-proposal-watch-37.den]]. Ranking sensitivity repeats UID 37. Missing datasets and unequa\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b231496a825059c431a24ce1ba100d6333a590ec16ed1aefc75ac3891e3b1eb1\",\"frontmatter_digest\":\"sha256:d5c5a7cc74a6f56bc9b8bd7b210029b6b92704c9d722827774415f1ca893f0c9\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"E5LAeIGEXWwhANxzm2k01pMKx+B0J172lJvlF1dssaXe+Wwp5H/r+3VliSIy91caNLcQm+3oyV+7C+IshwuZBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7661\",\"event\":{\"id\":\"01MABZWP7PT8XJ0N9TVW4EQZ7E\",\"sequence\":7661,\"hash\":\"cdf7b7f592243e683758e8809a461886f39c6401e5c0b197f22cb5fb0499523c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

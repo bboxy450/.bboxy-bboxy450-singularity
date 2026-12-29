@@ -1,0 +1,62 @@
+module tasks.`2026-12-22-tool-usage-cull-cycle-review`
+
+task ToolUsageCullCycleReview {
+  title "Review make tool-usage and its read, analyse, cull cycle"
+  verify $ make tool-usage DAYS=1 >/dev/null
+  brief """
+    ## Outcome
+    The operator gets a read of the tool-usage target: what it measures, how the read, analyse, cull cycle runs today, and what is weak in it.
+
+    ## Acceptance
+    - The target runs and its current output is read.
+    - The cycle's records and script are read, and findings are reported.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFTXKRMYE3KYXEPEGRDKCH3
+
+    Reviewed make tool-usage: shared checkout runs a stale version, the cull half needs a hand-made catalogue, and no cull verdict is recorded. Findings in the report.
+
+    ```json
+    {
+      "op_id": "01MAFV2FSCYTHGS7739KQ1533K",
+      "commit": null,
+      "report": "[[reports/2026-12-22-tool-usage-cull-cycle-review.den]]",
+      "verify_result": {
+        "command": "make tool-usage DAYS=1 >/dev/null",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "The target runs and its current output is read.",
+            "reference": "make tool-usage DAYS=1 exit 0; origin/main version run with a 134-name catalogue: 63,922 executions, 470 sessions"
+          },
+          {
+            "criterion": "The cycle's records and script are read, and findings are reported.",
+            "reference": "scripts/tool-usage.py at origin/main (322 lines), specs/philosophy.md:173-182, tasks/2026-12-21-tool-survival.den; reports/2026-12-22-tool-usage-cull-cycle-review.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7uBRMZu82OAEI7PDJ/viHiKLeOPWyqhPyM5/RBGmLIo=\",\"signer\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\"}"
+    closed = json"{\"by\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"op_id\":\"01MAFV2KS36QEKX837J4KETF4Y\"}"
+    created = json"\"2026-12-22T21:37:19.278Z\""
+    created_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    delegated_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    id = json"\"01MAFTZX8CY47RACM7G4DD0VHT\""
+    number = json"1794292861628815"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFV2FSCYTHGS7739KQ1533K\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-tool-usage-cull-cycle-review.den]]\",\"reported_by\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"summary\":\"Reviewed make tool-usage: shared checkout runs a stale version, the cull half needs a hand-made catalogue, and no cull verdict is recorded. Findings in the report.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T21:38:48.243Z\""
+    updated_by = json"\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\""
+    verify_result = json"{\"command\":\"make tool-usage DAYS=1 >/dev/null\",\"evidence\":[{\"criterion\":\"The target runs and its current output is read.\",\"reference\":\"make tool-usage DAYS=1 exit 0; origin/main version run with a 134-name catalogue: 63,922 executions, 470 sessions\"},{\"criterion\":\"The cycle's records and script are read, and findings are reported.\",\"reference\":\"scripts/tool-usage.py at origin/main (322 lines), specs/philosophy.md:173-182, tasks/2026-12-21-tool-survival.den; reports/2026-12-22-tool-usage-cull-cycle-review.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:245a2de1927c0f2de527770f6588187abef64fb57613b55961670443801487b3\",\"frontmatter_digest\":\"sha256:9cab09cb2738368d48c951459c8c6f3d6e6a459e4c3edfb06315db59594c33af\",\"signer\":\"seat:01MAFTXKRMYE3KYXEPEGRDKCH3\",\"sig\":\"rNwOL3rfSqlFGL9oAJHsjiDNfNS7tgpeIgrNOhmgiLTIyzXDGZ4Lx4i9RNMTouRz7xvn7LfE7BcWGGcY2SpyAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9077\",\"event\":{\"id\":\"01MAFV2MYF2KTZH03EZT2AKB90\",\"sequence\":9077,\"hash\":\"abe9751bb61cbbdb189a2eb726087a9683281a9d1ea3d595e4e7149fcf5e9b83\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

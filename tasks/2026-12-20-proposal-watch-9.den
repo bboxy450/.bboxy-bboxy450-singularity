@@ -1,0 +1,61 @@
+module tasks.`2026-12-20-proposal-watch-9`
+
+task ProposalWatch9 {
+  title "Evaluate Singularity proposal UID 9"
+  verify $ bboxy.mail_read(mailbox='singularity', uid=9)
+  brief """
+    Outcome
+
+    Compare the incoming proposal with prior decisions and project evidence.
+
+    Acceptance
+
+    Record adopt or discard with evidence and a review checkpoint. No external effects.
+
+    Verify
+
+    bboxy.mail_read(mailbox='singularity', uid=9)
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Discard the release reconstruction benchmark for now. Reviewed through UID 9
+
+    ```json
+    {
+      "op_id": "01MAAE2ZN6SHYTX80HS6AF946S",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-9.den]]",
+      "verify_result": {
+        "command": "bboxy.mail_read(mailbox='singularity', uid=9)",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Discard the release reconstruction benchmark for now. Reviewed through UID 9",
+            "reference": "reports/2026-12-20-proposal-watch-9.den — Singularity UID 9 adds a release note versus commit brief comparison to the historical evaluation idea in [[reports"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAAE3246X7YC2C9SY7JY60AE\"}"
+    created = json"\"2026-12-20T19:15:15.357Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAAE2BFHZYC5DE5XXZ1TC08H\""
+    number = json"1794292861628486"
+    report = json"{\"commit\":null,\"op_id\":\"01MAAE2ZN6SHYTX80HS6AF946S\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-9.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Discard the release reconstruction benchmark for now. Reviewed through UID 9\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T19:15:38.932Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"bboxy.mail_read(mailbox='singularity', uid=9)\",\"evidence\":[{\"criterion\":\"Discard the release reconstruction benchmark for now. Reviewed through UID 9\",\"reference\":\"reports/2026-12-20-proposal-watch-9.den — Singularity UID 9 adds a release note versus commit brief comparison to the historical evaluation idea in [[reports\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:818ae48241fc9c4968728ca4c31756f6c59c7734756ad6122adba0951a9fa778\",\"frontmatter_digest\":\"sha256:37f247a10844034175c204da03aad725c1630199825f0c8455e3dc63248ba092\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"8a3fVvKr0+NBRG2583z6/aNl3hG60LkpSOBusO0SR1x9NU43Gkw9ugtpOz7y0YN5L7pLJ3+J5H3TXgEJjVfnCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7229\",\"event\":{\"id\":\"01MAAE32X9J540XX95C9QZMHSK\",\"sequence\":7229,\"hash\":\"24857dd444149436ba7db56397183cf884db0e7700d2a3c1c97ae0dd083d2dd4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

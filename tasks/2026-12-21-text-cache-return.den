@@ -1,0 +1,29 @@
+module tasks.`2026-12-21-text-cache-return`
+
+task TextCacheReturn {
+  title "Compare cached glyphs with fresh shaping across a style round trip"
+  verify $ cargo nextest run -p bboxy450-render --lib -E "test(shape_cache_style_return)"
+  paths "crates/bbt-render/src/chrome/text_cache.rs"
+  brief """
+    ## Outcome
+    Extend the existing native cache tests with shape_cache_style_return. See [[reports/2026-12-21-proposal-watch-82.den]] and [[specs/renderer]]. Test-only. No new fonts, dependencies, public fields or runtime edits.
+    ## Acceptance
+    Hold text, width, scale and phase fixed. Switch an existing supported style A to B and back to A. At each step compare the warm shape with an independently shaped cold reference for that style. Check glyph keys, run order and origins separately from line advance and bounds. Avoid comparing cache-local atlas IDs across caches. Require a hit on return. A control that changes one origin but keeps total advance fixed must fail the comparison. Include a mismatched glyph-key control with unchanged geometry. No assumptions that every style has identical metrics.
+    ## Verify
+    cargo nextest run -p bboxy450-render --lib -E "test(shape_cache_style_return)" must run the new case and pass unattended.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T07:46:20.780Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAEBEBN39KRBPJWR6XVQC5WF\""
+    number = json"1794292861628728"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T07:46:20.780Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:ddf33f5def84c7b3f926ac662a2f9da5a2e83bd222c0420718355e2507b66daa\",\"frontmatter_digest\":\"sha256:bb2b1f85cd77dd1dab4639d759f645fba094f3d487f1785760185887276629a3\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"yoLV7x2npubYHnDdAzCxrSO0z50T/WUtRll7yOF5q596Cy0vK+G4AKG8OLl90X24gTLr7ZRW177xpLTmM0T4Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8563\",\"event\":{\"id\":\"01MAEBEC4GKZTZR351P6VZ5MQ6\",\"sequence\":8563,\"hash\":\"ced5d7dbc1f31038185ce5279a01e9f58ae2b19148e6d1cde0418a7996bca878\"}}"
+  }
+}

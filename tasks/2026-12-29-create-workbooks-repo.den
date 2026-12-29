@@ -1,0 +1,53 @@
+module tasks.`2026-12-29-create-workbooks-repo`
+
+task CreateWorkbooksRepo {
+  title "Create public bboxy450/bboxy450-workbooks under verified identity"
+  verify $ gh repo view bboxy450/bboxy450-workbooks --json visibility --jq .visibility | grep -x PUBLIC
+  paths "/Users/feral/mydev/bboxy450-workbooks/"
+  brief """
+    Create public bboxy450/bboxy450-workbooks under verified identity. Verify against GitHub and origin/main.
+
+    ## Report from seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q
+
+    Verified gh api user bboxy450 and created the public GitHub repository with gh repo create. https://github.com/bboxy450/bboxy450-workbooks. PUBLIC
+
+
+    ```json
+    {
+      "op_id": "01MB1GE547BVGJ92TBAR1ZE980",
+      "commit": null,
+      "report": "[[reports/2026-12-29-create-workbooks-repo.den]]",
+      "verify_result": {
+        "command": "gh repo view bboxy450/bboxy450-workbooks --json visibility --jq .visibility | grep -x PUBLIC",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Verified outcome",
+            "reference": "reports/2026-12-29-create-workbooks-repo.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"4TRkC+MILjcbQDOoBtnez2zFm0qxRnbHWpi1xR4TBag=\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\"}"
+    closed = json"{\"by\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"op_id\":\"01MB1GEHQ20MA2H3PDJHVJP1FT\"}"
+    created = json"\"2026-12-29T18:09:20.505Z\""
+    created_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    delegated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    id = json"\"01MB1FW4956A5Z6WYSSBVM0CXC\""
+    number = json"1794292861629253"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1GE547BVGJ92TBAR1ZE980\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-create-workbooks-repo.den]]\",\"reported_by\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"summary\":\"Verified gh api user bboxy450 and created the public GitHub repository with gh repo create. https://github.com/bboxy450/bboxy450-workbooks. PUBLIC\\n\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-29T18:19:29.957Z\""
+    updated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    verify_result = json"{\"command\":\"gh repo view bboxy450/bboxy450-workbooks --json visibility --jq .visibility | grep -x PUBLIC\",\"evidence\":[{\"criterion\":\"Verified outcome\",\"reference\":\"reports/2026-12-29-create-workbooks-repo.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a29761895cb08334d73b7ad51de6fe962789e29f1de7c919acb9b8afb53e41fd\",\"frontmatter_digest\":\"sha256:f4949b2d3a3bd09f5606ccfded5396aa314a31bd5bc42a0261ce80edabd2785b\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"sig\":\"nDjxhIAmuNu6GVizwaEn8hUxRoepy8Sw9Uhj8MQ7QXZ8JiafzZNcGbXb6R7GY7t1YnGUI+fq59blrQ8ihGUFCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11614\",\"event\":{\"id\":\"01MB1GER2XXDE0TXRBG1FRCEA8\",\"sequence\":11614,\"hash\":\"1b3f87a0a23495f5a7673e9127623778bca95a091a7d8ecaf6537495a984f594\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

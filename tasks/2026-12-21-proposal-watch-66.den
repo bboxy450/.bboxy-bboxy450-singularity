@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-66`
+
+task ProposalWatch66 {
+  title "Review Singularity proposal UID 66"
+  verify $ python_execute: verify UID 66 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 66 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 66 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep intermediate checks and decline a separate stale-answer replay
+
+    ```json
+    {
+      "op_id": "01MADFYMD2FWT4HQACWV4XXHT8",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-66.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 66 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep intermediate checks and decline a separate stale-answer replay",
+            "reference": "reports/2026-12-21-proposal-watch-66.den — Reviewed singularity UID 66 through matching UID 65. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-65.den]]. Repeats UID 27's intermediate check with a new eviction scena"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MADFYQ48TT0W5921HDTCKEHE\"}"
+    created = json"\"2026-12-21T23:45:17.861Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MADFXH7AXYG42MTJ6JMRP6HM\""
+    number = json"1794292861628682"
+    report = json"{\"commit\":null,\"op_id\":\"01MADFYMD2FWT4HQACWV4XXHT8\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-66.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep intermediate checks and decline a separate stale-answer replay\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T23:45:57.023Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 66 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep intermediate checks and decline a separate stale-answer replay\",\"reference\":\"reports/2026-12-21-proposal-watch-66.den — Reviewed singularity UID 66 through matching UID 65. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-65.den]]. Repeats UID 27's intermediate check with a new eviction scena\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f0d6cf984c1c402348b2902857d4342a512d1e4536d5cd8e12d1e6172ad9b7e5\",\"frontmatter_digest\":\"sha256:fcd7b50a32d805ec8ea05f28591b309089dc06e679fffd607ceb99b05c9ac5dc\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"ku7eUxju7p8NXe0Q+YR9BlyuKCXmNdC4j+gXygTWjI83NcsoTL/4WAFD1GJ5T1vr7xnL2ziG3z4PUlEaLXKOCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8316\",\"event\":{\"id\":\"01MADFYQWHZRDR2CDV7XFH9JPT\",\"sequence\":8316,\"hash\":\"3ca096793660fbe42cbe81b1ee2c8f2ce1f107e91a5649c47dcad0ef21511ca1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

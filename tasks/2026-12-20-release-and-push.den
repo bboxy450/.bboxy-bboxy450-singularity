@@ -1,0 +1,58 @@
+module tasks.`2026-12-20-release-and-push`
+
+task ReleaseAndPush {
+  title "Cut and push the current Singularity release"
+  verify $ make publish-release
+  brief """
+    ## Outcome
+    Operator narrowed scope to smart CI, needed tests and make release only. Land source fix and build signed local Singularity 0.3.17.
+    ## Acceptance
+    Use focused visual tests, signed commits and verify local archive, checksum and signatures. No full CI restart, tag or GitHub publication.
+    ## Verify
+    make release
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Signed Singularity 0.3.17 source pushed and local arm64 ZIP verified
+
+    ```json
+    {
+      "op_id": "01MABQT4SK4B56TG9AHX0HPNZM",
+      "commit": "548832009546d56527c34a1c658021aa4a461e45",
+      "report": "[[reports/2026-12-20-release-and-push.den]]",
+      "verify_result": {
+        "command": "make release",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Signed Singularity 0.3.17 source pushed and local arm64 ZIP verified",
+            "reference": "reports/2026-12-20-release-and-push.den — Execution 01MABK3HNVTC2JRD1FJ9ZTKAS7 completed make release DIST_DIR=target/dist-5488320095 with exit 0. shasum -a 256 -c, gpg --batch --verify, codesign --verify --deep --strict and xcrun stapler validate each exited 0."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABQT7DJ3H1SY7VZ5ADB637Q\"}"
+    created = json"\"2026-12-21T04:31:06.443Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABDW4XJ71V725B53RES7ESC\""
+    number = json"1794292861628529"
+    report = json"{\"commit\":\"548832009546d56527c34a1c658021aa4a461e45\",\"op_id\":\"01MABQT4SK4B56TG9AHX0HPNZM\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-release-and-push.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Signed Singularity 0.3.17 source pushed and local arm64 ZIP verified\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T07:24:49.705Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify = json"\"make release\""
+    verify_result = json"{\"command\":\"make release\",\"evidence\":[{\"criterion\":\"Signed Singularity 0.3.17 source pushed and local arm64 ZIP verified\",\"reference\":\"reports/2026-12-20-release-and-push.den — Execution 01MABK3HNVTC2JRD1FJ9ZTKAS7 completed make release DIST_DIR=target/dist-5488320095 with exit 0. shasum -a 256 -c, gpg --batch --verify, codesign --verify --deep --strict and xcrun stapler validate each exited 0.\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:0fe3b066fef49fc20ffbed365e19bacf6baa36217d0a1d269a6005f5f78e4fb7\",\"frontmatter_digest\":\"sha256:d7ea858812e7907edc11ec20ef8cea6591361c8ede26809ad830fc3aedf8b3a6\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"Z1+3alLMVT2b/140ONzgXembYuVnE3U8wHwT6Ol3SPbFxYG/ydiAJ1Zp8ukj3BKG7768BGVpmuR1OQzcKf57Dw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7597\",\"event\":{\"id\":\"01MABQT88XX44Y8F0Y88NN9JBH\",\"sequence\":7597,\"hash\":\"bdd7384a3a526dfaf00d62a6f7d20898999a6f558a5e18e0b835b19f3cf5f2cc\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

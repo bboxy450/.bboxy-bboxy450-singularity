@@ -1,0 +1,53 @@
+module tasks.`2026-12-18-release-0-3-11`
+
+task Release0311 {
+  title "Singularity 0.3.11 release: old harness sessions open fast"
+  verify $ gh release view singularity-v0.3.11 --repo bboxy450/releases --json tagName -q .tagName | grep -q singularity-v0.3.11
+  brief """
+    # Singularity 0.3.11 release
+
+    **Outcome:** 0.3.11 ships harness ced1041 (old sessions open on their newest items; older history pages in).
+
+    **Acceptance:** notarized signed ZIP, signed tag v0.3.11, GitHub release singularity-v0.3.11 with zip/sha256/asc, cask bumped, site VERSION 0.3.11 deployed.
+
+    Asked: operator 2026-12-18 ("cut release quick").
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    0.3.11 released: notarized ZIP, signed tag v0.3.11, GitHub release with zip/sha256/asc, cask 8e55444, site 0.3.11 deployed.
+
+    ```json
+    {
+      "op_id": "01MA5K854YF1NC1W6YGDX70TZX",
+      "commit": "43e10932a3713a521237596eb2f70971b1fa8fd0",
+      "report": "[[reports/2026-12-18-release-0-3-11.den]]",
+      "verify_result": {
+        "command": "gh release view singularity-v0.3.11 --repo bboxy450/releases --json tagName -q .tagName | grep -q singularity-v0.3.11",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"36FYhR8idCewJ6LMwdb+5Kqtqe6Fz0sQQDR3F3AIVyY=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA5K8814WNGY8TSN3GPWH3ES\"}"
+    created = json"\"2026-12-18T21:23:37.710Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA5GKZ70ZR5TC572MY97CX36\""
+    number = json"1794292861628381"
+    report = json"{\"commit\":\"43e10932a3713a521237596eb2f70971b1fa8fd0\",\"op_id\":\"01MA5K854YF1NC1W6YGDX70TZX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-18-release-0-3-11.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"0.3.11 released: notarized ZIP, signed tag v0.3.11, GitHub release with zip/sha256/asc, cask 8e55444, site 0.3.11 deployed.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-18T22:09:39.628Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"gh release view singularity-v0.3.11 --repo bboxy450/releases --json tagName -q .tagName | grep -q singularity-v0.3.11\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2aa71622042e6b0347e9c9f37c66a0f65fc3fe9650b199c316bbd3901713cbf4\",\"frontmatter_digest\":\"sha256:aae67e98f74d371850d1e0fc0f1721fd0dc2be6ae664d0a85fae0d2ced445b26\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"1do3XEN5CeYkfoaG32pzYKeosXT2efNBZp7pdAI+3smyC7AK9tTbx5jJ4jXXX92YDBOgoLl4sMvml7sq3W7jCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6578\",\"event\":{\"id\":\"01MA5K88XGZ9TG9XXEWEZKCP0G\",\"sequence\":6578,\"hash\":\"ce564ccb25976a41895b7433be6a46dcc0ae3965e9b1a8b3c4ff0d57b4da2887\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

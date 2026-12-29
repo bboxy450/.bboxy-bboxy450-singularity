@@ -1,0 +1,62 @@
+module tasks.`2026-12-23-remove-canvas-prompts`
+
+task RemoveCanvasPrompts {
+  title "Remove canvas mentions from harness prompts"
+  verify $ make check-plugin-skills
+  paths "crates/", "AGENTS.md", ".bboxy/skills/", "scripts/", "Makefile"
+  brief """
+    ## Outcome
+    Harness prompts no longer mention canvas.
+    ## Acceptance
+    Inspect launch text, skills and harness sources. Remove references and verify rendered prompts.
+    ## Verify
+    `make test-plugin-skills` plus targeted checks.
+    Include shared dotagents guidance and the harness orientation example.
+    Operator requested targeted tests and landing to main only. No release.
+
+    ## Report from seat:01MAHYNBT9CPD4HGQF7ZHPDCBD
+
+    Removed canvas instructions from harness discovery
+
+    ```json
+    {
+      "op_id": "01MAKH06QB3HRBZFRSNQCZJ5B6",
+      "commit": "5ce6c3cdff703e38411ff4d71654bf25f667b5ca",
+      "report": "[[reports/2026-12-23-remove-canvas-prompts.den]]",
+      "verify_result": {
+        "command": "make test-plugin-skills",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Removed canvas instructions from harness discovery",
+            "reference": "crates/bbt-mux/tests/mcp.rs checks initialized instructions and the entire tool catalogue. e632aabce pins the cleared harness example, retained by 31d4d3a. Shared instructions changed at 3d173e29a2322bf7266202865322f3a42b2a2d62.\n\nVerified on origin/main at 5ce6c3cdff703e38411ff4d71654bf25f667b5ca. make test-plugin-skills exited 0. Full gate log /Us"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"crates/\",\"AGENTS.md\",\".bboxy/skills/\",\"scripts/\",\"Makefile\",\"/Users/feral/.agents/AGENTS.md\",\"crates/bboxy450-harness/src/python_execute/mod.rs\"]"
+    assignee = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"x47ycBtNbc80gYQc+SyXaPrAMI3i+S9Bj1lBbgf72C4=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAKH09ER3G1NHVKTPHDQ92WY\"}"
+    created = json"\"2026-12-23T17:46:57.309Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAJ06TN7VNHXJ7SXSFP6M51F\""
+    number = json"1794292861628856"
+    report = json"{\"commit\":\"5ce6c3cdff703e38411ff4d71654bf25f667b5ca\",\"op_id\":\"01MAKH06QB3HRBZFRSNQCZJ5B6\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-23-remove-canvas-prompts.den]]\",\"reported_by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"summary\":\"Removed canvas instructions from harness discovery\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-24T07:59:43.852Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify = json"\"make test-plugin-skills\""
+    verify_result = json"{\"command\":\"make test-plugin-skills\",\"evidence\":[{\"criterion\":\"Removed canvas instructions from harness discovery\",\"reference\":\"crates/bbt-mux/tests/mcp.rs checks initialized instructions and the entire tool catalogue. e632aabce pins the cleared harness example, retained by 31d4d3a. Shared instructions changed at 3d173e29a2322bf7266202865322f3a42b2a2d62.\\n\\nVerified on origin/main at 5ce6c3cdff703e38411ff4d71654bf25f667b5ca. make test-plugin-skills exited 0. Full gate log /Us\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:bc4516d8294626c848aac300e625f7619f39941ffbf4e260ecf828fc4430966c\",\"frontmatter_digest\":\"sha256:8d0f9e9aefb75180ca9be12f11b47b6cb9c443dccb6e54b3b32a071bdde0e457\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"1ulY3Ae1gvo7XB8rKAZgRGfHD3IX2xmGgaKGObriwWKPXknfVfL2ihguF1qy870Dwi24In7OILsdXEi8mxZNCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10157\",\"event\":{\"id\":\"01MAKH0AB8T1XH7D0CTBNRC0QJ\",\"sequence\":10157,\"hash\":\"9dc7b9457a8bd750f9cf17b01079584130aacc2d9ae8f539e0378d0c6d2b7407\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

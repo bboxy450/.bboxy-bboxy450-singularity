@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-futures-10`
+
+task Futures10 {
+  title "An offline physical experience, no screen and no recorded personal traces"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: An offline physical experience, no screen and no recorded personal traces. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-10.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSZJ80DRV5NZAZG99724T3
+
+    The undo seam converts a gesture at a mending table into a dependency-sensitive undo test. Retain a standard punched clause and discard the arrangement, with no personal recording. Thought experiment only.
+
+    ```json
+    {
+      "op_id": "01MAJTDXN1F2HGS1HJFQ51ZEMT",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-10.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZJ80DRV5NZAZG99724T3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTJ0H3CF74XADM6JQVSZ2Z\"}"
+    created = json"\"2026-12-24T01:24:35.909Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTCRWDAJXBQRFE3C15DMDF\""
+    number = json"1794292861628913"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTDXN1F2HGS1HJFQ51ZEMT\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-futures-10.den]]\",\"reported_by\":\"seat:01MAJSZJ80DRV5NZAZG99724T3\",\"summary\":\"The undo seam converts a gesture at a mending table into a dependency-sensitive undo test. Retain a standard punched clause and discard the arrangement, with no personal recording. Thought experiment only.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:27:28.417Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:d74b80875b42ff343db1a9d45eebfb78f481ccedeb62039831d9e3be7073eb0c\",\"frontmatter_digest\":\"sha256:e2290da2c18e59b25b5f9bb7bdaf41155b38ac07717ddeed6f29125101b76b3d\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"oJFySrenZFrykLAO9IC/WDBnDx9cZpkAvt4MVfOlVR5RofwDR9tt1eNkJ+p9rqO1QrKR59THQP7eB8e9D/iABw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9713\",\"event\":{\"id\":\"01MAJTJ2H264YP76E48B4Q34MH\",\"sequence\":9713,\"hash\":\"96e4e5f275f2742fc62386614d10a0dbddb06ed4d61f24883802fd4f41e01dd5\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

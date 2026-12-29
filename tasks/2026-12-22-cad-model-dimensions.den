@@ -1,0 +1,29 @@
+module tasks.`2026-12-22-cad-model-dimensions`
+
+task CadModelDimensions {
+  title "Verify CAD plate dimensions at the model port"
+  verify $ cargo nextest run --locked -p bboxy450-servitor-kit --test kits -E "test(cad_model_dimensions)"
+  paths "crates/bboxy450-servitor-kit/tests/kits.rs"
+  brief """
+    ## Outcome
+    Extend the existing headless kit tests with cad_model_dimensions for the CAD guest. See [[reports/2026-12-22-proposal-watch-86.den]]. Test only, no runtime changes or new formats.
+    ## Acceptance
+    Verify guest metadata declares millimetres. Drive the existing guest with scripted inputs, capture the model port on E and compare parsed values against the initial 120 by 60 by 6 plate with three 8 mm holes. Edit to unequal width and depth limits and add a hole. Require a fresh export with width 300, depth 20 and four holes, thickness and diameter unchanged. A fixture swapping width and depth must fail the same comparison. No network, external files or hardware.
+    ## Verify
+    cargo nextest run --locked -p bboxy450-servitor-kit --test kits -E "test(cad_model_dimensions)" must execute the new case and pass.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T09:46:14.137Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAEJ9VXKB08A846S3MZV2QG3\""
+    number = json"1794292861628737"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T09:46:14.137Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:ba4cf1916676bb29cf67854faba18e0d3d96cdb42711b3bcf9ac15e3804b97a3\",\"frontmatter_digest\":\"sha256:ee7ab60c695905d48b92fc519b2d3127d158bc0b9c7806c333ca579420793ffb\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"NXOSVyQw5pc6D5wJrEHai6KJLJPCrmGNS0jYXiJoVkbls9HLotWQzpRUoGrHm1KcRctJBA5KzW6DJUc1TyWuCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8613\",\"event\":{\"id\":\"01MAEJ9WV3BRF451X7BJY8XWVV\",\"sequence\":8613,\"hash\":\"97ad6f872d5dc4e96b05ea4ea73de8ead5a07ef9cf11fc63a9668921e414798b\"}}"
+  }
+}

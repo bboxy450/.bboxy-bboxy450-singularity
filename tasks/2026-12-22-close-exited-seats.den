@@ -1,0 +1,61 @@
+module tasks.`2026-12-22-close-exited-seats`
+
+task CloseExitedSeats {
+  title "Closing a seat whose process exited (exit 1) does nothing"
+  verify $ cargo nextest run -p bbt-mux -E 'test(exited_seat)'
+  brief """
+    ## Outcome
+    The sidebar close button (and seat_close) closes a seat whose harness process has exited with a non-zero status.
+
+    ## Acceptance
+    - Cause named from the code and the live refusal on this Mac (Mobile swarm: Sable, Vesper).
+    - A test reproduces the refusal and passes with the fix.
+    - The two stuck seats can be closed.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFSK13F6341BD0SKSB8P7KK
+
+    Exited seats close through the window with the usual undo; 1 regression test passes; pushed to main.
+
+    ```json
+    {
+      "op_id": "01MAFVPXMG6NSGZBTW0Y26VKY8",
+      "commit": "1d72038562e93e466c0db0911506155090fd9228",
+      "report": "[[reports/2026-12-22-close-exited-seats.den]]",
+      "verify_result": {
+        "command": "cargo test -p bboxy450-term-mux --test it exited_seat",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "test reproduces and passes",
+            "reference": "https://github.com/bboxy450/bboxy450-singularity/commit/1d72038562e93e466c0db0911506155090fd9228"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"hwq5kZ3/nmKutckilVISJv1gGi4TXyjBbMZy0czBa5E=\",\"signer\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\"}"
+    closed = json"{\"by\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"op_id\":\"01MAFVQ0B12W9Y8X2F63RBBHD9\"}"
+    created = json"\"2026-12-22T21:19:20.453Z\""
+    created_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    delegated_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    id = json"\"01MAFSZ02NG4SSB36GY6802T9Z\""
+    number = json"1794292861628812"
+    report = json"{\"commit\":\"1d72038562e93e466c0db0911506155090fd9228\",\"op_id\":\"01MAFVPXMG6NSGZBTW0Y26VKY8\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-close-exited-seats.den]]\",\"reported_by\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"summary\":\"Exited seats close through the window with the usual undo; 1 regression test passes; pushed to main.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T21:49:56.160Z\""
+    updated_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    verify = json"\"cargo test -p bboxy450-term-mux --test it exited_seat\""
+    verify_result = json"{\"command\":\"cargo test -p bboxy450-term-mux --test it exited_seat\",\"evidence\":[{\"criterion\":\"test reproduces and passes\",\"reference\":\"https://github.com/bboxy450/bboxy450-singularity/commit/1d72038562e93e466c0db0911506155090fd9228\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:bcc0cb420eddc74bf616f6e33dbff2c4e8de80687a2923e8337d00e6b1f20156\",\"frontmatter_digest\":\"sha256:77dccc340b1e4aa6ea678a7fa0f76ce9bcf9fd635e4f31f4e508e5425dd994bf\",\"signer\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"sig\":\"bwI+5VXUKT9C145ZT/ATnBy1QBCujC61UeuLvuNqMel+quuzDgMGh3Ur+MuWGTMlX5oqHp32YyBzYAEnShUpDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9115\",\"event\":{\"id\":\"01MAFVQ15QCVM7DJ6RVKRC0NKM\",\"sequence\":9115,\"hash\":\"c5d568c5048ae4e6785af9684811ee2909ba7692e2f84332b1d2f52cde67be59\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

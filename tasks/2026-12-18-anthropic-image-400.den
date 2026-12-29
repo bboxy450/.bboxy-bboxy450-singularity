@@ -1,0 +1,53 @@
+module tasks.`2026-12-18-anthropic-image-400`
+
+task AnthropicImage400 {
+  title "Harness: images attach through the Anthropic API without a 400"
+  verify $ true
+  brief """
+    # Images attach through the Anthropic API
+
+    **Outcome:** a harness seat on an Anthropic API profile sends an attached image and gets an answer, not HTTP 400.
+
+    **Acceptance:** the request body the provider builds for an image matches the Messages API image block; a test pins it; the fix is on harness main and pinned in term.
+
+    Asked: operator 2026-12-18 ("in harness using anthropic api i cant attach images it gets 400 error, fix that, quick land on main").
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Images reach Anthropic as base64 image blocks (harness 3584365, term 08eb9aa42); the operator's 400 was the 0.3.8 mid-turn-trim bug fixed in 0.3.9+.
+
+    ```json
+    {
+      "op_id": "01MA5N2VMZ92CVYPTDERRNE3E5",
+      "commit": "08eb9aa4229e6332e8415c38a783c6cc6a710547",
+      "report": "[[reports/2026-12-18-anthropic-image-400.den]]",
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"36FYhR8idCewJ6LMwdb+5Kqtqe6Fz0sQQDR3F3AIVyY=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA5N2Y74B8WZ9DCK87BSQEFB\"}"
+    created = json"\"2026-12-18T22:23:06.881Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA5M0WD2SS4C1WJMTZ8D673E\""
+    number = json"1794292861628394"
+    report = json"{\"commit\":\"08eb9aa4229e6332e8415c38a783c6cc6a710547\",\"op_id\":\"01MA5N2VMZ92CVYPTDERRNE3E5\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-18-anthropic-image-400.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Images reach Anthropic as base64 image blocks (harness 3584365, term 08eb9aa42); the operator's 400 was the 0.3.8 mid-turn-trim bug fixed in 0.3.9+.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-18T22:41:42.782Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c68eccacb9c33ebd6a8bf1067e338a0b0130d2284439befb3777aecc6baf2429\",\"frontmatter_digest\":\"sha256:9599abba342776e0831ce2588ba265f8d02acb76bfefc2941d4f21beaff27cbd\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"uynwrBrMNgD9tVsfFJiQKERCZ7PbGAaH+Ns86SmILNmihcG7aYB+k9s1Bg3F0qm/Jy2CS0dd2MCl84uUJoImCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6648\",\"event\":{\"id\":\"01MA5N2YZR3N0PT32YXXQJY82S\",\"sequence\":6648,\"hash\":\"26851fb02dade15f465a5c69b8c454e099c5cc291b55b1d74901714d615f4c91\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

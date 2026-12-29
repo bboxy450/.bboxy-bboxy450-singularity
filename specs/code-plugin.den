@@ -1,0 +1,88 @@
+module specs.`code-plugin`
+
+spec CodePlugin {
+  title "Code search and index as a WASM plugin on Tree-sitter compiled to WebAssembly"
+  status Draft
+  body """
+    # Code search and index as a WASM plugin
+
+    Status: draft, 2026-12-22. Task: [[tasks/2026-12-22-code-search-wasm-plugin]].
+
+    **Intent.** `bboxy_code` (read, search, symbol, files, outline, den_check, contracts) becomes a plugin named `code`: one `.wasm` file that parses with Tree-sitter compiled to WebAssembly, keeps an index, and is told when files change. The plugin surface gains what an indexer needs, and every later plugin gets it too.
+
+    ## 1. The library
+
+    The name the operator saw was not found under "wasm sitter". The candidates, all real:
+
+    | Candidate | What it is | Fit |
+    |---|---|---|
+    | Tree-sitter's own `wasm` feature (`tree_sitter::WasmStore`) | The native library loads a grammar built as `.wasm` through an embedded wasmtime | Host-side only. A plugin is already WASM and cannot embed wasmtime, so this is for loading grammars from the host, not for a plugin |
+    | arborium (bearcove) | A fork of the Tree-sitter crate tuned for WASM targets, with about 70 permissively licensed grammars as Rust crates behind feature flags | Best fit: grammars link into the plugin, one feature per language |
+    | web-tree-sitter, `tree-sitter-wasm`, `@vscode/tree-sitter-wasm`, `@sourcegraph/tree-sitter-wasms` | The JavaScript binding and prebuilt grammar `.wasm` files for it | Needs a JavaScript host. Not for us |
+
+    Credit, if arborium is used: "Adapted from" or dependency notice per its licence, in `ATTRIBUTION.md` and the plugin header.
+
+    ## 2. Today
+
+    | Fact | Evidence |
+    |---|---|
+    | 2,177 lines, seven tools, a stdio MCP server | `crates/bboxy450-code/src` |
+    | Tree-sitter 0.24, four grammars linked natively: Rust, Go, Python, TypeScript | `Cargo.toml`, `src/syntax.rs` |
+    | Text search runs the `rg` binary; structural search runs the `ast-grep` binary; a file at a revision runs `git` | `src/search.rs:172,302`, `src/lib.rs:317` |
+    | No index: "Nothing is cached and nothing is written" | `README.md` |
+    | The plugin runtime gives a plugin its served root, a data directory, and `process.run` for programs the module names | `crates/bboxy450-term-wasm/src/lib.rs` header |
+    | A plugin can already register tools, hooks and bus hooks | `crates/bbt-plugin-sdk/src/lib.rs` `tool`, `hook`, `bus_hook` |
+
+    ## 3. The plugin
+
+    ```mermaid
+    flowchart LR
+      A[seat: plugins.code.search, read, symbol] --> P[code.wasm]
+      P --> TS[Tree-sitter and grammars, linked in]
+      P --> IX[index in the plugin data directory]
+      H[host] -->|files changed| P
+      P -->|process.run, declared| RG[rg, ast-grep, git]
+    ```
+
+    Step 1 keeps `rg`, `ast-grep` and `git` as declared programs: the plugin runtime already allows it, so the crate moves with its behaviour unchanged. Step 3 replaces `rg` with the index and the `grep` crates, and `ast-grep` with `ast-grep-core`, both linked in; then the plugin needs no outside binary and runs the same on any machine, including through the [[wormhole]].
+
+    Python: `plugins.code.search(patterns=[...])`, `.read`, `.symbol`, `.files`, `.outline`, and `plugins.code.sql("select path, kind, name, line from symbols where name = ?", ...)` over the index. `tools.bboxy_code.*` stays as a name for it until the move is done.
+
+    ## 4. What the plugin surface gains
+
+    | Addition | Meaning | Guard |
+    |---|---|---|
+    | `watch(globs)` | The host tells the plugin which files under its served root changed, coalesced, with a budget per batch | Only inside the granted root; a slow plugin gets the next batch late, never a queue without bound |
+    | `worker` | The plugin may stay running between calls and do work on its own (build the index, re-parse changed files) | Named in the manifest, shown as a span in the Plugins page, CPU and memory capped, stoppable from there |
+    | `sql` over its own store | Already the convention ([[2026-12-22-plugin-tool-surface]]); the indexer is its first real user | Read-only from seats |
+
+    These are general: a linter, a test watcher or a docs indexer is the same three registrations.
+
+    State and safety, to model before building (Yarn, with a broken control): index generation against file generation (a query never answers from an index older than a change it was told of without saying so); a change during a rebuild; the worker stopped mid-write; A then B then A edits; two roots.
+
+    ## 5. What must be measured first
+
+    One number decides step 1: search and outline latency of the WASM build against the native crate on this repository. Expect Tree-sitter parsing about 1.5 to 2 times slower in WASM and no threads in `wasm32-wasip1`. `read` (58% of measured use) is unaffected. If search through `process.run` stays within 1.3 times native, move. If not, the index (step 3) comes before the move.
+
+    Unknown until tried: whether Tree-sitter's C code builds for `wasm32-wasip1` here. Homebrew clang has the wasm32 target; no WASI sysroot is installed. arborium exists to solve this, which is the reason to try it first.
+
+    ## 6. Order
+
+    1. Build the crate for `wasm32-wasip1` behind the plugin SDK, `rg`, `ast-grep` and `git` declared; run the existing tests against it; measure.
+    2. `watch` and `worker` in the SDK and host, with the model.
+    3. Index (symbols, trigram) in the data directory; `sql`; drop the outside binaries.
+    4. Remove the native `bboxy450-code` MCP server and the app's `code` entry.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T02:23:20.137Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAGBBMARYAA426HNYYM53V0H\""
+    number = json"1794292861628843"
+    updated = json"\"2026-12-23T02:23:20.137Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:d9f3129069a7e30b5938b954428ea702ded97323f07e04c720b7baa6759f9964\",\"frontmatter_digest\":\"sha256:9eeb5bd8d95c2fd6e7bca9b93f5559f27d2ddd05e998cab56e899c4e07b5bf84\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"vrXhliGJ9GOYtkfRT6Hog3IcxW8ZXcOTHjeKq3psDg5KWaV3j/ToIcNsoHsLGSDAmGhqqI4HjcyscyeGnJTRBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9234\",\"event\":{\"id\":\"01MAGBBMNPXM028FRC8ZFSA34P\",\"sequence\":9234,\"hash\":\"00b4a7cf010b3efdece6ec864964beeb0f8719503fae0479fefc79e2769685be\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

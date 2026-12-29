@@ -1,0 +1,75 @@
+module tasks.`2026-12-25-wh-flytest`
+
+task WhFlytest {
+  title "Wormhole flytest — Implement unattended Fly"
+  verify $ git diff --check HEAD^ HEAD
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement unattended Fly.io end-to-end fixture and cleanup scripts only scripts/wormhole-fly* (Dockerfile included if needed). No live deploy yourself. I run with make. Use flyctl, personal account bboxy450@gmail.com, throwaway unique owner app on Fly, no public ports, clean exact owned resources on failure/success; two headless machines and optional scale to 20. Stage Linux amd64 binaries bboxy450-singularity bboxy450-harness bboxy450-term-remote from target/linux-amd64/; private one-use test accounts. Coordinate integration with me: provide Python context manager in scripts/wormhole_fly.py (also authorized) fleet(directory:Path,binaries:Path,count:int) yielding list of dict configs mode:fly,host:string,run_dir:string,program:string, machine id where necessary, for use with my client driver. Communication: contact Kite Frost to align carrier. Local directory/<n>/wormhole/identity prebuilt by me per node (no root secret), deploy only that identity under remote RUN/wormhole/identity. No test credentials in images or logs. Include cleanup assertions. Test dry run. Warn me if CLI issues.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-flytest. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git diff --check HEAD^ HEAD`
+
+    ## Report from seat:01MAQ94NYWVTWV7TCCCGD2KCJQ
+
+    Private Fly fleet and cleanup dry tests passed 3/3 at 2 and 20 nodes. git diff --check HEAD^ HEAD exited 0. Cherry-pick 4226f7b4ae9cdd8c62a0d12caeafacd906a83ed6. Added fleet and offline checks, removed no existing code. Only staged files and confirmed owned app are deleted. Kite confirmed machine key and term-remote program. No live deploy. make test-licenses exited 2 due to missing harness submodule, standalone source notices passed. [[reports/2026-12-25-wh-flytest]]
+
+    ```json
+    {
+      "op_id": "01MAQ9ANQ4H9NSV3T6683NAX5V",
+      "commit": "4226f7b4ae9cdd8c62a0d12caeafacd906a83ed6",
+      "report": "[[reports/2026-12-25-wh-flytest.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+    ## Amendment
+    Fix fleet on your existing private branch. Use provisioned identity DIRECTORY (seed root grant.json revocations.jsonl only, empty revocations ok), validate distinct keys and start headless node on each with git init and --no-ctl --unattended --test-account /tmp/private --repository /tmp/repo --run-dir /run/bboxy. Ensure per-machine SFTP and exec, private mode, bounded start wait for instance.sock, cleanup, dry test only. Inspect vesper25-ship. No live deploy.
+
+    ## Report from seat:01MAQ94NYWVTWV7TCCCGD2KCJQ
+
+    Follow-up 452342a11f8b58efaf318a37775a867e9cf1c1a0 ready to cherry-pick. git diff --check HEAD^ HEAD exited 0, four offline tests passed and shell witness rejected absent socket and accepted present socket. Removed single-file upload, added distinct seed and grant subject checks, four private files per machine, git init and headless node startup with bounded socket wait. No live deployment. [[reports/2026-12-25-wh-flytest-nodes]]
+
+    ```json
+    {
+      "op_id": "01MAQ9PZAGZRMD6PS189G2HZNY",
+      "commit": "452342a11f8b58efaf318a37775a867e9cf1c1a0",
+      "report": "[[reports/2026-12-25-wh-flytest-nodes.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ94NYWVTWV7TCCCGD2KCJQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGKP3WE8K4Q9J9EN796RDD\"}"
+    created = json"\"2026-12-25T18:59:15.869Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ94NHN12X4P9X3MVGXCT76\""
+    number = json"1794292861629056"
+    report = json"{\"commit\":\"452342a11f8b58efaf318a37775a867e9cf1c1a0\",\"op_id\":\"01MAQ9PZAGZRMD6PS189G2HZNY\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-flytest-nodes.den]]\",\"reported_by\":\"seat:01MAQ94NYWVTWV7TCCCGD2KCJQ\",\"summary\":\"Follow-up 452342a11f8b58efaf318a37775a867e9cf1c1a0 ready to cherry-pick. git diff --check HEAD^ HEAD exited 0, four offline tests passed and shell witness rejected absent socket and accepted present socket. Removed single-file upload, added distinct seed and grant subject checks, four private files per machine, git init and headless node startup with bounded socket wait. No live deployment. [[reports/2026-12-25-wh-flytest-nodes]]\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:29:03.491Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f01ee910a110d235c2c205a19ddf15a30d30826ccd5b3e7bf288d5efb5be9a82\",\"frontmatter_digest\":\"sha256:3dbe58b03b2d5a28caf7487d1f834437cdd5af76dd538969aff07b53d0a80062\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"J5UxhSteoemJLFgVQuksPJ3AcEg7sSvG6IDNwVWArDy5yCE8fh6KJZ3s6Ss77gReu9+TeGIjEd+r2JvSEBjACA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10784\",\"event\":{\"id\":\"01MARGKQJ60C7KWKRCQGWN9WHF\",\"sequence\":10784,\"hash\":\"cee3973d1e89b7f086db0a259912bab11bd00c4aa542e6bcf47ea0ea41b010b3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-public-turtle-contest`
+
+task PublicTurtleContest {
+  title "Four public Lanternkit contest entries and shared critique"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Four teams each produce a distinct public playable research prototype and defend their choices. Acceptance — read actual sources, check authors, verify builds, public Pages and group debate, then rethink Velvet Glitch. Native group chat only. Verify git rev-parse HEAD for reference plus per-entry browser evidence.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Four signed playable entries checked on Pages
+
+    ```json
+    {
+      "op_id": "01MAKANE4WRAD0ZZDXV3C2FRPE",
+      "commit": null,
+      "report": "[[reports/2026-12-23-public-turtle-contest.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Four signed playable entries checked on Pages",
+            "reference": "reports/2026-12-23-public-turtle-contest.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAKANGVFFYYBNDZ7MJ7V00W7\"}"
+    created = json"\"2026-12-24T05:49:26.725Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK9HR0G61K8M62DDVMHGJB0\""
+    number = json"1794292861628979"
+    report = json"{\"commit\":null,\"op_id\":\"01MAKANE4WRAD0ZZDXV3C2FRPE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-public-turtle-contest.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Four signed playable entries checked on Pages\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T06:08:59.449Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Four signed playable entries checked on Pages\",\"reference\":\"reports/2026-12-23-public-turtle-contest.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:3e4f571fd2692516f763006ddd8965bdfba689010d5fd52e323e4276ac2b4a05\",\"frontmatter_digest\":\"sha256:c9eb09ffd413a39ad31c89bb33864085d6d2c4cd383e33df99dd626924608160\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"hT+3ZkSxXup8tXw2NCKYpqcMEw1y7p5as/DpJPtCR0Vqo2x4lk/CiI0Kt8sH4YPS4o64GqnEQeSUNWASfe61Cw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10109\",\"event\":{\"id\":\"01MAKANHN5A8KQB3NM0B9790NJ\",\"sequence\":10109,\"hash\":\"2ba3f3124d5b717e57db110765306e9db303fbf9e321d576933d8ac135c5939c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

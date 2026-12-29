@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-22`
+
+task ProposalWatch22 {
+  title "Evaluate Singularity proposal UID 22"
+  verify $ python_execute: verify UID 22 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 22 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 22 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 22. Discard voice packet replay markers for now
+
+    ```json
+    {
+      "op_id": "01MAB4E4B22M0PE4KNG5TY1VWA",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-22.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 22 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 22. Discard voice packet replay markers for now",
+            "reference": "reports/2026-12-20-proposal-watch-22.den — Read-only singularity inbox 22–1. Read UID 21 at [[reports/2026-12-20-proposal-watch-21]] and complete UID 22. Packet loss timing differs from UID 15's model latency.\n\nDiscard timeline markers and loss counts for now. At"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAB4E6VVGDAHTBH88WH97B9N\"}"
+    created = json"\"2026-12-21T01:45:27.634Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAB4CV3A7DANDTDMPHJS9ARJ\""
+    number = json"1794292861628517"
+    report = json"{\"commit\":null,\"op_id\":\"01MAB4E4B22M0PE4KNG5TY1VWA\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-22.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 22. Discard voice packet replay markers for now\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T01:46:13.113Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 22 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 22. Discard voice packet replay markers for now\",\"reference\":\"reports/2026-12-20-proposal-watch-22.den — Read-only singularity inbox 22–1. Read UID 21 at [[reports/2026-12-20-proposal-watch-21]] and complete UID 22. Packet loss timing differs from UID 15's model latency.\\n\\nDiscard timeline markers and loss counts for now. At\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7079bdf01010e60a67c718bd566e24c70f325c063af02e4ab202e9faece3bc62\",\"frontmatter_digest\":\"sha256:b491e335ba9a30042b151165202c6cab1e8830cc2fd31888f3c7577fc0382710\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"5s8x4DSgo2a7pl9U4kOHBnMjLIRLiJbN0N/gEWkErkBa9uFaxvSxhVyyVWwSJWrP/QPQbcLcpspAeefrzkstBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7409\",\"event\":{\"id\":\"01MAB4E7V0SY6SZ9RMZ4A3D0DQ\",\"sequence\":7409,\"hash\":\"4fabc94c23000c54267073464b7e905f43237dd490dffca6c06bea6835162680\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

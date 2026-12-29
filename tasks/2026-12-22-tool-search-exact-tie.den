@@ -1,0 +1,29 @@
+module tasks.`2026-12-22-tool-search-exact-tie`
+
+task ToolSearchExactTie {
+  title "Prefer exact MCP tool names when keyword scores tie"
+  verify $ cargo nextest run --lib -E "test(tool_search_exact_tie)"
+  paths "crates/bboxy450-harness/src/tools.rs"
+  brief """
+    ## Outcome
+    In the harness tool search comparator, use equality of the original query and full case-sensitive wire name only after equal scores and before alphabetical ordering. Keep the current tokenizer, permissions, limit and discovery behavior. See [[reports/2026-12-22-proposal-watch-87.den]]. No Den or code search edits.
+    ## Acceptance
+    Use the real registry with two synthetic tools mcp__demo__mail_bulk_read and mcp__demo__mail_read. Both descriptions mention both names. In both insertion orders show the current limit-one miss and then require either exact name to find itself. Require unchanged full ordering for prose, unqualified aliases, case variants, neither-match and unequal scores. Check the limit-one found set excludes the other tool in a fresh registry. Discard the change if the existing implementation passes the exact cases or unrelated ordering changes.
+    ## Verify
+    Run cargo nextest run --lib -E "test(tool_search_exact_tie)" inside the harness checkout. Verify a nonzero test count and apply ordinary repository gates.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T10:15:58.835Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAEM0BAJHCT3NS2EV8T6EPCM\""
+    number = json"1794292861628740"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T10:15:58.835Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:ebf03f15aca2338cb5468bed9b1bdc9243013824d155c9f69c151d693bd0869a\",\"frontmatter_digest\":\"sha256:2cbd7ba4a3efb41e21d82edb0d36c4ca1b5782f526acd95b13a8f377939d901d\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"HOwV/Ojtt42XYy8FmBihDwxK2ygmCXgxE8hB2FqzUb+8G124vTJto2kYAfZ8ohrcKE5EbWI4fJe2v2SNd5VBDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8627\",\"event\":{\"id\":\"01MAEM0BPZBMAJAQB0VNQPFGFT\",\"sequence\":8627,\"hash\":\"11601c08f97a6367ee542e39a1157a0d1a3882d34778c2682c7622c3445eda01\"}}"
+  }
+}

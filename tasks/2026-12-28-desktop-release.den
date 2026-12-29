@@ -1,0 +1,54 @@
+module tasks.`2026-12-28-desktop-release`
+
+task DesktopRelease {
+  title "Publish signed notarized Singularity patch release from updated main and verify GitHub assets"
+  verify $ make publish-release
+  paths "Cargo.toml", "Cargo.lock", "CHANGELOG.md", "release"
+  brief """
+    ROLE: EXECUTOR
+    Outcome and acceptance — Publish signed notarized Singularity patch release from updated main and verify GitHub assets. Use private worktree and repository gates. Verify with `make publish-release`. Release must contain signed main dbc8f07c725e63d3a06f0c961efe1ae4e3fb74f0 with all six Movement graphs and sidebar quick graph, via the desktop source or mobile vendor pin. Verify ancestry before publishing. Operator resumed release after Ctrl+Enter lands. Verify latest harness and main before release. Fix the two Movement Clippy failures observed on 4eee5c8bb, preserving rendering and refresh cadence.
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Published notarized Singularity 0.3.22 and verified all three public assets.
+
+    ```json
+    {
+      "op_id": "01MB0V5QVBWYC2S2737CRZRCXV",
+      "commit": "ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59",
+      "report": "[[reports/2026-12-28-desktop-release.den]]",
+      "verify_result": {
+        "command": "make publish-release",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Publish signed notarized Singularity patch release from updated main and verify GitHub assets",
+            "reference": "make stage-dream-worker timed out once then passed. Updated Cargo.lock, app manifest, site/site.js and Dream tuple. Movement lint fixed in movement.rs. Two interrupted earlier gates superseded after upstream changes. make test exited 2 for Clippy then 2 for formal inventory, then 0 on ae683d458. 18 invariants, 10 slow checks skipped. make land-gate LAND_GATE_LOG=target/ci-local.log exited 2 on disk, then 0 after private intermediate cleanup. make publish-release, git verify-tag v0.3.22, gh release view, shasum and gpg --verify exited 0. Main and signed tag equal ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59. Apple stapling check passed. GitHub asset digests matched disk. ZIP fdbfbb14d6dd98004cc0812212929e1ddf53be6e9299b36fbf531e5497b754fa. Clean release worktree. https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.22"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"Cargo.lock\",\"crates/bboxy450-term/Cargo.toml\",\"crates/bbt-mux/src/logic/dream-c1-worker-build.txt\",\"site/site.js\",\"crates/bboxy450-term/src/movement.rs\"]"
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"xEGIyScyHfuQcSdYIxARMMwCZQ3HLhpGESjMD12u/y4=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB0V5TVNBDAH46V9ESKDJMD2\"}"
+    created = json"\"2026-12-28T21:47:39.351Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MAZ9Z4XR29WWPM6TVMZWXKEV\""
+    number = json"1794292861629214"
+    report = json"{\"commit\":\"ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59\",\"op_id\":\"01MB0V5QVBWYC2S2737CRZRCXV\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-28-desktop-release.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Published notarized Singularity 0.3.22 and verified all three public assets.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T12:07:38.914Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    verify_result = json"{\"command\":\"make publish-release\",\"evidence\":[{\"criterion\":\"Publish signed notarized Singularity patch release from updated main and verify GitHub assets\",\"reference\":\"make stage-dream-worker timed out once then passed. Updated Cargo.lock, app manifest, site/site.js and Dream tuple. Movement lint fixed in movement.rs. Two interrupted earlier gates superseded after upstream changes. make test exited 2 for Clippy then 2 for formal inventory, then 0 on ae683d458. 18 invariants, 10 slow checks skipped. make land-gate LAND_GATE_LOG=target/ci-local.log exited 2 on disk, then 0 after private intermediate cleanup. make publish-release, git verify-tag v0.3.22, gh release view, shasum and gpg --verify exited 0. Main and signed tag equal ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59. Apple stapling check passed. GitHub asset digests matched disk. ZIP fdbfbb14d6dd98004cc0812212929e1ddf53be6e9299b36fbf531e5497b754fa. Clean release worktree. https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.22\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7542330c330717a763f1f419a6d32add7828a57ffef40af814d2eb98c56f148e\",\"frontmatter_digest\":\"sha256:2a0c4c886ab2c0a931d2c1c11f1ade7cfde0fe5b5df17ba10a44519bf9662d16\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"Q8HbxGCmoFGlMJOGG9Eojcs5RXxZcPWwBbV2DiJssyCzj0wTuAuLzLM+AKqnMfz2aMAFgQJeyscILXNYRS6/CQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11510\",\"event\":{\"id\":\"01MB0V5VSQ5A885M9G2EXQZ32R\",\"sequence\":11510,\"hash\":\"1c9d72de88cc7227043bcc18f4968cc9352da17883e38a2804d8959cb1091d2e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

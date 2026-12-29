@@ -1,0 +1,66 @@
+module tasks.`2026-12-19-check-singularity-0-3-11-release`
+
+task CheckSingularity0311Release {
+  title "Check whether singularity 0.3.11 release is published"
+  verify $ gh release view v0.3.11 --repo bboxy450/bboxy450-singularity
+  brief """
+    ## Outcome
+    Answer the operator: is the bboxy450-singularity 0.3.11 release published (tag, GitHub release, assets)?
+
+    ## Acceptance
+    - Release/tag state for 0.3.11 observed from GitHub, not inferred.
+    - Read-only: no publishing.
+
+    Asked: operator 2026-12-19
+
+    Amended: public releases live in bboxy450/releases as singularity-vX (Makefile RELEASE_REPO).
+
+    ## Report from seat:01MA5KSJNRXRXY3VRWXFCDZG83
+
+    0.3.11 published in bboxy450/releases as singularity-v0.3.11 (Latest, 3 assets, signed tag v0.3.11 on main).
+
+    ```json
+    {
+      "op_id": "01MA5KVGC3FDSXXTMJT8A6S2Y9",
+      "commit": null,
+      "report": "[[reports/2026-12-19-check-singularity-0-3-11-release.den]]",
+      "verify_result": {
+        "command": "gh release view singularity-v0.3.11 --repo bboxy450/releases",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Release/tag state observed from GitHub",
+            "reference": "https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.11"
+          },
+          {
+            "criterion": "Read-only",
+            "reference": "only gh release view/list/download and git verify-tag were run"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"yjYTBX8ziAnx5m0FTdtckcOsttHjz7rAo8YnfLuehoQ=\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\"}"
+    closed = json"{\"by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"op_id\":\"01MA5KVKKAM7H8GYWP2N8PNFSH\"}"
+    created = json"\"2026-12-18T22:19:32.941Z\""
+    created_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    delegated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    id = json"\"01MA5KTBTKKB8RWYEE8E281MFH\""
+    number = json"1794292861628385"
+    report = json"{\"commit\":null,\"op_id\":\"01MA5KVGC3FDSXXTMJT8A6S2Y9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-check-singularity-0-3-11-release.den]]\",\"reported_by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"summary\":\"0.3.11 published in bboxy450/releases as singularity-v0.3.11 (Latest, 3 assets, signed tag v0.3.11 on main).\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-18T22:20:14.417Z\""
+    updated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    verify = json"\"gh release view singularity-v0.3.11 --repo bboxy450/releases\""
+    verify_result = json"{\"command\":\"gh release view singularity-v0.3.11 --repo bboxy450/releases\",\"evidence\":[{\"criterion\":\"Release/tag state observed from GitHub\",\"reference\":\"https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.11\"},{\"criterion\":\"Read-only\",\"reference\":\"only gh release view/list/download and git verify-tag were run\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:f19806e0b29e9bb5031ce8f692a622588488a8133ad1636a1c470422e07816be\",\"frontmatter_digest\":\"sha256:de260c5795412381287714edd14854e3c7c27aa9cc53c1d89b6ae15d2ed3ab20\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"sig\":\"7vVXdjglGDdtsDAQPjTVqT2B/uQEKtCq1jUuz3QJ4eRv7ElTyaXWXDVPQGDfJhWq3HG4JDfu2vuGApVyHMPCAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6592\",\"event\":{\"id\":\"01MA5KVMV5XCF1XNT88JRG53XS\",\"sequence\":6592,\"hash\":\"d79e7737949a15e8de413803f84a2d10f62172f629e0b186d237b10b37b642b8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

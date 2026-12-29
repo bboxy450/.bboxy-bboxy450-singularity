@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-34`
+
+task ProposalWatch34 {
+  title "Review Singularity proposal UID 34"
+  verify $ python_execute: verify UID 34 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 34 against source and existing decisions.
+    ## Acceptance
+    Check UID and content, record decision and evidence, link any adoption to a bounded testable task. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 34 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Adopt a launcher hit test across width and order
+
+    ```json
+    {
+      "op_id": "01MABS28GX04APW42RPG8QM1Y0",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-34.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 34 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Adopt a launcher hit test across width and order",
+            "reference": "reports/2026-12-20-proposal-watch-34.den — Reviewed singularity UID 34 through the matching UID 33 checkpoint [[reports/2026-12-20-proposal-watch-33.den]]. Compared prior reports from [[reports/2026-12-20-proposal-watch.den]]. Unlike UID 17's smoke selection, thi"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABS2AZHBXRSN0QC6ZT946AM\"}"
+    created = json"\"2026-12-21T07:45:21.489Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABRZTS6ESERQE3SP8MVBMTG\""
+    number = json"1794292861628552"
+    report = json"{\"commit\":null,\"op_id\":\"01MABS28GX04APW42RPG8QM1Y0\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-34.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Adopt a launcher hit test across width and order\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T07:46:43.997Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 34 against review history and current source\",\"evidence\":[{\"criterion\":\"Adopt a launcher hit test across width and order\",\"reference\":\"reports/2026-12-20-proposal-watch-34.den — Reviewed singularity UID 34 through the matching UID 33 checkpoint [[reports/2026-12-20-proposal-watch-33.den]]. Compared prior reports from [[reports/2026-12-20-proposal-watch.den]]. Unlike UID 17's smoke selection, thi\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:662ade61fc7afe4280d4f4b48ab4fc088d94b590d5843c9414d832d3fbc5c936\",\"frontmatter_digest\":\"sha256:cd08f5d1283890aa99c5f5df8e5489d0b4a70a070cd32d1d99ba27e8aa6d1700\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"dypJKKAMZfZFbcfAWYcMQxJ0epTAABrjUlf9iNtw9CXGUtPwiFgJbWO1A+Fiw/AWDt6hPoSmRe/P1tG+MAbmBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7611\",\"event\":{\"id\":\"01MABS2BR4HD74SP809J38WFZQ\",\"sequence\":7611,\"hash\":\"105920f06e3b1e2926f31cb535995246d99d855cc402b69d86fd741f6029d265\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

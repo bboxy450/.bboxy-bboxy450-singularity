@@ -1,0 +1,53 @@
+module tasks.`2026-12-19-wake-card-due-label-left`
+
+task WakeCardDueLabelLeft {
+  title "Wake card: 'Due before anything else' label sits above its item, on the left"
+  verify $ true
+  brief """
+    ## Outcome
+    On the wake card the 'Due before anything else' label is drawn on the left, directly above the due items, not as a pill at the far right of the Focus row.
+
+    ## Acceptance
+    The targeted GUI face test passes with the embedded feature; signed commit on harness main and the term pin on main. No release.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Due label moved above its list on the wake card: harness 61d17cf, term pin 2951d9572, both signed and on main. Targeted GUI test 2/2 passed with the embedded feature. Not seen on screen until the next desktop build.
+
+    ```json
+    {
+      "op_id": "01MA8CGWN9T8CNWRXTS2NVCSD8",
+      "commit": "2951d95720ca5b8ae843f28f43562055444025ae",
+      "report": null,
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"7\",\"public_key\":\"RcRj2xcaqNNSCV0ypPUQFOXHGF7h6u6D+f5DWVFvXpE=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA8CGYCJKQ3ADSMVH6EAPDNF\"}"
+    created = json"\"2026-12-19T23:58:47.584Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA8BWT1Q7GM6K5JD7850VG1Z\""
+    number = json"1794292861628448"
+    report = json"{\"commit\":\"2951d95720ca5b8ae843f28f43562055444025ae\",\"op_id\":\"01MA8CGWN9T8CNWRXTS2NVCSD8\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Due label moved above its list on the wake card: harness 61d17cf, term pin 2951d9572, both signed and on main. Targeted GUI test 2/2 passed with the embedded feature. Not seen on screen until the next desktop build.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T00:09:47.822Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:312dbf64faf5914096f7f9bb0604f6a8069bf48e769cf315a936c4499167edcf\",\"frontmatter_digest\":\"sha256:add7b712d2197dfa28f617fb09088ca33fddd9b2fb65dff007bf6511bb950e63\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"tkqAR7Pcj/jK3t2eCgTwLcrWwvpMUcxQjyp26rWNY7Hvi/97C4+5BhHauGLY+C6yM/cGf1iSWPnPqisupbYrDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6994\",\"event\":{\"id\":\"01MA8CGZ4YXJ3AQX9VZ87GNTS1\",\"sequence\":6994,\"hash\":\"b56953eb6f7cae3216fd1d193cbf06f642425420496514a00f34bde926b0da67\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

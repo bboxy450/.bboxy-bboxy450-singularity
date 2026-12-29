@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-play-06`
+
+task Play06 {
+  title "Counterexamples to crowd wisdom and correlated errors"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. Conflict-of-thought stays active until operator stops swarm. Parent [[tasks/2026-12-23-human-correctness.den]]. Same question and starting evidence for all: Can a few seconds of voluntary, enjoyable play by nonengineers give falsifiable correctness evidence for LLM-written software beyond production replay, tests and static checks? Consider reCAPTCHA book transcription and our TLA+/Yarn stack. Decision: what, if anything, deserves a pilot? Your independent lens is Counterexamples to crowd wisdom and correlated errors. Do not read peers or share until collected. Return claim, strongest observation with primary reference or concrete trace, rival prediction, falsifier and one surprising design in <=350 words. Name what can be deleted. No implementation, no file edits, no spawning. Read-only /Users/feral/mydev/bboxy450-term. Allowed output only your machine-local reports/2026-12-23-play-06.den via knowledge_write and task_report. Verify git rev-parse HEAD for source context. Report promptly. Stay in CoT for objections.
+
+    ## Report from seat:01MAJSZ2VE5FMR839YQR1EP3CK
+
+    Play cannot certify correctness, because agreement among people who share a misconception is weak evidence. It may expose wrong intent, which TLA+/Lean take as given. Trace: AcpTurn was proved in e3488114f on a false premise (every agent eventually offers steering) and corrected in 90fe0205c after an operator request. Recommend one blinded pilot, Minority Report: 12 historical intent faults among 12 sound traces, 30 nonengineers against an LLM panel; surface split and surprisingly popular answers, never majority passes. Kill it if players find fewer than two faults the panel misses, or fewer than half replay voluntarily. Unverified: whether 12 suitable historical faults exist. No repository source changed; no commit.
+
+    ```json
+    {
+      "op_id": "01MAJT186PT9WGAHP2GMY4SJZD",
+      "commit": null,
+      "report": "[[reports/2026-12-23-play-06.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          },
+          {
+            "criterion": "trace",
+            "reference": "git show e3488114f 90fe0205c -- .bboxy/specs/harness/acp_turn.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTGWSQZA6XVN8ZMHWY9K3J\"}"
+    created = json"\"2026-12-24T01:17:06.040Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSZ1M2EP07B5RX3HDDTKEV\""
+    number = json"1794292861628878"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJT186PT9WGAHP2GMY4SJZD\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-play-06.den]]\",\"reported_by\":\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\",\"summary\":\"Play cannot certify correctness, because agreement among people who share a misconception is weak evidence. It may expose wrong intent, which TLA+/Lean take as given. Trace: AcpTurn was proved in e3488114f on a false premise (every agent eventually offers steering) and corrected in 90fe0205c after an operator request. Recommend one blinded pilot, Minority Report: 12 historical intent faults among 12 sound traces, 30 nonengineers against an LLM panel; surface split and surprisingly popular answers, never majority passes. Kill it if players find fewer than two faults the panel misses, or fewer than half replay voluntarily. Unverified: whether 12 suitable historical faults exist. No repository source changed; no commit.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:51.211Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"},{\"criterion\":\"trace\",\"reference\":\"git show e3488114f 90fe0205c -- .bboxy/specs/harness/acp_turn.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7e83e50be66ff7466f45315931d553279bc67939e8d181714c86019c17d5bad4\",\"frontmatter_digest\":\"sha256:2b580507a6601de4fbd95168a5a834db5247f8be2d0dc8278ef62b3cf665d434\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"U1sOjUQ1XE7Ztyfr/PHS6Tv+J5z8eVARUi8Tnw7c/fpeY3AQYMxHXIMwx0CnJ7kE5k8cGDiFyJcKCZWT2AHFAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9675\",\"event\":{\"id\":\"01MAJTGY6A4Q2WJ6PWXWQMAY6K\",\"sequence\":9675,\"hash\":\"212a07080c2c6e0b3b7ab940050c0c533f8bcf7e8be2bcdbfa5c4ffbcfe2e4d8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

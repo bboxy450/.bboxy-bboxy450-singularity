@@ -1,0 +1,59 @@
+module tasks.`2026-12-25-wh-skeptic`
+
+task WhSkeptic {
+  title "Wormhole skeptic — What is the earliest failure of the multi-client acceptance flow and what would disprove"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+    What is the earliest failure of the multi-client acceptance flow and what would disprove it? Conflict-of-thought round, independent answer, same evidence: 11c931884, mobile 3bd163c and the two specs. Attack the trust and lifecycle assumptions defensively. Review authorization, isolation and forwarding.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ8Y9CQ151SEXENK9KS2RRG
+
+    [[Investigate]] Claim: the multi-client flow fails first at the first authenticated hello of Step 1 (Follow). wormhole-ready §1 demands both grant chains and a bound proof of possession before any data, but at 11c931884 bboxy450-seat-keys has no caller, the seat-keys §5 enrollment does not exist (git grep exit 1), the link's only identity is the self-declared Welcome.supervisor string, and the Step 1 witness row has no authentication control, so slice 1 can pass unauthenticated. Step 0's clean build-node does fail at 11c931884 (exit 2) and is fixed by signed 9b99a07ab on the branch, not main. Falsifier: a verify caller with a bound challenge on the instance endpoint, an unattended Linux enrollment, or three refused broken controls in row 1 (no chain, chain without key possession, foreign root). Executed: the existing serve entry with no owner leaves a daemon and four state files behind, so probing through it creates work. Also reported with file:line and one check each: one output slot per session, client grants name no node, revocation has no carrier between independent instances, a retired root stays an anchor, the phone door is a bearer token on plain TCP with no seat-descendant check, and a parked Mac keeps an undrained outbox. Gaps: no Linux run or build, steps 4 and 5 not assessed. No repo edits.
+
+    ```json
+    {
+      "op_id": "01MAQ99F8EQ4A3ZBDXDRNWE9KT",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-skeptic.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ground result in actual files and executable evidence",
+            "reference": "reports/2026-12-25-wh-skeptic.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ8Y9CQ151SEXENK9KS2RRG\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDEKANSMWWN1X1B0V34WCG\"}"
+    created = json"\"2026-12-25T18:55:46.365Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ8Y8V48YB604AFT4QFMY01\""
+    number = json"1794292861629039"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ99F8EQ4A3ZBDXDRNWE9KT\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-25-wh-skeptic.den]]\",\"reported_by\":\"seat:01MAQ8Y9CQ151SEXENK9KS2RRG\",\"summary\":\"[[Investigate]] Claim: the multi-client flow fails first at the first authenticated hello of Step 1 (Follow). wormhole-ready §1 demands both grant chains and a bound proof of possession before any data, but at 11c931884 bboxy450-seat-keys has no caller, the seat-keys §5 enrollment does not exist (git grep exit 1), the link's only identity is the self-declared Welcome.supervisor string, and the Step 1 witness row has no authentication control, so slice 1 can pass unauthenticated. Step 0's clean build-node does fail at 11c931884 (exit 2) and is fixed by signed 9b99a07ab on the branch, not main. Falsifier: a verify caller with a bound challenge on the instance endpoint, an unattended Linux enrollment, or three refused broken controls in row 1 (no chain, chain without key possession, foreign root). Executed: the existing serve entry with no owner leaves a daemon and four state files behind, so probing through it creates work. Also reported with file:line and one check each: one output slot per session, client grants name no node, revocation has no carrier between independent instances, a retired root stays an anchor, the phone door is a bearer token on plain TCP with no seat-descendant check, and a parked Mac keeps an undrained outbox. Gaps: no Linux run or build, steps 4 and 5 not assessed. No repo edits.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:36.116Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Ground result in actual files and executable evidence\",\"reference\":\"reports/2026-12-25-wh-skeptic.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ffef2ad7a274bd196e71f18052b79d1e80c8b4c65087107a19d1bb0c39b28318\",\"frontmatter_digest\":\"sha256:e6f2e30665e3c753704809b6db4eb71a65d0dc852e024640affdf6fe62707afc\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"qQPrxDyjyXOKjj9T0vynCXCrWh7r2SI2njHzGL7n7X4Jdxy1epIu3OKshS8dG1JQMfWGCNcOrIoocBP3TMfSDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10710\",\"event\":{\"id\":\"01MAQDEM60R3E1PH9QKBFMYPPY\",\"sequence\":10710,\"hash\":\"1bc2081a79508f23a016129891d9cf7ff2f1fd4aebfe0c28d1f5881c2f565470\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

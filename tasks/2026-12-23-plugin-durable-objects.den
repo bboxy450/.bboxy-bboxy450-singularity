@@ -1,0 +1,59 @@
+module tasks.`2026-12-23-plugin-durable-objects`
+
+task PluginDurableObjects {
+  title "Plugins modelled on Durable Objects: host-granted sockets, SQLite storage"
+  verify $ test -f .bboxy/specs/plugin-objects.den
+  brief """
+    # Plugins modelled on Durable Objects: host-granted sockets, SQLite storage
+
+    Outcome: a design, then a first build step, for the plugin system reshaped after Durable Objects: a plugin is a named, single-threaded object with its own SQLite storage by default, woken by calls, alarms and events, and it gets low-level resources (UDP and TCP sockets, files, programs) only through a bboxy host API it asks for in its manifest.
+
+    Operator, 2026-12-23: "well plugin should be able to ask for udp socket or tcp sockjet, shit like that, sqlite can be default storage, lets model our plugin system after durable objcets" and "with api on bboxy side to give low lever resources".
+
+    ## Acceptance
+
+    - The mapping from Durable Objects (identity, storage, alarms, single-threaded input, hibernation, sockets) to the WASM plugin runtime, with what is deliberately left out.
+    - The host resource API: how a plugin asks for a UDP or TCP socket, how the grant is shown and trusted, and what the plugin can never reach.
+    - SQLite as the default storage, host-owned, reachable as `plugins.<name>.sql(...)`.
+    - How this replaces the separate `worker` and `watch` additions in the code and courier drafts.
+    - The first step to build.
+
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Design written (specs/plugin-objects) and step 1 landed: every WASM plugin has its own SQLite database kept by the runtime, per-event commit and rollback. Closed on the operator's word 2026-12-23; host-served plugins.<name>.sql, name-keyed storage, alarms, sockets and watches are not built.
+
+    ```json
+    {
+      "op_id": "01MAJ04ZXWJM83KTZ4HX9TZST7",
+      "commit": "01eb7f762",
+      "report": null,
+      "verify_result": {
+        "command": "test -f .bboxy/specs/plugin-objects.den",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"XbuFQOBpKhNneG+r8sAjlsAcSoStfg64TQ1uPhTRjtw=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAJ051Q5EP7DB054RYAVND31\"}"
+    created = json"\"2026-12-23T17:19:16.951Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAHYM54C4X6XZ1PBTWR6ZZ3X\""
+    number = json"1794292861628846"
+    report = json"{\"commit\":\"01eb7f762\",\"op_id\":\"01MAJ04ZXWJM83KTZ4HX9TZST7\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Design written (specs/plugin-objects) and step 1 landed: every WASM plugin has its own SQLite database kept by the runtime, per-event commit and rollback. Closed on the operator's word 2026-12-23; host-served plugins.<name>.sql, name-keyed storage, alarms, sockets and watches are not built.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T17:45:59.506Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f .bboxy/specs/plugin-objects.den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e9345217bef989c0215c11fd31d532eef4a89bd981b9d44343092b15674f86e1\",\"frontmatter_digest\":\"sha256:1bd880c5e4d09cadfdfe95a6050759e1222e3c0a667f5e7a3d1d6ed127fafcb5\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"aARHNowVLvE2MOGB/AY9g3A8cNpRGPbem9JjnSR9XS1cdEbBndhWyfo9X5BUnnAbsRfYQch/d6w2z8+tErVXBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9304\",\"event\":{\"id\":\"01MAJ052J42302RYFZWDK57ZSF\",\"sequence\":9304,\"hash\":\"52acfb59f336b9f70068cc8ad76e6661d2230e7c81bbba44e6b8731ea4ebe3e7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

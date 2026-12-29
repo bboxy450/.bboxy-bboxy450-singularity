@@ -1,0 +1,49 @@
+module tasks.`2026-12-27-vesper-brew-restore`
+
+task VesperBrewRestore {
+  title "Hand off Homebrew upgrade and restore Singularity sessions"
+  verify $ brew list --cask --versions
+  paths "reports/**"
+  brief """
+    After desktop release, publish the signed Homebrew cask update in a private homebrew-tap worktree (Casks/singularity.rb only). Verify Brew offers 0.3.21. Tell the existing Codex in iTerm to upgrade, restart and restore all Singularity sessions. Operator clarified to leave execution to that Codex. Confirm delivery only.
+
+    ## Report from seat:01MAWCRVWE0DJWX0CXBGBJR2JJ
+
+    Signed Homebrew update is live. Verified 0.3.21 availability and submitted the operator handoff once to the existing Codex in iTerm.
+
+    ```json
+    {
+      "op_id": "01MAXFAYXDJ23Y1HBB4T5XXFJ1",
+      "commit": null,
+      "report": "[[reports/2026-12-27-vesper-brew-restore.den]]",
+      "verify_result": {
+        "command": "brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c 'import json,sys; assert json.load(sys.stdin)[\"casks\"][0][\"version\"] == \"0.3.21\"'",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"A6xUU0HYggfxT52/Lq/l9qeoGFE/aORMVvGBqQSFkqk=\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\"}"
+    closed = json"{\"by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"op_id\":\"01MAXFB1AV8GNAMPJCZN03NGED\"}"
+    created = json"\"2026-12-27T22:47:56.945Z\""
+    created_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    delegated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    id = json"\"01MAWV0V034SZX9QD1720CYVDE\""
+    number = json"1794292861629205"
+    report = json"{\"commit\":null,\"op_id\":\"01MAXFAYXDJ23Y1HBB4T5XXFJ1\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-27-vesper-brew-restore.den]]\",\"reported_by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"summary\":\"Signed Homebrew update is live. Verified 0.3.21 availability and submitted the operator handoff once to the existing Codex in iTerm.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-28T04:43:03.002Z\""
+    updated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    verify = json"\"brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c 'import json,sys; assert json.load(sys.stdin)[\\\"casks\\\"][0][\\\"version\\\"] == \\\"0.3.21\\\"'\""
+    verify_result = json"{\"command\":\"brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c 'import json,sys; assert json.load(sys.stdin)[\\\"casks\\\"][0][\\\"version\\\"] == \\\"0.3.21\\\"'\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:149e887b482a3ad529596de7e1e5d20b33df16e175021e83d196f4459d2a55a4\",\"frontmatter_digest\":\"sha256:e94cfc1067d84d07952e482f022458eb5f132c7e4bb7e7531eb26badf1c7fc8f\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"sig\":\"aWGWhYsaBM6eMK5igzKsdkhI0AWNSoMQj5UQ0iimljWCGmb+qxNGeEDpPDQI8NSfLexeJj7U7n/vpJmUftRpBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11291\",\"event\":{\"id\":\"01MAXFB22426K5037BM8FA9788\",\"sequence\":11291,\"hash\":\"d03e601d61eca16d4f09bb16559c07cf39c94162af40191e92721a558e8d3694\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

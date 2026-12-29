@@ -1,0 +1,94 @@
+module tasks.`2026-12-25-wh-fleet`
+
+task WhFleet {
+  title "Wormhole fleet — Conflict round 2"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: CREATIVITY
+    ## Outcome
+    Conflict round 2. Which convincing green test could hide a broken connected fleet? Same evidence: specs/wormhole-ready, 9b99a07a, 4226f7b4 scripts. Design surprising but cheap real Fly failure witnesses, duplicate host aliases, machine replacement and independent host controls. No actual cloud actions.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ9BD8BGZ46WT3BDWX3R9XZ
+
+    Claim: the staged Fly fleet cannot tell 20 nodes from 1. Observed: the carrier (term-remote/src/fly.rs:27-30) is `fly ssh console -a <app>` with no --machine on any vesper25 branch, flyctl 0.5.29 then uses the first started machine, and the fixture (4226f7b4) puts all 20 machines in one app; the fixture also uploads `identity` as one file while the node needs a directory and silently starts no endpoint (wormhole/mod.rs:58-61). Executable: fixture suite green (3 tests, exit 0) while fleet() accepts 20 nodes with 1 distinct identity. Falsifier: a per-machine carrier plus an assertion of N distinct node keys bijective with machine IDs. Report gives nine cheap real witnesses (echo machine ID, identity census, socket canary, deliberate alias, independent SSH host, restart, replacement, targeted stop, leak sweep) and six ordered checks. No repo edits, builds or cloud calls.
+
+    ```json
+    {
+      "op_id": "01MAQ9JKZF4SQD3A32T78532PE",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-fleet-conflict-round-2.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Grounded in actual files",
+            "reference": "crates/bboxy450-term-remote/src/fly.rs:27-30; scripts/wormhole_fly.py:35,60,75-77@4226f7b4; crates/bbt-mux/src/wormhole/mod.rs:58-61"
+          },
+          {
+            "criterion": "Executable evidence",
+            "reference": "fixture suite exit 0; mutants A/B ACCEPTED with 1 and 2 distinct identities; fly ssh console --help v0.5.29"
+          },
+          {
+            "criterion": "No user interaction, no cloud actions",
+            "reference": "only git show/grep, local python and flyctl --help"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MAQ9BD8BGZ46WT3BDWX3R9XZ
+
+    Corrected against the integrated HEAD 507f188c1 (the worktree moved during the task). Withdrawn: the carrier now passes --machine (term-remote/src/instance.rs:159-161), so '20 links to one machine' no longer holds for configured machines. Standing: (1) the Fly fixture uploads `identity` as one file (scripts/wormhole_fly.py:35,75) while the node requires a directory and silently opens no endpoint (bbt-mux/src/wormhole/mod.rs:59-61); (2) fleet() accepts 20 nodes with 1 distinct identity (mutant run, exit 0) and hosts::machines (hosts.rs:46-57) then silently collapses them to one listed host, also dropping any host with an unreadable pin, so 'every listed host is live' is green on a fleet of one; (3) the app-level probe reads Connected with 19 of 20 machines dead (machines.rs:154). Falsifier: a driver asserting N configured = N listed = N distinct ready.node = N distinct FLY_MACHINE_ID. Nine cheap real witnesses and ordered checks are in the two reports. No edits, builds or cloud calls.
+
+    ```json
+    {
+      "op_id": "01MAQ9M7YJ78EG9F21NQA0Z3C2",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-fleet-conflict-round-2-corrected.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Grounded in actual files",
+            "reference": "instance.rs:159-161; wormhole_fly.py:35,75; wormhole/mod.rs:59-61; wormhole/hosts.rs:46-57; machines.rs:154 at 507f188c1"
+          },
+          {
+            "criterion": "Executable evidence",
+            "reference": "fixture suite exit 0; mutant A ACCEPTED 20 nodes / 1 identity; git grep --machine at HEAD"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ9BD8BGZ46WT3BDWX3R9XZ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDF3GQMA4QZE48F2E6GBAE\"}"
+    created = json"\"2026-12-25T19:02:55.591Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9BB3XAE8EW3HS7NCJH3TX\""
+    number = json"1794292861629073"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9M7YJ78EG9F21NQA0Z3C2\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-25-wh-fleet-conflict-round-2-corrected.den]]\",\"reported_by\":\"seat:01MAQ9BD8BGZ46WT3BDWX3R9XZ\",\"summary\":\"Corrected against the integrated HEAD 507f188c1 (the worktree moved during the task). Withdrawn: the carrier now passes --machine (term-remote/src/instance.rs:159-161), so '20 links to one machine' no longer holds for configured machines. Standing: (1) the Fly fixture uploads `identity` as one file (scripts/wormhole_fly.py:35,75) while the node requires a directory and silently opens no endpoint (bbt-mux/src/wormhole/mod.rs:59-61); (2) fleet() accepts 20 nodes with 1 distinct identity (mutant run, exit 0) and hosts::machines (hosts.rs:46-57) then silently collapses them to one listed host, also dropping any host with an unreadable pin, so 'every listed host is live' is green on a fleet of one; (3) the app-level probe reads Connected with 19 of 20 machines dead (machines.rs:154). Falsifier: a driver asserting N configured = N listed = N distinct ready.node = N distinct FLY_MACHINE_ID. Nine cheap real witnesses and ordered checks are in the two reports. No edits, builds or cloud calls.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:52.762Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Grounded in actual files\",\"reference\":\"instance.rs:159-161; wormhole_fly.py:35,75; wormhole/mod.rs:59-61; wormhole/hosts.rs:46-57; machines.rs:154 at 507f188c1\"},{\"criterion\":\"Executable evidence\",\"reference\":\"fixture suite exit 0; mutant A ACCEPTED 20 nodes / 1 identity; git grep --machine at HEAD\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:85ce7762d0a52de64302b86036a4242ec1a7d6cc1c0d2869a92ea2bf11681a12\",\"frontmatter_digest\":\"sha256:5f80f94a6190ccebc2dbd8199fc8e8ab12d3ab647c60d42620f6a516e85a5ac8\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"DuCVbk7DgpJXUCL/GtPtZQwhUGfxzq1nXjPRlKrOIROKavKKtvxqhuEDjHaQnfsLx2wSPzDLwX+4Ws9bNckCDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10726\",\"event\":{\"id\":\"01MAQDF4F3CY0CPCBCMYCDFD8K\",\"sequence\":10726,\"hash\":\"f50062c766313978ab011741f2f8b8a0a2b0839fe101bc9092275eccaad6391e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

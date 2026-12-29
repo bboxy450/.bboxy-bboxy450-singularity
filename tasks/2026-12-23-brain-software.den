@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-brain-software`
+
+task BrainSoftware {
+  title "Neuralink, human agency and the software singularity"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Research the supplied eye-chart frame, Neuralink capabilities and Cherny essay. Acceptance — separate demonstrated results from speculation and propose falsifiable human interface experiments. Research only. Verify git rev-parse HEAD for project context and open primary sources.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Reviewed the supplied frame, Neuralink status, four independent studies and Cherny’s essay. Proposed an agency experiment without implants.
+
+    ```json
+    {
+      "op_id": "01MAK8YADEGQV3PQ9PSBMF62PE",
+      "commit": null,
+      "report": "[[reports/2026-12-23-brain-software.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Research synthesis",
+            "reference": "reports/2026-12-23-brain-software.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK8YG0NNKNJ75KVBEB09EH2\"}"
+    created = json"\"2026-12-24T05:37:38.620Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK8W4DKRKXNW6N9SDC47Z6F\""
+    number = json"1794292861628945"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK8YADEGQV3PQ9PSBMF62PE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-brain-software.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Reviewed the supplied frame, Neuralink status, four independent studies and Cherny’s essay. Proposed an agency experiment without implants.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:38:59.812Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Research synthesis\",\"reference\":\"reports/2026-12-23-brain-software.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ce68e64de417adb74fdbb4772ba7de1699a9584c78b9a37fff8b6d01c88b2806\",\"frontmatter_digest\":\"sha256:667ea0d611b2458626a5596a90c05c4cabc3fdd1afed20afe197a73c79bae411\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"6yb/ngqdQoDKajhC7+h0skEyuO4wyTbHPRMPgd1vO80Wlp1mnJn2Uerv6Ag81RwVXrXN0RKohOSEM031l5AWDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9819\",\"event\":{\"id\":\"01MAK8YM72W9P7KKX5MF60NVAZ\",\"sequence\":9819,\"hash\":\"9bc3eb4b728010ee5f2dda503e0b9be1384d7c46574365ad0c0facb6c8b8a0db\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

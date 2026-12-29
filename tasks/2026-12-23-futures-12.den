@@ -1,0 +1,64 @@
+module tasks.`2026-12-23-futures-12`
+
+task Futures12 {
+  title "A competing world where software correctness is the wrong goal"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: A competing world where software correctness is the wrong goal. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-12.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSZSAD5HGK0KXR7B1MES9V
+
+    **World.** Nobody asks whether software is right. They ask whether it makes good. The medium is **the mend**: a scolding, a shrug or a pardon becomes part of the program.
+
+    **Moment.** A bakery's agent orders 40 loaves instead of 14. Mina gives the extras to the street and says: "Fine. Lovely, actually. But never touch the rye."
+
+    **What remains.** A signed mend: `did: order 40; repair: give away 26; settled_by: Mina; never: change rye`. Repair becomes a rehearsable action; "never" becomes a refused one. Strangers can inspect how the software behaves after harm.
+
+    **Strongest objection.** The person who forgives may not be the person harmed. Charm could buy tolerance, and some harms cannot be mended.
+
+    **Experiment.** For a week, ten people use two human-played paper assistants: one rarely errs but cannot repair; one errs harmlessly and makes amends. Then each person gives one a real house key in a sealed envelope. If the mender rarely gets it, this world weakens.
+
+    **Coexists.** Proofs guard the irreversible. Mends govern the rest. Some software stays unforgiven, publicly.
+
+    This is speculation; nothing was tested.
+
+
+    ```json
+    {
+      "op_id": "01MAJTDZ4MR1MERV3QE81M9ZNE",
+      "commit": "01eb7f762b150f14cd427f8a58d9c621db669f2c",
+      "report": "[[reports/2026-12-23-futures-12.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source context",
+            "reference": "git rev-parse HEAD: 01eb7f762b150f14cd427f8a58d9c621db669f2c, exit 0"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZSAD5HGK0KXR7B1MES9V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTJF019X1NRNK07Q5DP19B\"}"
+    created = json"\"2026-12-24T01:24:42.447Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTCZF20RV99Q3DPEYPJ081\""
+    number = json"1794292861628916"
+    report = json"{\"commit\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\",\"op_id\":\"01MAJTDZ4MR1MERV3QE81M9ZNE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-futures-12.den]]\",\"reported_by\":\"seat:01MAJSZSAD5HGK0KXR7B1MES9V\",\"summary\":\"**World.** Nobody asks whether software is right. They ask whether it makes good. The medium is **the mend**: a scolding, a shrug or a pardon becomes part of the program.\\n\\n**Moment.** A bakery's agent orders 40 loaves instead of 14. Mina gives the extras to the street and says: \\\"Fine. Lovely, actually. But never touch the rye.\\\"\\n\\n**What remains.** A signed mend: `did: order 40; repair: give away 26; settled_by: Mina; never: change rye`. Repair becomes a rehearsable action; \\\"never\\\" becomes a refused one. Strangers can inspect how the software behaves after harm.\\n\\n**Strongest objection.** The person who forgives may not be the person harmed. Charm could buy tolerance, and some harms cannot be mended.\\n\\n**Experiment.** For a week, ten people use two human-played paper assistants: one rarely errs but cannot repair; one errs harmlessly and makes amends. Then each person gives one a real house key in a sealed envelope. If the mender rarely gets it, this world weakens.\\n\\n**Coexists.** Proofs guard the irreversible. Mends govern the rest. Some software stays unforgiven, publicly.\\n\\nThis is speculation; nothing was tested.\\n\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:27:42.550Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source context\",\"reference\":\"git rev-parse HEAD: 01eb7f762b150f14cd427f8a58d9c621db669f2c, exit 0\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:872af4ce81435d26cb0cc9564725b19be575c39a106657bab23c724dc3a22c9d\",\"frontmatter_digest\":\"sha256:632b8f32c61ff6dd8c2222e9f094eab863f9e9524eb847f0387ddb7fdba40eae\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"TJa3PWX51f63IfrPm+94G89FkOeTC5zS+lKgImRMbp5A0NEk+Oz6f37P+gk/zeyBkqqFwKhKnWXUanCLmt5DDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9729\",\"event\":{\"id\":\"01MAJTJGAJY1F9SWFGC612M83C\",\"sequence\":9729,\"hash\":\"783819f1afa2559c4f55699dec9c9a6c32ca6c392b7773c442f4e60ef4735981\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

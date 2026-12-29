@@ -1,0 +1,75 @@
+module tasks.`2026-12-19-site-install-prompt`
+
+task SiteInstallPrompt {
+  title "Site: download offers a copyable agent install prompt"
+  verify $ curl -fsS https://bboxy450.lol/ | grep -q 'Copy install prompt'
+  brief """
+    ## Outcome
+    Pressing Download on https://bboxy450.lol/ also offers a prompt to copy and paste into an agent. The prompt walks the agent through every requirement to get Singularity working, offers to email singularity@bboxy450.lol for early access to the mobile app, and sends install problems and feedback to the same address.
+
+    ## Acceptance
+    - The option is visible beside the download and copies the prompt.
+    - The prompt is also served as plain text at a stable URL.
+    - Deployed; checked in a real browser.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Download panel on bboxy450.lol now has 'Copy install prompt' (served at /install.md), an iPhone early-access mail row and a feedback line to singularity@bboxy450.lol. Term 5bfbccd82 signed on main, wrangler deploy exit 0; live install.md byte-identical to source; clicked in the seat browser with the clipboard stubbed: note 'copied', 5644 chars.
+
+    ```json
+    {
+      "op_id": "01MA8PZ935GN474BHFE3BH1G05",
+      "commit": "5bfbccd82e6aec26975fe725e4ad809aab016aaf",
+      "report": null,
+      "verify_result": {
+        "command": "curl -fsS https://bboxy450.lol/ | grep -q 'Copy install prompt'",
+        "exit_code": 1,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Download panel on bboxy450.lol now has 'Copy install prompt' (served at /install.md), an iPhone early-access mail row and a feedback line to singularity@bboxy450.lol. Term 5bfbccd82 signed on main, wrangler deploy exit 0; live install.md byte-identical to source; clicked in the seat browser with the clipboard stubbed: note 'copied', 5644 chars. The first report carried exit 1 because the task's original verify grepped the HTML page, where the label never appears; verify amended to check site.js and install.md.
+
+    ```json
+    {
+      "op_id": "01MA8Q04E50884G4YRV62BGCKX",
+      "commit": "5bfbccd82e6aec26975fe725e4ad809aab016aaf",
+      "report": null,
+      "verify_result": {
+        "command": "sh -c 'curl -fsS https://bboxy450.lol/site.js | grep -q \"Copy install prompt\" && curl -fsS https://bboxy450.lol/install.md | grep -q singularity@bboxy450.lol'",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"7\",\"public_key\":\"RcRj2xcaqNNSCV0ypPUQFOXHGF7h6u6D+f5DWVFvXpE=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA8Q05YT3J6NA90BMX8E0SZA\"}"
+    created = json"\"2026-12-20T03:09:23.698Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA8PST3T2YQJ2VDJM037FNE4\""
+    number = json"1794292861628451"
+    report = json"{\"commit\":\"5bfbccd82e6aec26975fe725e4ad809aab016aaf\",\"op_id\":\"01MA8Q04E50884G4YRV62BGCKX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Download panel on bboxy450.lol now has 'Copy install prompt' (served at /install.md), an iPhone early-access mail row and a feedback line to singularity@bboxy450.lol. Term 5bfbccd82 signed on main, wrangler deploy exit 0; live install.md byte-identical to source; clicked in the seat browser with the clipboard stubbed: note 'copied', 5644 chars. The first report carried exit 1 because the task's original verify grepped the HTML page, where the label never appears; verify amended to check site.js and install.md.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T03:12:52.974Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify = json"\"sh -c 'curl -fsS https://bboxy450.lol/site.js | grep -q \\\"Copy install prompt\\\" && curl -fsS https://bboxy450.lol/install.md | grep -q singularity@bboxy450.lol'\""
+    verify_result = json"{\"command\":\"sh -c 'curl -fsS https://bboxy450.lol/site.js | grep -q \\\"Copy install prompt\\\" && curl -fsS https://bboxy450.lol/install.md | grep -q singularity@bboxy450.lol'\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:2d6b1ea211b6a5942cc1940499a340af03c485fbe18e53ab264ba9f52c54b95c\",\"frontmatter_digest\":\"sha256:cca9b5e2c5db04d7c2fd8e52eca8503b9b5e5c80bce2546d9c5f24bc606d3f8d\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"Mckx8aTOC2ivJsJnN0JH+dILV07lgCzdhYZPKhQ1cn2lkpyae3oCHcIAVwPT71+zCaGCe30TYD4doMegc64vBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7026\",\"event\":{\"id\":\"01MA8Q06VE7HBME8Y92RXVTC7M\",\"sequence\":7026,\"hash\":\"f72ea62523aec0a194b00a4ad01e08ad5875370ff4d85cee76b6385beb1d6276\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

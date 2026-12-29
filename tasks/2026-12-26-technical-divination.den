@@ -1,0 +1,57 @@
+module tasks.`2026-12-26-technical-divination`
+
+task TechnicalDivination {
+  title "Technical divination in Boxy and Chaos Modernized"
+  verify $ git diff --check HEAD^ HEAD
+  paths "README.md", ".bboxy/", "docs/", "book/"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Make technical divination Boxy's motto and a practice in Chaos Modernized.
+    Acceptance: Review the existing lexicon, align servitor terminology with real operations, give a worked divination and preserve command names. Inspect rendered text and verify links.
+    Verify: git diff --check HEAD^ HEAD
+    Book scope is private research notes only, local signed commit in linked worktree.
+
+    ## Report from seat:01MASQ1ZC5X9J8X1KWRB6SNABF
+
+    Motto and canvas working landed. Private book notes linked and verified locally.
+
+    ```json
+    {
+      "op_id": "01MASQBPKEAWD1FD2J9J0707B1",
+      "commit": "3067c389ff03cf2b8632832b13e8d642c987089b",
+      "report": "[[reports/2026-12-26-technical-divination.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Motto and worked readings",
+            "reference": "README.md:3, sources/book-servitors.md Technical divination, make verify exit 0 and three link assertions"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"README.md\",\"../chaos-modernized-book/sources/book-servitors.md\",\"../chaos-modernized-book/sources/book-graph.md\"]"
+    assignee = json"\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"NtU7TJo6+ftH2dlZDcKOveOqNkCKRMOla8bY1wthwGw=\",\"signer\":\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\"}"
+    closed = json"{\"by\":\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\",\"op_id\":\"01MASQBWDVXBKPBVZVJSYDXPSG\"}"
+    created = json"\"2026-12-26T17:43:17.353Z\""
+    created_by = json"\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\""
+    delegated_by = json"\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\""
+    id = json"\"01MASQ68VBMJ9NZ0ZTXW7M02Q0\""
+    number = json"1794292861629151"
+    report = json"{\"commit\":\"3067c389ff03cf2b8632832b13e8d642c987089b\",\"op_id\":\"01MASQBPKEAWD1FD2J9J0707B1\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-26-technical-divination.den]]\",\"reported_by\":\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\",\"summary\":\"Motto and canvas working landed. Private book notes linked and verified locally.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T17:46:21.911Z\""
+    updated_by = json"\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[{\"criterion\":\"Motto and worked readings\",\"reference\":\"README.md:3, sources/book-servitors.md Technical divination, make verify exit 0 and three link assertions\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:4a3b0a793156a541b24fd1e2cf35ebfa8c3a0bd64fa7356d6217927d0f2b1189\",\"frontmatter_digest\":\"sha256:c8a5b4c25552ad0e0529504d82932cfab916708d4c5a2f1e246846ac5946dab5\",\"signer\":\"seat:01MASQ1ZC5X9J8X1KWRB6SNABF\",\"sig\":\"EV6Mm7KVp9lGm0Z6BiOt+YvaH5eQf5jumYNxQxkSi8Wi2fnQqaa+zANKzAx1PFyvf57+yyICqPxKvf29eWkrBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10935\",\"event\":{\"id\":\"01MASQBXET91P0CJW1VNY5FSV6\",\"sequence\":10935,\"hash\":\"4165e5339dbef6426682f1b33a1b7292ee60aa1b328fe7e91d085984d15c7fdf\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

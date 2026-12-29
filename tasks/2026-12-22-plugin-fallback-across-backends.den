@@ -1,0 +1,57 @@
+module tasks.`2026-12-22-plugin-fallback-across-backends`
+
+task PluginFallbackAcrossBackends {
+  title "Plugin fallback crosses backends: ACP agent to ACP agent to native model profile"
+  verify $ cd /Users/feral/mydev/harness-acp-plugins && make test-plugins
+  brief """
+    ## Outcome
+    A plugin retry on an ACP seat may go to any listed fallback profile, whatever its backend: Claude over ACP, then Codex over ACP, then a native harness model profile (for example OpenRouter DeepSeek). The conversation goes with it, so the session forks onto the next backend.
+
+    ## Acceptance
+    - An ACP seat whose listed fallback is a model profile reruns the turn on the native engine with the earlier conversation, minus refused replies; today that fallback is refused ("is a model, not an ACP agent").
+    - A chain of three (ACP, ACP, native) is driven unattended by a test: each refusal moves one step, and the turn ends exactly once.
+    - Uses the existing profile switch path; no second handoff mechanism.
+
+    Operator, 2026-12-22: "for acp we can switch to a different profile in harness, so if claude refuses we switch to codex in acp and then fallback onto native harness with openrouter deepseek or something"; "that way we can fork sessions".
+
+    Asked: operator 2026-12-22
+
+
+    ## Report from seat:01MADQ5Z4V3BCE1D7DY02GJHBS
+
+    A refusal falls back across backends by forking the session. Verified by make test-plugins (exit 0, 10/10); on term main at 383d930.
+
+    ```json
+    {
+      "op_id": "01MAFAQ7G754S71GQ8FRE1SNCR",
+      "commit": "383d930cc411597b4f5fca32b31a0e8b24377b0a",
+      "report": "[[reports/2026-12-22-plugin-fallback-across-backends.den]]",
+      "verify_result": {
+        "command": "cd /Users/feral/mydev/harness-acp-plugins && make test-plugins",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xTVhxPYXPKsGto7jwIW/gebtDn4SzvPru4EV098wX3k=\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\"}"
+    closed = json"{\"by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"op_id\":\"01MAFAQAH4CCHS1VB245CPFZ43\"}"
+    created = json"\"2026-12-22T15:55:36.491Z\""
+    created_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    delegated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    id = json"\"01MAF7E7C1W4MPGQ5Y3M273P46\""
+    number = json"1794292861628769"
+    report = json"{\"commit\":\"383d930cc411597b4f5fca32b31a0e8b24377b0a\",\"op_id\":\"01MAFAQ7G754S71GQ8FRE1SNCR\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-plugin-fallback-across-backends.den]]\",\"reported_by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"summary\":\"A refusal falls back across backends by forking the session. Verified by make test-plugins (exit 0, 10/10); on term main at 383d930.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T16:53:00.812Z\""
+    updated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    verify_result = json"{\"command\":\"cd /Users/feral/mydev/harness-acp-plugins && make test-plugins\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f48991f8ab2d02bf6d3d3a74894b1a0e21d977fb1db9401bd134239eb5afa75e\",\"frontmatter_digest\":\"sha256:0b7b45257353acbb079f33d9d490ea0b284d4ecda88f66b3c5aa7ed1cb6f19b3\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"sig\":\"GbGvSsiiu9D7yQya0DrhogAQtIn5zHPrq+HHekkO8I/TnX9ydkLmwUjDgp3jlQwkdpyUCfgql4ssk65cnPfsAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8905\",\"event\":{\"id\":\"01MAFAQBC1Q8B8PY2DX4NGHEVH\",\"sequence\":8905,\"hash\":\"da01932cdc95923267639b3ca9abc3cc6a62ac8111a0a6469560570475c099a1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

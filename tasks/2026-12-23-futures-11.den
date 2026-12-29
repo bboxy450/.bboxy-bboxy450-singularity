@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-futures-11`
+
+task Futures11 {
+  title "A strange idea unrelated to games, crowds, surveys or apps"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: A strange idea unrelated to games, crowds, surveys or apps. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-11.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSZN7BT7DC74WZ9H0FXHEM
+
+    [[Brainstorm]] Medium: the curse tablet. A person's verbatim grievance, bound to the incident trace, is compiled to an invariant that is accepted only if it convicts that incident and acquits ordinary past traces; the incident serves as the broken control. Strongest objection: curses come after harm and the check proves fit to one incident, not meaning. Smallest experiment: hand-compile five dated operator grievances already quoted in AGENTS.md and count how many convict their own incident and how many no existing model states. Coexists with TLC, tests and any game or survey. Nothing run, no files edited, peers unread.
+
+    ```json
+    {
+      "op_id": "01MAJTE3NCJQRF6AJTPN6G7EV0",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-11.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "git rev-parse HEAD -> 01eb7f762b150f14cd427f8a58d9c621db669f2c (exit 0)"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZN7BT7DC74WZ9H0FXHEM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTJ80JEV758EDVQDXP8XPM\"}"
+    created = json"\"2026-12-24T01:24:38.781Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTCW3JXSR93QA8VVVZPN8G\""
+    number = json"1794292861628914"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTE3NCJQRF6AJTPN6G7EV0\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-futures-11.den]]\",\"reported_by\":\"seat:01MAJSZN7BT7DC74WZ9H0FXHEM\",\"summary\":\"[[Brainstorm]] Medium: the curse tablet. A person's verbatim grievance, bound to the incident trace, is compiled to an invariant that is accepted only if it convicts that incident and acquits ordinary past traces; the incident serves as the broken control. Strongest objection: curses come after harm and the check proves fit to one incident, not meaning. Smallest experiment: hand-compile five dated operator grievances already quoted in AGENTS.md and count how many convict their own incident and how many no existing model states. Coexists with TLC, tests and any game or survey. Nothing run, no files edited, peers unread.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:27:35.002Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"git rev-parse HEAD -> 01eb7f762b150f14cd427f8a58d9c621db669f2c (exit 0)\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f33a0daa922ed7540210cd1cb0184a2504d94a60f524d0b7037c9606bdfaae50\",\"frontmatter_digest\":\"sha256:753e685287546cd5796f2c95e04b6f9848e9c354cd432069248cafa657fd3614\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"1xUgzqvVedQ33slyJmCu1C6LBCIjGGp/PHJQF+MRu4up+ktUH2QwVHru0DUAIsQkxHek0Uw1EnYpIVcjz0VHAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9721\",\"event\":{\"id\":\"01MAJTJ8YH1QPGBZBNC7CC9DR9\",\"sequence\":9721,\"hash\":\"fefad8fdd9168f93ff670eb36ed7f88887437a9a62e4dd2e9415fe9cc35f0311\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

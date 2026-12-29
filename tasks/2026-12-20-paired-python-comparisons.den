@@ -1,0 +1,32 @@
+module tasks.`2026-12-20-paired-python-comparisons`
+
+task PairedPythonComparisons {
+  title "Keep paired samples aligned in Python comparison previews"
+  verify $ make -C crates/bboxy450-harness test-visual-python TARGET_DIR=../../target
+  paths "crates/bboxy450-harness/src/frontends/gui/face_rows.rs", "crates/bboxy450-harness/src/frontends/fixtures/"
+  brief """
+    ## Outcome
+    For explicitly paired Python records with a unique sample ID and before/after numbers, reuse existing table and sparkline previews with one shared scale, stable identity and raw delta. See [[specs/visual-python.den]] and [[reports/2026-12-20-proposal-watch-31.den]].
+    ## Acceptance
+    Permute four keyed records all 24 ways. Each delta stays +5 for 2,7,12,17 shifted by five, and equal inputs show zero. Use one range for both series. Missing, duplicate or unrelated IDs must never produce positional matches. Keep ordinary previews unchanged. No cross-run matching or external actions.
+    Also permute four explicit (ID, before, after) rows (a,10,12), (b,10,9), (c,8,12), (d,7,7) all 24 ways. Require displayed deltas a +2, b −1, c +4, d 0 each time. The tied starting values must never hide or move the loss. Incomplete pairs and duplicate IDs cannot produce paired deltas. See [[reports/2026-12-21-proposal-watch-69.den]].
+    Compute deltas from source numbers before display formatting. For 29.54 to 81.16, require +51.62 to source precision and −51.62 when reversed. A one-decimal test formatter must yield +51.6 and −51.6. Subtracting the rounded endpoints gives ±51.7 and must fail. Preserve existing display precision and source values. See [[reports/2026-12-22-proposal-watch-88.den]].
+    Equal totals must not hide changes. For eight keyed binary pairs, invert four ones and four zeros. Require four −1 and four +1 deltas attached to the same IDs in reverse row order. Reordering unchanged pairs must yield eight zeros. See [[reports/2026-12-22-proposal-watch-99.den]].
+    ## Verify
+    make -C crates/bboxy450-harness test-visual-python TARGET_DIR=../../target with permutation and malformed input fixtures.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-21T06:16:06.486Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABKWD83F9SN3FVDB7K23TC4\""
+    number = json"1794292861628545"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T16:16:12.773Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:ca184b9adf8ef398e25de86d9cce710d758bdf4db612d61d5799e12608cf4b6a\",\"frontmatter_digest\":\"sha256:edf82ed37d86eb564f7ff2598c5d8c562373a2ca4ff833d5a2530ee62b60ef37\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"arspLBhmMySAii0ulncpQdelrgAN0LQrD/owhwplA7tkM0amjyxk5Ee9Mj2a7bvighf5bheR1Rv4zskkIPCKBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8869\",\"event\":{\"id\":\"01MAF8KZ3RT9K7BXTGFR306BET\",\"sequence\":8869,\"hash\":\"74439cc8386728190dd0a6ff036ec3bb3eb061b218b0e1b6e037ca2b7bfdbaa4\"}}"
+  }
+}

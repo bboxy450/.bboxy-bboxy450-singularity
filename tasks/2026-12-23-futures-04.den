@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-futures-04`
+
+task Futures04 {
+  title "A swarm interface where incompatible interpretations execute side by side"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: A swarm interface where incompatible interpretations execute side by side. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-04.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSYVM3YW5N663ZSRKCNB2Q
+
+    Carbon paper lets housemates annotate the first date where two executable interpretations diverge. Replay preserves competing rules and replaces a single golden screenshot. No code changes. git rev-parse HEAD exited 0.
+
+    ```json
+    {
+      "op_id": "01MAJTD9Z1NF2WB982VW0VRHDY",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-04.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYVM3YW5N663ZSRKCNB2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTGJD3V36143XAJMAB70X3\"}"
+    created = json"\"2026-12-24T01:24:16.982Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTC658KP32HM4G45M301XN\""
+    number = json"1794292861628907"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTD9Z1NF2WB982VW0VRHDY\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-futures-04.den]]\",\"reported_by\":\"seat:01MAJSYVM3YW5N663ZSRKCNB2Q\",\"summary\":\"Carbon paper lets housemates annotate the first date where two executable interpretations diverge. Replay preserves competing rules and replaces a single golden screenshot. No code changes. git rev-parse HEAD exited 0.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:40.248Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e5d738e147578cb2d774f41730cfd9c6b5b862efa73389f73531e2bfb609f812\",\"frontmatter_digest\":\"sha256:24b4d491278f37c6fa206539bca59658762d030e910741ad48aae99dcd504a16\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"N9IIABGP4hA7MI324Xx0o1EZQUx8ZT9ALGM2HY+UyNELlHK80bgC9wXBAtxGPJeQc73cGq64ewyXkIVLPGVzCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9663\",\"event\":{\"id\":\"01MAJTGKFNB6NYTKEQKNQKXGHE\",\"sequence\":9663,\"hash\":\"14e297d322af8a48bcc7a22ca1facf33b998791f173003d2454b50fd2ae0964f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

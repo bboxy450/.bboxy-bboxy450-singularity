@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-turtle-jam`
+
+task TurtleJam {
+  title "Run a lively cross-swarm turtle design jam"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Feed the whole research context to all 12 existing participants and facilitate active peer debate and negotiation. Acceptance — Direct peer exchanges, conflicting pitches, terms changed, remaining disagreement. No product changes. Verify git rev-parse HEAD and inspect message receipts.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Live creative negotiation moved into the single native room
+
+    ```json
+    {
+      "op_id": "01MAK9VE4674DX7WJQB025ZE8B",
+      "commit": null,
+      "report": "[[reports/2026-12-23-turtle-jam.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Live creative negotiation moved into the single native room",
+            "reference": "reports/2026-12-23-turtle-jam.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9VHRABGWKDDRS0Q10PFFT\"}"
+    created = json"\"2026-12-24T05:41:14.463Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK92MQ7CFMND51SMHZCEYGP\""
+    number = json"1794292861628964"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK9VE4674DX7WJQB025ZE8B\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-turtle-jam.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Live creative negotiation moved into the single native room\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:54:51.954Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Live creative negotiation moved into the single native room\",\"reference\":\"reports/2026-12-23-turtle-jam.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a3fde334f4810f0bd44fa670e71a9f217ef678aa4ee81f74fd19c9b402f82c6a\",\"frontmatter_digest\":\"sha256:7d30d00e598df723cfe4fa08d53620478b89d58e2943d331625bc5d5c28e5bed\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"nJk+t4YxwpCJSWezwI7D3PmDg3iJeyLMzatvGtpjqJ5aE70M0Ms8bF+RI+AWXOuVQfJ/kp//zNEJebj+CkAoAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10045\",\"event\":{\"id\":\"01MAK9VP1DP4D79XYQV03S67RQ\",\"sequence\":10045,\"hash\":\"291486aad714de4a014907cbf5a9dc5ad65a9f1dd413ce14de853917c5b49a0d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

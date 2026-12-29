@@ -1,0 +1,53 @@
+module tasks.`2026-12-22-plugin-infrastructure-improvements`
+
+task PluginInfrastructureImprovements {
+  title "Find what to improve in the plugin infrastructure"
+  verify $ test -f plugins/wasm/README.md
+  brief """
+    ## Outcome
+    A ranked list of improvements to the plugin infrastructure (native host, WASM runtime, cartridge runner, harness plugins), each tied to source evidence.
+
+    ## Acceptance
+    - Each finding names file and line, the mechanism, and the smallest fix.
+    - Findings are ranked; what was not checked is stated.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Ten ranked improvements to the plugin infrastructure, each with file evidence and a smallest fix; top three: cartridge host calls return nothing to the cartridge, the runner's dedupe set is unbounded, cartridges bypass trust-by-digest. No code changed, no tests run.
+
+    ```json
+    {
+      "op_id": "01MAFXESSW0KZAEC7YJ5ZX0JPT",
+      "commit": null,
+      "report": "[[reports/2026-12-22-plugin-infrastructure-improvements.den]]",
+      "verify_result": {
+        "command": "test -f plugins/wasm/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAFXEWHEDXFP7EDH78RPYS9S\"}"
+    created = json"\"2026-12-22T22:19:29.188Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFXD49BT97V2WS8SRH6K5EE\""
+    number = json"1794292861628826"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFXESSW0KZAEC7YJ5ZX0JPT\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-plugin-infrastructure-improvements.den]]\",\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Ten ranked improvements to the plugin infrastructure, each with file evidence and a smallest fix; top three: cartridge host calls return nothing to the cartridge, the runner's dedupe set is unbounded, cartridges bypass trust-by-digest. No code changed, no tests run.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T22:20:27.226Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f plugins/wasm/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c286ef3bbc7dba2ce8d013abd763679d62fd0d7a3f272fd78f4c48625b45c195\",\"frontmatter_digest\":\"sha256:2cc0cfdc0144847c03b8cb51425dabc849ece327920a3324a7c75a1465ac7d47\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"u886Xvm8/aqMuQxftU4xtWhEt5uSsw86L51P+OkGGuO2fs/xrz3YnCa3IVFCaxvm2kRJ0pnIBQ2WnGWcV1mtDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9158\",\"event\":{\"id\":\"01MAFXEXACTD6G48NFA5FAJZ48\",\"sequence\":9158,\"hash\":\"0116365f6722828096876234349bed3eac5fc8abc0915b9bd8d3b82ce8d1aa2c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

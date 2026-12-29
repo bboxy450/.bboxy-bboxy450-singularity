@@ -1,0 +1,51 @@
+module decisions.`d1794292861628831-opinionated-layer-pluggable-systems`
+
+decision D1794292861628831OpinionatedLayerPluggableSystems {
+  title "bboxy is the opinionated layer; each system's implementation is a plugin"
+  status Accepted
+  body """
+    # bboxy is the opinionated layer; each system's implementation is a plugin
+
+    Date: 2026-12-22. Decided by the operator: "each system should have plugins in it, task should be swappable, wallets can be external wallet plugins, KB semantics stay the same in bboxy"; "its opinionated layer of bboxy but pluggable transports or implementations"; "chat system should be pluggable as well".
+
+    ## Choice
+
+    bboxy owns what each system **means**: identity, signing, role policy, delegation, acceptance, budgets, the record types and their lifecycle. What **stores or carries** it is a plugin behind a versioned contract ([[plugin-host]], [[plugin-wasm]]). A seat sees the same tools and the same rules whichever provider is selected.
+
+    | System | bboxy keeps | A plugin provides | Contract | State on 2026-12-22 |
+    |---|---|---|---|---|
+    | Knowledge base | document types, Den checks, signing, authorship, drafts and checkpoints | storage and search | `data_source` 1.0 | wired; providers: native, GitKB (native and WASM) |
+    | Tasks | status lifecycle, delegation, report, verify, acceptance, the four swarm invariants | where task records live and how an outside tracker sees them | `task_system` 1.0 | contract, schema and conformance check exist; no host path serves `task_*` from a provider |
+    | Chat | destinations, grants, attention, receipts, signed envelopes | carrying messages and channels to and from an outside system | none yet | outbound only through `event_sink`; inbound only through the host call `messages.send` |
+    | Wallets | allowances, charge-before-send, the append-only ledger, who may spend | holding the key and moving the asset | none yet | the `evm` adapter is compiled in; `card` and `fiat` are names without an adapter |
+    | Seats and machines | seat identity, role, lifecycle | how a seat's process is reached | `transport` 1.0, `provider` 0.1, `session` 0.1 | wired |
+    | Decisions | which seat may ask, what a criterion is | the choice | `decision_model` 1.0 | wired |
+    | Events | the signed envelope and its subjects | where events go | `event_sink` 1.0 | wired; WASM cartridges run on it |
+
+    ## Alternatives
+
+    - **Each system keeps its built-in implementation, with hooks.** Rejected: a hook observes, it does not replace, so an outside wallet or tracker would always be a second source of truth.
+    - **Plugins own semantics too.** Rejected: a task accepted by one provider and not by another is no longer a bboxy task; the operator asked for one meaning.
+
+    ## Consequences
+
+    1. `task_system`: route `task_*` through the selected provider, with the host keeping status transitions and acceptance.
+    2. A `wallet` contract: the host charges and records; the provider signs and sends. The built-in `evm` adapter becomes its first provider.
+    3. A `chat` contract: the host owns destinations and envelopes; the provider carries them both ways.
+    4. One conformance suite per contract, run against every provider of it, is what "semantics stay the same" means in a check.
+
+    Tracked by [[tasks/2026-12-22-every-system-pluggable.den]].
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-22T22:50:05.642Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFZ55BPTZDNJ4H2EPTPHE9W\""
+    number = json"1794292861628831"
+    updated = json"\"2026-12-22T22:50:05.642Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:6befc0e61cdc53e849c48091f874c4242e946800e343775b3115c7d4cdadf4fa\",\"frontmatter_digest\":\"sha256:5b55bfb05c7e04124c4736b08f21951ef651e403c41563d1c6de73632920de85\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"CS33fsxyKTbBesyxCqhKtkR8mIh6n1ZyMVq1rFvKmRrHUhCZHOldCgTKUeV/d4ljzzWtzrWYRhfQQCPKpdbACg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9174\",\"event\":{\"id\":\"01MAFZ5DTAX69XDFGRA4380YF0\",\"sequence\":9174,\"hash\":\"bc5b457160b206cee87eb7c01ddfa42c36421afb75baa8f04fb1d2549ab0e500\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

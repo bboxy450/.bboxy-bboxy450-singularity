@@ -1,0 +1,55 @@
+module tasks.`2026-12-25-wh-auth`
+
+task WhAuth {
+  title "Wormhole auth — Implement Wormhole authentication helpers in crates/bboxy450-seat-keys/src/wormhole"
+  verify $ cargo nextest run -p bboxy450-seat-keys
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement Wormhole authentication helpers in crates/bboxy450-seat-keys/src/wormhole.rs and expose pub mod wormhole in its lib.rs only. No new dependencies. Need public functions returning Result<_,String> with &Path directory, serde_json::Value messages. fn hello(dir:&Path)->Result<Value,String> fresh client nonce, fn welcome(dir:&Path,hello:&Value)->Result<Value,String> verify desktop chain and give signed node proof incl nonce and key, fn prove(dir:&Path,hello:&Value,welcome:&Value)->Result<Value,String> verify pinned node proof and sign both challenges as client, fn admit(dir:&Path,hello:&Value,welcome:&Value,proof:&Value)->Result<Principal,String> verify both chains and proof and revocation, callable EVERY request. Principal public fields key:String, node:String, scopes:Vec<String>, swarm:Option<String>. fn forward(dir:&Path,swarm:&str,welcome:&Value,request:&Value)->Result<Value,String> group proof over exact request and session, fn check_forward(dir:&Path,welcome:&Value,request:&Value,proof:&Value)->Result<Principal,String> enforce exact swarm, no control. Root revocations read on each admit. Use lib existing signed grants, established dalek. fn provision(root:&Path,role:&str,name:&str,scope:&str,swarm:Option<&str>,out:&Path)->Result<String,String> create on-disk identity, return key, role node/client with comma scopes, no overwrite, local offline root store separate. Provide fn revoke(root:&Path,key:&str,dir:&Path)->Result<(),String>. State schema and pin file communicate immediately. I provide outer hello/welcome framing. Identity docs/tests. No signing material logged or committed. I add dependency to mux and term-remote. Use submodule init if needed.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-auth. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `cargo nextest run -p bboxy450-seat-keys`
+
+    ## Report from seat:01MAQ92ME5QRK74SGHQ6BQWKNM
+
+    Wormhole mutual authentication and scoped mirror proofs passed all 19 seat-keys tests. SAFEID/pin is the node public key in lowercase hex text. Use SAFEID/groups/<ULID> for scoped clients. Mirrors require slot and slot_epoch strings and use answer_status. Removed terminal status from mirror dispatch during implementation. No existing API or dependency removed.
+
+    ```json
+    {
+      "op_id": "01MAQ9A66E6RK3XD80H6CWGV74",
+      "commit": "4f1c5cf438c02f9361bd873ee90754030797e6bf",
+      "report": "[[reports/2026-12-25-wh-auth.den]]",
+      "verify_result": {
+        "command": "cargo nextest run -p bboxy450-seat-keys",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ92ME5QRK74SGHQ6BQWKNM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGK0RSKZ0B8BFHQ02FXXQ3\"}"
+    created = json"\"2026-12-25T18:58:08.758Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ92KY51T36BP9BZS8W959V\""
+    number = json"1794292861629051"
+    report = json"{\"commit\":\"4f1c5cf438c02f9361bd873ee90754030797e6bf\",\"op_id\":\"01MAQ9A66E6RK3XD80H6CWGV74\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-auth.den]]\",\"reported_by\":\"seat:01MAQ92ME5QRK74SGHQ6BQWKNM\",\"summary\":\"Wormhole mutual authentication and scoped mirror proofs passed all 19 seat-keys tests. SAFEID/pin is the node public key in lowercase hex text. Use SAFEID/groups/<ULID> for scoped clients. Mirrors require slot and slot_epoch strings and use answer_status. Removed terminal status from mirror dispatch during implementation. No existing API or dependency removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:28:42.479Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"cargo nextest run -p bboxy450-seat-keys\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ce05bae5f41104451e403d98649db4e3bca7994891a3524751cf3edfddb66bb7\",\"frontmatter_digest\":\"sha256:a53cdc5081ab310245f7036de64029131bda36cae43ec3e7b7167c1cb04308b7\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"3xTuxk83MjXp1FN+r3qaz5IhcOtTR00/7/s3srENxBhQAetAYqnvuk/1USszzE1CEgchESmOTX16nxEmSJNgAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10772\",\"event\":{\"id\":\"01MARGK32AJJHCPGB7CXEKMVQX\",\"sequence\":10772,\"hash\":\"b69b35ee0f2e0e1e94e9b32a5bc87cded407bf7e8f172a120f19ab36ca844aab\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

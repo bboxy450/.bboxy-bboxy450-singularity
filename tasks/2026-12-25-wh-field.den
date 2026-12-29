@@ -1,0 +1,67 @@
+module tasks.`2026-12-25-wh-field`
+
+task WhField {
+  title "Wormhole field — What is the earliest failure of the multi-client acceptance flow and what would disprove"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+    What is the earliest failure of the multi-client acceptance flow and what would disprove it? Conflict-of-thought round, independent answer, same evidence: 11c931884, mobile 3bd163c and the two specs. Simulate a field operator with a paired phone and unreliable network. Check existing phone and mobile path, recovery and permission assumptions.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ8YGA9TJ8WZRB51Y8DE585
+
+    Claim: the multi-client acceptance flow first fails at the phone to desktop hop, on the first network drop, before grants or node logic matter. Strongest observation: on a path that dies without closing, the phone at mobile 3bd163c stays Connected, draws the tapped answer as answered (inbox.rs:1952-1962, 2247), never delivers, retries or queries it, and then refuses a second tap (inbox.rs:1920, 1689); a tap made while unreachable is sent after the next hello (link.rs run/session, mobile.rs:1414-1416), which is the offline outbox the contract forbids. The door has no heartbeat and no status verb (phone_door.rs:125-206), and a resend at the node is a write, not a query (logic/inbox.rs:213-235). A loopback socket witness and source assertions back this; the Rust phone link itself was not run. Falsifier: an unattended run with a test-owned proxy that freezes the path, drops only the receipt, and kills the phone between tap and receipt; the phone must go stale and refuse or mark unsent, and the first answer frame after reconnect must be a read-only status request by the original operation ID. Also wrong as to ordering if step 0 or 1 fails first; those were not examined. Nine actionable checks are in the report, the first being that the step 2 witness cannot start on Linux headless: the door binds only a tailnet address on fixed port 47450 with no seam (phone_door.rs:485). Flag: this read-only worktree was switched to branch vesper25-ship and committed to (9b99a07ab) by another writer at 10:57 PST, with uncommitted wormhole edits; all term facts were re-checked against 11c931884 blobs and the first report draft is superseded for that reason. Verify exit 0. No commits by this seat.
+
+    ```json
+    {
+      "op_id": "01MAQ9A6XQ01V137AQ42275QGC",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-field-corrected.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ground result in actual files",
+            "reference": "reports/2026-12-25-wh-field-corrected.den: file:line table at 11c931884 and mobile 3bd163c"
+          },
+          {
+            "criterion": "Executable evidence",
+            "reference": "python_execute 01MAQ94SSJSGCX8S91RH2VV1S9 (socket witness, assertion passed); 01MAQ94A9MV0VBEFRNN1J5P4FE (17/18 source assertions); 01MAQ98ATET2WBBGQ148AJYHDY (pinned-blob recheck)"
+          },
+          {
+            "criterion": "No user interaction, no operator secrets",
+            "reference": "loopback sockets and git show only; no token, pair file or live door read"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ8YGA9TJ8WZRB51Y8DE585\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDEV8B7QVDQ89BCQE11FJN\"}"
+    created = json"\"2026-12-25T18:55:53.488Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ8YFM30P54T624YEKQ5SFE\""
+    number = json"1794292861629041"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9A6XQ01V137AQ42275QGC\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-25-wh-field-corrected.den]]\",\"reported_by\":\"seat:01MAQ8YGA9TJ8WZRB51Y8DE585\",\"summary\":\"Claim: the multi-client acceptance flow first fails at the phone to desktop hop, on the first network drop, before grants or node logic matter. Strongest observation: on a path that dies without closing, the phone at mobile 3bd163c stays Connected, draws the tapped answer as answered (inbox.rs:1952-1962, 2247), never delivers, retries or queries it, and then refuses a second tap (inbox.rs:1920, 1689); a tap made while unreachable is sent after the next hello (link.rs run/session, mobile.rs:1414-1416), which is the offline outbox the contract forbids. The door has no heartbeat and no status verb (phone_door.rs:125-206), and a resend at the node is a write, not a query (logic/inbox.rs:213-235). A loopback socket witness and source assertions back this; the Rust phone link itself was not run. Falsifier: an unattended run with a test-owned proxy that freezes the path, drops only the receipt, and kills the phone between tap and receipt; the phone must go stale and refuse or mark unsent, and the first answer frame after reconnect must be a read-only status request by the original operation ID. Also wrong as to ordering if step 0 or 1 fails first; those were not examined. Nine actionable checks are in the report, the first being that the step 2 witness cannot start on Linux headless: the door binds only a tailnet address on fixed port 47450 with no seam (phone_door.rs:485). Flag: this read-only worktree was switched to branch vesper25-ship and committed to (9b99a07ab) by another writer at 10:57 PST, with uncommitted wormhole edits; all term facts were re-checked against 11c931884 blobs and the first report draft is superseded for that reason. Verify exit 0. No commits by this seat.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:44.135Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Ground result in actual files\",\"reference\":\"reports/2026-12-25-wh-field-corrected.den: file:line table at 11c931884 and mobile 3bd163c\"},{\"criterion\":\"Executable evidence\",\"reference\":\"python_execute 01MAQ94SSJSGCX8S91RH2VV1S9 (socket witness, assertion passed); 01MAQ94A9MV0VBEFRNN1J5P4FE (17/18 source assertions); 01MAQ98ATET2WBBGQ148AJYHDY (pinned-blob recheck)\"},{\"criterion\":\"No user interaction, no operator secrets\",\"reference\":\"loopback sockets and git show only; no token, pair file or live door read\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:98e2fbf3f2796f7e27dbf2007ba29547f5ec1ed9d03a6607c84566272745ed83\",\"frontmatter_digest\":\"sha256:c8248a7fb69704755c5b312f78288649ec34af99efc5027c6f740a58e0f18b80\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"mJWr4aYIJR85msY4f6ATVAYdCTdhf0z0Y4E0+iT4uhZmtQ8McqnDrShMm38jIaDkmS6zcLA7kSShFRHeGPkGCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10718\",\"event\":{\"id\":\"01MAQDEW0N8PAF2TR7K89MFCHS\",\"sequence\":10718,\"hash\":\"c651086f7ca5d90b7df8137f019ee5c2f8cbb5abaddee100757d3bfcea28f1e7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

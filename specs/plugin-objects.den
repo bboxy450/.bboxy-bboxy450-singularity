@@ -1,0 +1,93 @@
+module specs.`plugin-objects`
+
+spec PluginObjects {
+  title "Plugin objects: Durable Object semantics, SQLite per plugin, resources from the host"
+  body """
+    # Plugin objects: Durable Object semantics, SQLite per plugin, resources from the host
+
+    Status: draft, 2026-12-23. Task: [[tasks/2026-12-23-plugin-durable-objects]]. Interface it will amend: [[interfaces/plugin-wasm]].
+
+    Operator, 2026-12-23: "plugin should be able to ask for udp socket or tcp socket ... sqlite can be default storage, lets model our plugin system after durable objects", "with api on bboxy side to give low level resources", "each plugin gets sqlite for state".
+
+    ## One sentence
+
+    A plugin is a named object: one thread, one SQLite database, asleep until something calls it, and every low-level resource it touches is handed to it by bboxy because its file asked for it.
+
+    ## Mapping
+
+    | Durable Objects | Plugin object | State today |
+    |---|---|---|
+    | A named object, one live instance | One instance per plugin name and root; the host routes every call to it | exists |
+    | Single-threaded, one event at a time | One thread; calls, alarms and socket events queue and arrive one at a time | one thread exists; the queue is new |
+    | `ctx.storage.sql` | `sql.exec`: the host owns `state.sqlite` in the plugin's data directory | new |
+    | Writes are atomic with the event | Everything one call writes commits when the call returns, and rolls back when it fails, traps or overruns | new |
+    | Alarms | `alarm.set(time)`: one alarm per object, kept by the host, delivered as a call | new |
+    | Hibernation, sockets survive | The process ends when idle. Sockets, alarms and watches live in the host and start it again | new |
+    | Bindings | Manifest sections, covered by the trusted digest and shown at trust | `bboxy:run` exists |
+
+    Left out on purpose: moving an object between machines, several classes in one plugin, object-to-object stubs (plugins already call each other through `plugin_call`).
+
+    ## Resources: one door, `bboxy.call`
+
+    The module imports one function beyond WASI. Each resource is a method on it, and each is refused unless the module's own file asks for it.
+
+    | Method | Manifest section | What the host does |
+    |---|---|---|
+    | `process.run` | `bboxy:run` | starts a named program (exists) |
+    | `sql.exec`, `sql.batch` | none: every plugin has it | runs SQL on `state.sqlite`, returns rows |
+    | `alarm.set`, `alarm.get`, `alarm.clear` | none | stores the time, calls `alarm` when it passes |
+    | `udp.bind`, `udp.send` | `bboxy:net` `udp:<addr>:<port>` | holds the socket, delivers `socket.data` |
+    | `tcp.connect`, `tcp.listen`, `tcp.send`, `tcp.close` | `bboxy:net` `tcp:connect:<host>:<port>`, `tcp:listen:<addr>:<port>` | holds the socket, delivers `socket.open`, `socket.data`, `socket.closed` |
+    | `tls.connect` | `bboxy:net` `tls:<host>:<port>` | the same, with TLS ended in the host |
+    | `watch.set` | `bboxy:watch` globs under the bound root | delivers `files.changed` with the paths, batched |
+
+    Rules:
+
+    - A `*` is allowed in a port or a host suffix; the Plugins page shows each line in plain words before trust ("listens on UDP, any port", "connects to discord.com").
+    - The plugin never holds a descriptor. It holds a small number the host gave it, valid only for that object.
+    - Changing the file changes the digest: every socket, alarm and watch of the old digest is closed before the new one starts.
+    - Limits per object, all visible on the Plugins page: 64 sockets, 1 MiB buffered per socket (UDP drops the oldest, TCP stops reading), 1 GiB of storage, one alarm.
+
+    ## SQLite
+
+    - One file, `state.sqlite`, per plugin and root, opened by the host in WAL mode. The plugin has no SQLite linked in and needs no C toolchain.
+    - `plugins.<name>.sql("select ...")` reads it from Python, read-only, whether or not the plugin is running. The same file is the plugin's index, outbox or cache.
+    - The SDK adds a small key-value helper over one table for plugins that want no schema.
+    - Existing plugins keep working: files in the data directory stay allowed.
+
+    ## What this replaces
+
+    - The `worker` and `watch` additions in [[specs/code-plugin]] and [[specs/messaging-transport-plugins]]: an alarm, a socket event or a file event wakes the object instead of a process that stays up.
+    - The code plugin's index lives in `state.sqlite`.
+    - A courier can be the wire itself. ICQ's protocol core could run inside the plugin over a host UDP socket, with its store in `state.sqlite`. The first ICQ courier still drives the installed program; the built-in one is a later step.
+
+    ## Model and checks
+
+    State: object `asleep | running`, the event queue, the open transaction, the alarm, the digest.
+
+    - Always: at most one event runs in an object; a failed event's writes are never visible; no event reaches a digest that is not trusted; no socket outlives its digest (including A to B to A).
+    - Eventually, given the host runs: a set alarm is delivered at least once; a queued event is delivered or dropped with a reason.
+    - Broken controls: commit before the event returns; keep sockets across a digest change. Both must fail.
+    - Process witness: a fixture plugin that counts in SQLite, is killed mid-event, and shows the count unchanged.
+
+    ## Order
+
+    1. `sql.exec` with per-event commit and rollback, `plugins.<name>.sql`, the fixture and the model.
+    2. Alarms and sleeping when idle.
+    3. UDP and TCP sockets with the `bboxy:net` section and the trust page lines.
+    4. File watches.
+    5. Move the code plugin and the courier drafts onto it.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"XbuFQOBpKhNneG+r8sAjlsAcSoStfg64TQ1uPhTRjtw=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T17:20:11.812Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAHYNTS9AKRH9EKA1331ETFW\""
+    number = json"1794292861628847"
+    updated = json"\"2026-12-23T17:20:11.812Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:89d82bda70491bf1cc838b1ee270e44209735a12a064c0e0ad9e58b9cbdecd07\",\"frontmatter_digest\":\"sha256:ba9c1661e87d27ad5a5c22c4903dee1bb2c96095f4f811e0ce75c99a4d79d619\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"7GoSKdBC7xbQU9CkpBuQBPvwGE4u5ZmKDZwiqZpf2mHASIHhZcPXHwHAM2MnMWAiXlO0w35oP7hQF3rXKiomDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9250\",\"event\":{\"id\":\"01MAHYNV4J83W3SMXY4JN1X513\",\"sequence\":9250,\"hash\":\"cbb68553728f9ba9366bba4126e2ff39587ad40b3eb485b8cb7653cc2c72eb1a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

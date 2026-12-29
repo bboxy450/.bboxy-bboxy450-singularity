@@ -1,0 +1,29 @@
+module tasks.`2026-12-21-provider-utf8-cancel`
+
+task ProviderUtf8Cancel {
+  title "Verify a cancelled UTF-8 fragment cannot enter the next provider stream"
+  verify $ cargo nextest run --test anthropic_provider -E "test(utf8_cancel_restart)"
+  paths "crates/bboxy450-harness/tests/anthropic_provider.rs"
+  brief """
+    ## Outcome
+    Add one offline utf8_cancel_restart case using the existing Anthropic provider and scripted local SSE server. Test-only scope. Coordinate with [[tasks/2026-12-21-anthropic-schema-failure-replay.den]] in the same file. See [[reports/2026-12-21-proposal-watch-78.den]].
+    ## Acceptance
+    Compare intact and split English, code, Japanese and emoji text with exact expected bytes. After a confirmed partial frame ending inside an emoji, cancel and require cancellation without any text from that frame. Start a fresh stream on the same provider and require only the new text, byte for byte, with normal completion. Synchronize on fixture progress without sleeps. No external requests, runtime edits, or tokenizer dependency.
+    ## Verify
+    Run cargo nextest run --test anthropic_provider -E "test(utf8_cancel_restart)" in the harness checkout and verify the new case executed.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T05:46:04.186Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAE4J47YQNX3HMTVNY9Q46H1\""
+    number = json"1794292861628717"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T05:46:04.186Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:7a62694d11b9cc424c6b8814cf4a8360932579c2887014bddb78669029628a5b\",\"frontmatter_digest\":\"sha256:3b7366e6197bf859068fe898743f234a58d9f281d5710895c17cedc7a440c7cb\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"DfR8ZYc5XPi2O9K1umUTXoleOhJE1eKWRoW1iXgQCja4iCLva4Vdna6YK2ai36qK041iYJBXpxNe4YefvaiMDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8507\",\"event\":{\"id\":\"01MAE4J4M0ARKZ16W23VD0MKR8\",\"sequence\":8507,\"hash\":\"484d5c724fa659e49c4beee35e76889c12524ebd98dba41cde671f2e3e1e4297\"}}"
+  }
+}

@@ -1,0 +1,68 @@
+module tasks.`2026-12-22-migrate-legacy-harness-path`
+
+task MigrateLegacyHarnessPath {
+  title "Migrate the legacy bboxy450-term harness path on upgrade to Singularity"
+  verify $ cargo nextest run -p bboxy450-term -E 'test(legacy_harness)'
+  brief """
+    ## Outcome
+    On start, Singularity rewrites a `harnesses.bboxy450-harness.command` that still names the old
+    default bundle (`~/Applications/bboxy450-term.app/Contents/MacOS/bboxy450-harness`, tilde or
+    expanded home) to the harness of the running bundle, after checking that it is executable.
+
+    ## Acceptance
+    - Old default path, both forms, is replaced by the running bundle's executable harness.
+    - Custom commands and unrelated settings (comments, other keys) are preserved.
+    - A second run changes nothing (file bytes identical).
+    - No executable bundled harness: the setting is left alone.
+    - This Mac: config names a live harness; a restarted seat runs the Singularity harness and has `desktop` and `focus` in Python.
+    - Builtin default (no setting) resolves from the running bundle.
+
+    Landing: targeted tests and a signed push to main, no full make land (operator, 2026-12-22).
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFSK13F6341BD0SKSB8P7KK
+
+    Legacy harness path migrates to the running bundle at settings load; 2 tests pass; pushed to main.
+
+    ```json
+    {
+      "op_id": "01MAFVA3QN37VJF6P7YYYEMEFM",
+      "commit": "c8cd8f489f189314b04b300f46639d55d221b4a8",
+      "report": "[[reports/2026-12-22-migrate-legacy-harness-path.den]]",
+      "verify_result": {
+        "command": "cargo test -p bboxy450-term --lib legacy_harness",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "old path replaced, custom kept, idempotent",
+            "reference": "https://github.com/bboxy450/bboxy450-singularity/commit/c8cd8f489f189314b04b300f46639d55d221b4a8"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"hwq5kZ3/nmKutckilVISJv1gGi4TXyjBbMZy0czBa5E=\",\"signer\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\"}"
+    closed = json"{\"by\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"op_id\":\"01MAFVA7PGEMT1SAFFDV5DJMSS\"}"
+    created = json"\"2026-12-22T21:14:22.572Z\""
+    created_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    delegated_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    id = json"\"01MAFSNX7J56NHJQ792D7YTVKK\""
+    number = json"1794292861628811"
+    report = json"{\"commit\":\"c8cd8f489f189314b04b300f46639d55d221b4a8\",\"op_id\":\"01MAFVA3QN37VJF6P7YYYEMEFM\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-migrate-legacy-harness-path.den]]\",\"reported_by\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"summary\":\"Legacy harness path migrates to the running bundle at settings load; 2 tests pass; pushed to main.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T21:42:58.040Z\""
+    updated_by = json"\"seat:01MAFSK13F6341BD0SKSB8P7KK\""
+    verify = json"\"cargo test -p bboxy450-term --lib legacy_harness\""
+    verify_result = json"{\"command\":\"cargo test -p bboxy450-term --lib legacy_harness\",\"evidence\":[{\"criterion\":\"old path replaced, custom kept, idempotent\",\"reference\":\"https://github.com/bboxy450/bboxy450-singularity/commit/c8cd8f489f189314b04b300f46639d55d221b4a8\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:a970efa93dabb5cda6d1aa687ff22a461807043206ac69eb8c98c70330bf6003\",\"frontmatter_digest\":\"sha256:0d633e116d4e1c828672a82456ce02e453f897bcf2d0a4ae333885b5c60e1ace\",\"signer\":\"seat:01MAFSK13F6341BD0SKSB8P7KK\",\"sig\":\"dyp6d/Iq60BARvBmW+OKXTDGOznDlj4c1EsfieJ5JnNi55UrRtpo5J1xS79LG9jnxsVBgtZZ3Y+bpRiJXp0oCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9101\",\"event\":{\"id\":\"01MAFVA8WZRXXN9QP9H34JR3A4\",\"sequence\":9101,\"hash\":\"bd8069fa690ef8a6a6ec2480c97beee798c6b8caab81bec82bac0d5410ceb68c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

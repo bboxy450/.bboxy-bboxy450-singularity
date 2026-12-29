@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-51`
+
+task ProposalWatch51 {
+  title "Review Singularity proposal UID 51"
+  verify $ python_execute: verify UID 51 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 51 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 51 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep fixed-string code search and discard a redundant ranking stage
+
+    ```json
+    {
+      "op_id": "01MACP6VTAYKC25MQG2FVEX0SS",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-51.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 51 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep fixed-string code search and discard a redundant ranking stage",
+            "reference": "reports/2026-12-21-proposal-watch-51.den — Reviewed singularity UID 51 through matching UID 50. Compared reports from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-50.den]]. UID 33 concerned Den document retrieval. This pro"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MACP6YD57E61K78HZEAWW32Y\"}"
+    created = json"\"2026-12-21T16:15:18.043Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MACP5J6KT7KYKF0Q90AQHBPE\""
+    number = json"1794292861628587"
+    report = json"{\"commit\":null,\"op_id\":\"01MACP6VTAYKC25MQG2FVEX0SS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-51.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep fixed-string code search and discard a redundant ranking stage\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T16:16:03.684Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 51 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep fixed-string code search and discard a redundant ranking stage\",\"reference\":\"reports/2026-12-21-proposal-watch-51.den — Reviewed singularity UID 51 through matching UID 50. Compared reports from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-50.den]]. UID 33 concerned Den document retrieval. This pro\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:d1b36d7e25db109b11daa907d99690ed590b4535721861c2e05492762507fd3d\",\"frontmatter_digest\":\"sha256:0c0b1beb004719f48e6f478e79041586a9730be32f298e90aded3a6c3c40ccbd\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"q5zb8VXuHD+a8rL1C6nHFcwTcxjCliHXX/oKdX/TbKSiEqk4SdJjqv5okE3R+9BB7OEwGh6VOA6Vr9mx0pbeBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7817\",\"event\":{\"id\":\"01MACP6Z67C07ZDVRDRBJH5S2T\",\"sequence\":7817,\"hash\":\"ca629f69a37678fe03da5cc28f03c28f7d98a9231a92a7ade2672f9913d110f0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

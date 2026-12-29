@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-futures-09`
+
+task Futures09 {
+  title "Open source royalties and public commons without accounts or surveillance"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: Open source royalties and public commons without accounts or surveillance. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-09.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSZE28MDWQMRVVPQMC6WSX
+
+    Torn-ticket precedents: anonymous stories of rules that hurt someone become public runnable checks. A paper ticket half lets the teller claim an optional royalty when the check stops a bad release, with no account and no tracking of people. Strongest objection: money invites invented grievances, and a ticket proves possession, not truth. Experiment: ten strangers' stories, never mentioning software, run as checks on three LLM-written scheduling apps. Speculative and untested. The commit is source context only.
+
+    ```json
+    {
+      "op_id": "01MAJTDVFTN2HJK0FDHT7W4EZV",
+      "commit": "01eb7f762b150f14cd427f8a58d9c621db669f2c",
+      "report": "[[reports/2026-12-23-futures-09.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          },
+          {
+            "criterion": "180-word limit",
+            "reference": "178 whitespace-separated words"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZE28MDWQMRVVPQMC6WSX\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTHRRE023ASFS814RV2MTA\"}"
+    created = json"\"2026-12-24T01:24:31.959Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTCMQCZXDFE83C2VTPFW4D\""
+    number = json"1794292861628912"
+    report = json"{\"commit\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\",\"op_id\":\"01MAJTDVFTN2HJK0FDHT7W4EZV\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-futures-09.den]]\",\"reported_by\":\"seat:01MAJSZE28MDWQMRVVPQMC6WSX\",\"summary\":\"Torn-ticket precedents: anonymous stories of rules that hurt someone become public runnable checks. A paper ticket half lets the teller claim an optional royalty when the check stops a bad release, with no account and no tracking of people. Strongest objection: money invites invented grievances, and a ticket proves possession, not truth. Experiment: ten strangers' stories, never mentioning software, run as checks on three LLM-written scheduling apps. Speculative and untested. The commit is source context only.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:27:20.096Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"},{\"criterion\":\"180-word limit\",\"reference\":\"178 whitespace-separated words\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c3b434dfcf90dd9c9358141541ded1f1bb3eb99b0f657bd377c5d2b4c98c35f8\",\"frontmatter_digest\":\"sha256:d9608ed6c34da81f06daed00ea971d92d2753861ad4d8bb553baf4d7b1390eb3\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"Exyqb/eKCepPp6FD5O24/LURYcwK7Jxefs5NSfy+8es6KdtrqK7r2oj6IjqrDitfDPyY+kwE6f2h1Fj5V5c6AQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9705\",\"event\":{\"id\":\"01MAJTHTE668BM8KGFBJTH24DH\",\"sequence\":9705,\"hash\":\"105df16c8cffb1317b22bee135d506cfc28337e779876c1921420abce78ddee0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

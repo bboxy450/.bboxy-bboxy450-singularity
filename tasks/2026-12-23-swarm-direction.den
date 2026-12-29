@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-swarm-direction`
+
+task SwarmDirection {
+  title "Recover operator direction and both images for the swarm"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Recover this conversation’s operator messages from own logs and include both source images in one private file. Acceptance — Relay through the single native group, review reading evidence, exclude internal logs and credentials. Verify git rev-parse HEAD and inspect document.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Private direction delivered to all twelve participants
+
+    ```json
+    {
+      "op_id": "01MAK9V875ZDSW933J22JA1PAP",
+      "commit": null,
+      "report": "[[reports/2026-12-23-swarm-direction.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Private direction delivered to all twelve participants",
+            "reference": "reports/2026-12-23-swarm-direction.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9VB74Z175XT18XH20DFSX\"}"
+    created = json"\"2026-12-24T05:44:47.355Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK9974VS9EHB9BZ8XFMPGPZ\""
+    number = json"1794292861628976"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK9V875ZDSW933J22JA1PAP\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-swarm-direction.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Private direction delivered to all twelve participants\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:54:41.721Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Private direction delivered to all twelve participants\",\"reference\":\"reports/2026-12-23-swarm-direction.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:84d67d15872391933a714eabb74a234d39065e5c0e61170eb55bc12fa928a21f\",\"frontmatter_digest\":\"sha256:bc4ec4db4618126e627566b699d8a392f07648490a7b361a13f6c63f900414b0\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"Ojqpe7zo3F9bkvHA8Obdp5UKfI6ys+5JKBvf10/EKQ4o9PIvOrjmpPnxxyAX+dSIMMR6+BI5mzgk5TOdqVnlBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10037\",\"event\":{\"id\":\"01MAK9VC1FV9TJMBR9PTZZ4PDT\",\"sequence\":10037,\"hash\":\"51dafa3e698164aaa09ac21d33a638914ed397f3f3f17a4a1cb23214001dbd66\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

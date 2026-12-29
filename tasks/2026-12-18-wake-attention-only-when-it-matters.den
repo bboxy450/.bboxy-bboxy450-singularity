@@ -1,0 +1,56 @@
+module tasks.`2026-12-18-wake-attention-only-when-it-matters`
+
+task WakeAttentionOnlyWhenItMatters {
+  title "Wakes carry attention only when it changed or something is due"
+  verify $ true
+  brief """
+    ## Outcome
+    Attention and focus stop riding on every wake and every python result. They appear when they changed, when something is due (with a cooldown that escalates), and on the first wake of a session.
+
+    ## Acceptance
+    - Research notes: how harnesses inject reminders (Claude Code system-reminders, Codex environment context, Letta memory blocks, others).
+    - Term message wakes, harness completion wakes and python results share one rule.
+    - Tests: same state twice gives no second brief; a change or a due item past its cooldown gives one.
+    - Landed on main.
+
+    Asked: operator 2026-12-18
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Wakes/results carry attention only when unheard: changed, due past cooldown (5/10/20/30 min), or 30-min recitation; keyed by seat generation. Harness 17168d8, term 03aec63ad.
+
+    ```json
+    {
+      "op_id": "01MA5VAPR6BZQ6AK1FJ7JGPQTB",
+      "commit": "03aec63ad6499de16b8a9ea394492973e0723d96",
+      "report": "[[reports/2026-12-18-wake-attention-only-when-it-matters.den]]",
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"36FYhR8idCewJ6LMwdb+5Kqtqe6Fz0sQQDR3F3AIVyY=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA5VASDBJ2SPCN5YSJFD3K22\"}"
+    created = json"\"2026-12-19T00:05:15.556Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA5SVXW8XC51KHYZ1VFACYZ6\""
+    number = json"1794292861628397"
+    report = json"{\"commit\":\"03aec63ad6499de16b8a9ea394492973e0723d96\",\"op_id\":\"01MA5VAPR6BZQ6AK1FJ7JGPQTB\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-18-wake-attention-only-when-it-matters.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Wakes/results carry attention only when unheard: changed, due past cooldown (5/10/20/30 min), or 30-min recitation; keyed by seat generation. Harness 17168d8, term 03aec63ad.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T00:30:51.505Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:d38b2539390d727195045447edfca8111c661ed83753e6361d72e80a391e391d\",\"frontmatter_digest\":\"sha256:36d36ca2b200351ee183aab24172e13aec6e29fa4a180ecb0eb73f13255e8ccd\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"/PxptYGO+GTicTQHHgHMRuqSonILSWfLeQS35AduYLifnuP7h3vI8Is7xRJmSLwt2uDhswqaaBpxp9acUh4+Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6680\",\"event\":{\"id\":\"01MA5VAT7E1EGA9Q9RKF1316GB\",\"sequence\":6680,\"hash\":\"012c5f2b433aff3be10e5ed7c188baf6b6b63d57e398d172982d6691fd88d785\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

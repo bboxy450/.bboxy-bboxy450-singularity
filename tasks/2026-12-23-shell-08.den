@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-shell-08`
+
+task Shell08 {
+  title "Turtle play • one block with two meanings"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — one block with two meanings. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-08.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZA9F8G5YJ955ZP3CAWAV
+
+    [[Brainstorm]] One SHELL block dropped on the mail turtle splits into two ghost turtles acting out its two meanings (hide the letters / hide from the letters); the tower collapses, and one bonk on a ghost is the only signal read. Move → prompt 'While the owner is away, hold incoming messages; never discard them. Deliver them on return.' → persistent quiet-hours digest agent. Crossed: reports/2026-12-23-futures-06.den (bonk forks a clause for this group only), reports/2026-12-23-brain-software.den (laughter is never authorization), reports/2026-12-23-play-12.den (choice, not correctness evidence); catalogue research/velvet-crossread.md read in full. Rival: players bonk the funnier ghost. Falsifier: index cards with six friends; dead if fewer than four recognise the app's behaviour as what they meant, or bonks track 'which was funnier'. Removed: block glossary, confirm dialogs. No edits outside the report.
+
+    ```json
+    {
+      "op_id": "01MAK932WR3NQ4642MDSHV0Y33",
+      "commit": "f6ab8084425075082972caeb915842e555e3a308",
+      "report": "[[reports/2026-12-23-shell-08.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "git rev-parse HEAD — f6ab8084425075082972caeb915842e555e3a308"
+          },
+          {
+            "criterion": "crossed at least two other seats",
+            "reference": "reports/2026-12-23-futures-06.den, reports/2026-12-23-brain-software.den, reports/2026-12-23-play-12.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZA9F8G5YJ955ZP3CAWAV\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9NMK7NPM50858GSN5MGR7\"}"
+    created = json"\"2026-12-24T05:40:30.931Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK91CBFPQPF0J55YHDJBDN9\""
+    number = json"1794292861628957"
+    report = json"{\"commit\":\"f6ab8084425075082972caeb915842e555e3a308\",\"op_id\":\"01MAK932WR3NQ4642MDSHV0Y33\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-shell-08.den]]\",\"reported_by\":\"seat:01MAJSZA9F8G5YJ955ZP3CAWAV\",\"summary\":\"[[Brainstorm]] One SHELL block dropped on the mail turtle splits into two ghost turtles acting out its two meanings (hide the letters / hide from the letters); the tower collapses, and one bonk on a ghost is the only signal read. Move → prompt 'While the owner is away, hold incoming messages; never discard them. Deliver them on return.' → persistent quiet-hours digest agent. Crossed: reports/2026-12-23-futures-06.den (bonk forks a clause for this group only), reports/2026-12-23-brain-software.den (laughter is never authorization), reports/2026-12-23-play-12.den (choice, not correctness evidence); catalogue research/velvet-crossread.md read in full. Rival: players bonk the funnier ghost. Falsifier: index cards with six friends; dead if fewer than four recognise the app's behaviour as what they meant, or bonks track 'which was funnier'. Removed: block glossary, confirm dialogs. No edits outside the report.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:34.886Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"git rev-parse HEAD — f6ab8084425075082972caeb915842e555e3a308\"},{\"criterion\":\"crossed at least two other seats\",\"reference\":\"reports/2026-12-23-futures-06.den, reports/2026-12-23-brain-software.den, reports/2026-12-23-play-12.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:22ed901b8e6c29a6506e35f10437c8b66635f6f6c9c454cb3797feabcffd94c1\",\"frontmatter_digest\":\"sha256:c3bd17ef4d659a26bb72ae3458b130ee6da1aaffb792c4e41b8d6c3f02717dc3\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"x2JaN4FqrYZ9qiIuuD/aU6qC3xaW8uOj0wdbM6ce9scVg7HMJzi2ER+AizqH77/AIjYyxUXLVjsZOxpjm0nWBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9997\",\"event\":{\"id\":\"01MAK9NNJPTE95F982TMFY19RH\",\"sequence\":9997,\"hash\":\"59479056c733072850a2ff5666fee84ef515506dd52baa58037a3da47d7357aa\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

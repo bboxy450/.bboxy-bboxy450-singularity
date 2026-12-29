@@ -1,0 +1,59 @@
+module tasks.`2026-12-20-shell-json-truncation`
+
+task ShellJsonTruncation {
+  title "Reject truncated stdout in sh().json()"
+  verify $ make -C crates/bboxy450-harness test-python-execute
+  paths "crates/bboxy450-harness/src/python_execute/"
+  brief """
+    ## Outcome
+    Reuse the existing CommandResult JSON truncation guard in Shell.json(). See [[reports/2026-12-20-proposal-watch-30.den]].
+    ## Acceptance
+    Parse complete JSON below and at the capture limit. Refuse a valid JSON prefix when stdout exceeds the limit even on exit 0. Show retained and total bytes and explain how to capture to a file up front. Keep exit status independent, stderr truncation alone must allow complete stdout JSON. No automatic replay or additional retention.
+    Include only the signed harness gitlink and matching generated Dream worker approval for integration. Keep the SQL no-mux fixture independent of host event databases.
+    ## Verify
+    Run make -C crates/bboxy450-harness test-python-execute with boundary fixtures and confirm a single invocation per case.
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reject incomplete JSON without replaying shell commands
+
+    ```json
+    {
+      "op_id": "01MAFM8QSQMZV7W41955NWP38Q",
+      "commit": "95de40df7ce10cc9fd85b5b90babe6dd5563fe1f",
+      "report": "[[reports/2026-12-22-shell-json-truncation.den]]",
+      "verify_result": {
+        "command": "make -C crates/bboxy450-harness test-python-execute",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reject incomplete JSON without replaying shell commands",
+            "reference": "reports/2026-12-22-shell-json-truncation.den — [Harness](https://github.com/bboxy450/bboxy450-harness/commit/cc0d0f21b108fc3c4a29d545b9d0f828abad17d9) and [Singularity](https://github.com/bboxy450/bboxy450-singularity/commit/95de40df7ce10cc9fd85b5b90babe6dd5563fe1f) "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"crates/bboxy450-harness/src/python_execute/\",\"crates/bboxy450-harness\",\"crates/bbt-mux/src/logic/dream-c1-worker-build.txt\"]"
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAFM8T98XEAH70MHKF65CERW\"}"
+    created = json"\"2026-12-21T05:48:07.752Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABJ95QASGEQRA11VD60J6AQ\""
+    number = json"1794292861628541"
+    report = json"{\"commit\":\"95de40df7ce10cc9fd85b5b90babe6dd5563fe1f\",\"op_id\":\"01MAFM8QSQMZV7W41955NWP38Q\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-shell-json-truncation.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reject incomplete JSON without replaying shell commands\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T19:39:51.153Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"make -C crates/bboxy450-harness test-python-execute\",\"evidence\":[{\"criterion\":\"Reject incomplete JSON without replaying shell commands\",\"reference\":\"reports/2026-12-22-shell-json-truncation.den — [Harness](https://github.com/bboxy450/bboxy450-harness/commit/cc0d0f21b108fc3c4a29d545b9d0f828abad17d9) and [Singularity](https://github.com/bboxy450/bboxy450-singularity/commit/95de40df7ce10cc9fd85b5b90babe6dd5563fe1f) \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2d63417b41c9091e24ab8d5854ca7a8677dcac99646625d2acd421b50780a66d\",\"frontmatter_digest\":\"sha256:69e8417f504348c3c02d9b957a59983fee10bd3f4d2456659412d552a8e63d29\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"YgeilnFOujXcTXZwjPeRd0wqbjuYUtRLqn2TBAwyP1Qjljzf+NwKAFyDRhX2xG9cJTT3AioDveYirKBv55ltDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9029\",\"event\":{\"id\":\"01MAFM8V2RGHK1SHJ1C72MD58X\",\"sequence\":9029,\"hash\":\"900f4bdce54100c577ccfdcca296c6bbdcac949a95d963a9e3924e01ec48b700\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

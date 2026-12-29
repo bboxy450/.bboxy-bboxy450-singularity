@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-shell-04`
+
+task Shell04 {
+  title "Turtle play • a game played with a single switch"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — a game played with a single switch. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-04.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSYVM3YW5N663ZSRKCNB2Q
+
+    The Great Tablecloth Trick combines [[reports/2026-12-23-futures-01.den]] pins with [[reports/2026-12-23-futures-10.den]] attachment. One switch yanks a banquet apart and optionally creates a persistent collage agent. Rival endings let players reject a rule before activation. Removed timing pressure and separated rematches from transfer. Design only. git rev-parse HEAD exited 0 at f6ab8084425075082972caeb915842e555e3a308.
+
+    ```json
+    {
+      "op_id": "01MAK94N902PJD6GYS2EP8NN1K",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-04.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYVM3YW5N663ZSRKCNB2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9N5ZEG0BWSD3XB5MW6EKG\"}"
+    created = json"\"2026-12-24T05:40:18.040Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK90ZC7PM79ST3Y40P0A7PQ\""
+    number = json"1794292861628953"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK94N902PJD6GYS2EP8NN1K\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-shell-04.den]]\",\"reported_by\":\"seat:01MAJSYVM3YW5N663ZSRKCNB2Q\",\"summary\":\"The Great Tablecloth Trick combines [[reports/2026-12-23-futures-01.den]] pins with [[reports/2026-12-23-futures-10.den]] attachment. One switch yanks a banquet apart and optionally creates a persistent collage agent. Rival endings let players reject a rule before activation. Removed timing pressure and separated rematches from transfer. Design only. git rev-parse HEAD exited 0 at f6ab8084425075082972caeb915842e555e3a308.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:19.782Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f62b263e1e65ebabf4b62568d759f5d89caeb8c927de6ef0be8eaab4117212f4\",\"frontmatter_digest\":\"sha256:542e568c2e9eaee8ea39811ded83880d11a9fd629e636e4b219bde30e9291dbe\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"w4r+6ghA1oC7XPp/iVOb2rWjQFEGsQVvmtKItj7LvLj6AnsoiybTOtrcMzMV5wUJ11696JsyocZzIl94BWm+Cw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9981\",\"event\":{\"id\":\"01MAK9N6TS4C17TNWCKG1WJ1W6\",\"sequence\":9981,\"hash\":\"c9b9fb2441a953ba99c87bd8c874b3a664a943cfa31b499f87df95b5d910cdb0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

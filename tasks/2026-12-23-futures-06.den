@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-futures-06`
+
+task Futures06 {
+  title "A market where a tiny minority can fork a common contract"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: A market where a tiny minority can fork a common contract. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-06.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSZ2VE5FMR839YQR1EP3CK
+
+    Medium: a contract that a few people can fork one clause at a time by living under it. A night nurse's 'my day isn't over' becomes a signed clause with a replayable trace, inherited promises and named adherents, so correctness gains a subject: correct for whom. Strongest objection: forks collide where they meet, so each crossing needs a checked translation or the fork is refused. Experiment: three households, one paper calendar, one week; it fails if every exception is just a settings toggle. Speculative design, invented scenario, nothing tested. No repository source changed.
+
+    ```json
+    {
+      "op_id": "01MAJTDPYE6J22MP30B60HMADA",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-06.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTH0N83E4E0A4XS68EK8JA\"}"
+    created = json"\"2026-12-24T01:24:22.394Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTCBVRTY1W9PJX2E7QTTWH\""
+    number = json"1794292861628909"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTDPYE6J22MP30B60HMADA\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-futures-06.den]]\",\"reported_by\":\"seat:01MAJSZ2VE5FMR839YQR1EP3CK\",\"summary\":\"Medium: a contract that a few people can fork one clause at a time by living under it. A night nurse's 'my day isn't over' becomes a signed clause with a replayable trace, inherited promises and named adherents, so correctness gains a subject: correct for whom. Strongest objection: forks collide where they meet, so each crossing needs a checked translation or the fork is refused. Experiment: three households, one paper calendar, one week; it fails if every exception is just a settings toggle. Speculative design, invented scenario, nothing tested. No repository source changed.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:55.430Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6f5d72dd5474b99e58471698a6991ea2b2242ad38313f6007ff7c83f26a727a4\",\"frontmatter_digest\":\"sha256:ea0a2ab779553d7e89bedce5b44a54dbf9c1c4b9158525fa6e1648806b77d438\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"eWmY7kGIahU6cskRdfeTZ8yxqndh2W3Lfp0/cIibeM2jcnsnUk3VM26xrtd9T6MwfE2dVQskmxpPo/lk6kpRCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9679\",\"event\":{\"id\":\"01MAJTH2AMMP4WM789DDAQAWHA\",\"sequence\":9679,\"hash\":\"b774dfb5ab0a15e89a8b496d71b710f184da86c6cff529de4d6b6b5b5b023e47\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

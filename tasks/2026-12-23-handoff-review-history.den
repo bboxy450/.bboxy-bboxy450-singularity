@@ -1,0 +1,29 @@
+module tasks.`2026-12-23-handoff-review-history`
+
+task HandoffReviewHistory {
+  title "Test whether task history distinguishes delivery, self-acceptance and separate acceptance"
+  verify $ cargo nextest run --locked -p bboxy450-term-mux --test it -E 'test(=mcp::handoff_review_history)' --fail-on-no-tests
+  paths "crates/bbt-mux/tests/mcp.rs"
+  brief """
+    ## Outcome
+    Add one unattended MCP integration test in an isolated worktree using the existing fixtures. See [[reports/2026-12-23-proposal-watch-108.den]]. No production modifications or external actions.
+    ## Acceptance
+    Compare otherwise identical synthetic handoffs with a delivery receipt and zero-exit report alone, solo acceptance, and a separate authorized acceptor. Restart the reporting seat between report and inspection. Read back task, report and signed history via operator-facing APIs after close where applicable. Assert the original task, reporting seat and generation, command, exit and evidence survive. A receipt must not count as acceptance. Bind each acceptance to its actual actor, distinct from the closer, without assuming a human reviewed it. A new generation of the same seat must not count as another reviewer. Removing the acceptance event must prevent that attribution. No transcript or event-position inference. If history lacks the evidence, report the failing assertion and stop before production changes. Run the named test and normal gates before landing.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"1eRWRAM56Vp7fHQuGHLvtkJ+rdeAUvl/NeB3ib/sYe0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-23T18:17:10.561Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAJ1Y53NHH2AH23JMH3MMR6Y\""
+    number = json"1794292861628864"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T18:17:29.389Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify = json"\"cargo nextest run --locked -p bboxy450-term-mux --test it -E 'test(=mcp::handoff_review_history)' --no-tests fail\""
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:8b294544b126eea530929a70e0b81e74b9df9ce9f3efd72e96544df6371f4007\",\"frontmatter_digest\":\"sha256:4f773df6ea9cd580a27414e2edf8f61ed798995593b5b1443a9de03c4af9f5ad\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"OvZVGkTglHAg8BI6REEZQy9bEOI/OMpHMPi7znsqN/3vJhMkNwlzO6rbIsDeFyooKKfXnq2mndA2zk95e3X9Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9376\",\"event\":{\"id\":\"01MAJ1YR44CJ5WSDPQRM11XZ6R\",\"sequence\":9376,\"hash\":\"be2d5915570a90bce84953d308509dab1d0dc6cd9e58b1d49d01127aa3fee624\"}}"
+  }
+}

@@ -1,0 +1,75 @@
+module tasks.`2026-12-25-wh-writer`
+
+task WhWriter {
+  title "Wormhole writer — Implement shared terminal control in crates/bbt-mux/src/logic"
+  verify $ git diff --check HEAD^ HEAD
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement shared terminal control in crates/bbt-mux/src/logic.rs and logic/wormhole_control.rs only. Add pub(crate) async fn wormhole_control(&self, principal:String, attachment:String, request:serde_json::Value)->Result<serde_json::Value,String> on LogicClient. Methods control (returns current revision), take, release, input, resize, status, disconnect. Include generation checks, origin exclusion, all native writers and guarded delivery as contract, PTY only fail closed on rich. No global wait. Include tests. Coordinate if other files needed.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-writer. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git diff --check HEAD^ HEAD`
+
+    ## Report from seat:01MAQ900QD4PJYNYVCT2CV1K1Q
+
+    Shared PTY control is committed on vesper25-writer at 2a4759113361bfdd09f82782833faea8b124adbb. git diff --check HEAD^ HEAD exited 0. Four isolated tests passed with mocked worker dependencies. Added generation, attachment and revision checks, operation receipts and per-seat pending tracking. Removed separate untracked input dispatches. Native callers keep gui_input/ctl_input and resize unchanged, with no attachment argument. For remote calls use a stable authenticated principal and unique connection attachment, disconnect with that pair, and send current size with the take revision. The missing harness submodule prevented workspace tests.
+
+    ```json
+    {
+      "op_id": "01MAQ9F1JCXK5GEY9AT11K2MQ8",
+      "commit": "2a4759113361bfdd09f82782833faea8b124adbb",
+      "report": "[[reports/2026-12-25-wh-writer.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+    ## Amendment
+    Address reviewer [[tasks/2026-12-25-wh-handoff]] in your own existing files on top of 2a4759113. Verify and fix pre-dispatch pending/lost GuardedInput producing permanent unknown instead of typed retriable Busy before any byte written. On transient supervisor Busy in InputStatus poll, retry only the read using bounded backoff, never resubmit input. Preserve exclusion for actual unknown state. Add focused regression tests for both. Return signed followup SHA.
+
+    ## Report from seat:01MAQ900QD4PJYNYVCT2CV1K1Q
+
+    Signed follow-up 3553f4cbe90ff319b8b1ba417e352b023d30e4d3 on 2a4759113 fixes both regressions. git diff --check HEAD^ HEAD exited 0. Both new checks failed on the original logic and all five isolated tests passed after the fix. Removed untyped pre-dispatch errors and the poller's error erasure. Guarded writes refused before dispatch now return typed Busy. Only InputStatus retries, with bounded backoff. Unknown writes remain excluded.
+
+    ```json
+    {
+      "op_id": "01MAQA7952ZT9ZWVWF38AAB846",
+      "commit": "3553f4cbe90ff319b8b1ba417e352b023d30e4d3",
+      "report": "[[reports/2026-12-25-wh-writer-busy.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ900QD4PJYNYVCT2CV1K1Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGJFFCVW2HFBN0Y7ZJ9TGD\"}"
+    created = json"\"2026-12-25T18:56:43.049Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9003M9V9N5C2701HYP10K\""
+    number = json"1794292861629045"
+    report = json"{\"commit\":\"3553f4cbe90ff319b8b1ba417e352b023d30e4d3\",\"op_id\":\"01MAQA7952ZT9ZWVWF38AAB846\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-writer-busy.den]]\",\"reported_by\":\"seat:01MAQ900QD4PJYNYVCT2CV1K1Q\",\"summary\":\"Signed follow-up 3553f4cbe90ff319b8b1ba417e352b023d30e4d3 on 2a4759113 fixes both regressions. git diff --check HEAD^ HEAD exited 0. Both new checks failed on the original logic and all five isolated tests passed after the fix. Removed untyped pre-dispatch errors and the poller's error erasure. Guarded writes refused before dispatch now return typed Busy. Only InputStatus retries, with bounded backoff. Unknown writes remain excluded.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:28:23.557Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6b4a37d7fef535e37ac1ddff386234b5e7bcdbf0e0a9bf4b3a0aacea5db2cc20\",\"frontmatter_digest\":\"sha256:376d7fa3e70d7ef9d2ee0bf0f0d317071f932355a284732f65a9d6968d73cf54\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"dmP/+4a9LCCcnIb42HB6RsIjKIvlTvY5WVe7OSusV0KpAJl6Zo16hATfIuwitX3OXPTFm2N89U03jwu7x018Dg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10760\",\"event\":{\"id\":\"01MARGJGG2FPAG2E4GZXEG3CQ6\",\"sequence\":10760,\"hash\":\"844ef8eda0a8b93526aaa543f377ca8be7d66b73a4593860d5ba01a9abecbb9c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

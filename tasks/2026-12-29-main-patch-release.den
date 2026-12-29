@@ -1,0 +1,25 @@
+module tasks.`2026-12-29-main-patch-release`
+
+task MainPatchRelease {
+  title "Pull latest main and publish the next Singularity patch release"
+  verify $ make test
+  brief """
+    Refresh desktop, harness, tap and mobile main. Cut the next patch following the previous release. Verify signed source, CI, notarization, public assets, cask and TestFlight upload. Preserve local changes and running sessions.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4av7PPjbLTkB20ZK6xe5U5ca6+5xGXvHCnU3I5gU82E=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    created = json"\"2026-12-29T16:42:01.154Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB1AW7RV7KHP1489XVX2SB4X\""
+    number = json"1794292861629246"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T16:42:01.984Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    provenance = json"{\"digest\":\"sha256:0cd351cbe35cb7ba1c7426694b5e352baa6f209679993793c58f57e307173173\",\"frontmatter_digest\":\"sha256:950f318e96ec1f645235d0b81d90eabb498eb4f250d190ffebb130fa21d03ecd\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"pQYlrx79UANviIBap4RwkWlGAwdjS/P3aYgVPpSj2bxm8EIfwXWfRIwg8iW0Z5yqOuvk90GQijdkGcTLMv51DQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11544\",\"event\":{\"id\":\"01MB1AW8ZJB4X3DHJD1C4YJZBK\",\"sequence\":11544,\"hash\":\"bc4e2a6340c602af748a59320b437b96706965bf8bcc7b022363293721900bb9\"}}"
+  }
+}

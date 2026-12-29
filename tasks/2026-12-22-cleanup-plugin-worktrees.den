@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-cleanup-plugin-worktrees`
+
+task CleanupPluginWorktrees {
+  title "Remove this seat's three finished checkouts"
+  verify $ test ! -e /Users/feral/mydev/term-acp-plugins && test ! -e /Users/feral/mydev/harness-acp-plugins && test ! -e /Users/feral/mydev/bboxy450-plugins
+  brief """
+    ## Outcome
+
+    The checkouts `term-acp-plugins`, `harness-acp-plugins` and `bboxy450-plugins` under `/Users/feral/mydev` are gone, with nothing unlanded lost.
+
+    ## Acceptance
+
+    - Nothing unlanded, no open files, before each removal.
+    - No force over content that is not on a remote.
+
+    Asked: operator 2026-12-22
+
+
+    ## Report from seat:01MADQ5Z4V3BCE1D7DY02GJHBS
+
+    Removed the three finished checkouts and their two merged branches after confirming nothing unlanded and no open files.
+
+    ```json
+    {
+      "op_id": "01MAFV419PCVR675974PDN4YSR",
+      "commit": null,
+      "report": "[[reports/2026-12-22-cleanup-plugin-worktrees.den]]",
+      "verify_result": {
+        "command": "test ! -e /Users/feral/mydev/term-acp-plugins && test ! -e /Users/feral/mydev/harness-acp-plugins && test ! -e /Users/feral/mydev/bboxy450-plugins",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xTVhxPYXPKsGto7jwIW/gebtDn4SzvPru4EV098wX3k=\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\"}"
+    closed = json"{\"by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"op_id\":\"01MAFV44EED6X46HD7NNS0SYR6\"}"
+    created = json"\"2026-12-22T21:38:51.697Z\""
+    created_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    delegated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    id = json"\"01MAFV2QWKF666AD9PG0HK24KB\""
+    number = json"1794292861628817"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFV419PCVR675974PDN4YSR\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-cleanup-plugin-worktrees.den]]\",\"reported_by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"summary\":\"Removed the three finished checkouts and their two merged branches after confirming nothing unlanded and no open files.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T21:39:37.769Z\""
+    updated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    verify_result = json"{\"command\":\"test ! -e /Users/feral/mydev/term-acp-plugins && test ! -e /Users/feral/mydev/harness-acp-plugins && test ! -e /Users/feral/mydev/bboxy450-plugins\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0dcb2c4cd8c76505c698f47463e7c1fd081713f0807ce62760f4901cf7e47320\",\"frontmatter_digest\":\"sha256:bd3ccf574262d84eab9807f0132edc7ee92da4921c493f83241dc54dcc0f412a\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"sig\":\"BqAyTgwgqs1Ga8cr8mSLwTVr5HLassRyDbE/ItixxaOVirQt/MvciqQZAObWCqZEHXArjKkKDu+cAZaROulUAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9089\",\"event\":{\"id\":\"01MAFV45950N29X1NVSQT5M99N\",\"sequence\":9089,\"hash\":\"74fdab02c73ea3554f7541d539e0c15339c08d21b90e73126e7649cc2224c7de\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

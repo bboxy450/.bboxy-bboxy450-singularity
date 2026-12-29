@@ -1,0 +1,105 @@
+module specs.wormhole
+
+spec Wormhole {
+  title "Wormhole: Singularity to a remote harness, lanes as WASM servitors, credentials on demand"
+  status Draft
+  body """
+    # Wormhole
+
+    Status: draft for the operator, 2026-12-22. Task: [[tasks/2026-12-22-wormhole-design]].
+
+    **Intent.** A wormhole joins this Singularity to a harness on a remote machine so that a remote seat behaves like a local one, and carries chosen parts of the local environment (configuration, skills, accounts) to that machine on demand.
+
+    ## 1. What exists and what is missing
+
+    | Exists (landed) | Evidence |
+    |---|---|
+    | A remote seat: local harness on the `remote` profile, `attach` over ssh or Fly, a remote daemon running `bboxy450-harness acp` per seat | [[remote-supervisor-link]] §1 |
+    | ACP ops exactly once, events resumed in order, both model-checked | same, §3 and Formal |
+    | Local MCP servers relayed to the remote harness | same, §3 `mcp_open/mcp_data/mcp_close` |
+    | `python_execute(host=…)` runs a program on another machine over ssh | harness `python_execute/mod.rs` |
+
+    | Missing | Evidence |
+    |---|---|
+    | Credentials: "the agent on the machine is signed in there (its own login, or files the operator put there)" | [[remote-supervisor-link]] §5 |
+    | Anything beyond ACP and MCP: the rich pane gateway, files and workspaces, artifacts, hooks, logs for `sql`, usage | §5, and the crate README: "does not provide managed remote workspaces" |
+    | Tool calls that should act on the remote act here: forwarded MCP servers, Python included, run locally | crate README |
+    | A new capability on the remote needs a new native build per `uname` | §5 "payloads travel with the app" |
+
+    ## 2. The shape
+
+    The wormhole is not a new transport. The link stays the pipe (ssh or Fly today, the QUIC mesh of [[nodes]] later). The wormhole is what goes through it: **lanes**, and each lane is a pair of WASM servitors, one per end, that speak over one multiplexed stream.
+
+    ```mermaid
+    flowchart LR
+      S[Singularity: mux, UI, Python] --- LA[local lane servitors]
+      LA ---|one link: ssh, Fly, later QUIC| RA[remote lane servitors]
+      RA --- H[bboxy450-harness on the remote]
+      V[local vault: accounts, keys] -->|lease on demand| LA
+    ```
+
+    - **The remote end is one fixed program**: the daemon plus the WASM runtime (`bboxy450-term-wasm`). Installing it is the only native step.
+    - **Everything else is sent through the hole as a module** and run in the sandbox on the far side, compiled to native code there once. A new capability is a new `.wasm`, not a reinstall.
+    - **A lane is a servitor**: it has a name, one job you can watch, and an end. `plugins.wormhole.lanes()` lists them; closing a lane ends both halves.
+
+    ## 3. Lanes: every interaction, and how it crosses
+
+    | Interaction today | Lane | Crossing |
+    |---|---|---|
+    | ACP session: prompts, tool calls, streamed updates, permission requests | `acp` | Exists. Unchanged frames, becomes the first lane |
+    | The seat calling bboxy MCP tools (tasks, KB, messages, artifacts) | `mcp` | Exists (relay). Unchanged |
+    | Tools that must act where the seat is: `sh`, `fs`, code search, builds | `exec` | New. The Python runtime of a remote seat runs on the remote; only host calls (`bboxy.*`) come back through `mcp` |
+    | The rich pane: the harness gateway socket (`h-<seat>.sock`) | `pane` | New. Byte proxy of the gateway protocol |
+    | Files: workspace, diffs, attachments, images in a prompt | `blob` | New. Content by SHA-256, verified on read |
+    | Hooks and turn-end plugins | `hook` | New. The event crosses, the verdict returns within the hook budget; a dead link is the configured fail-open or fail-closed |
+    | Session logs for `sql`, usage counters | `log` | New. Append-only tail with a cursor, same resume rule as events |
+    | Wakes, attention, interrupts, input | `acp` | Already ACP messages |
+    | Accounts and environment | `kit` | New. See §4 |
+
+    Rule for all lanes: an operation is applied exactly once or reported unknown; a stream resumes by cursor or resets. These are the two models the link already has, reused, not a third.
+
+    ## 4. The kit: taking the local environment through
+
+    A kit is a declared list of what a machine receives. Three classes:
+
+    | Class | Examples | How it crosses | Lifetime on the remote |
+    |---|---|---|---|
+    | Configuration | harness profiles, `~/.codex/config.toml`, Claude settings, `~/.agents` instructions and skills, git name and email | Copied, by content hash | Until replaced |
+    | Leased credentials | Codex and Claude account sign-ins, `gh` token | Requested by the remote when a seat needs it; the local side answers with the shortest-lived form the provider has | In memory or a 0600 file under the seat's state directory; removed when the lease ends |
+    | Proxied credentials | static API keys (Anthropic, OpenRouter, Jev) | Never sent. The remote calls a local-only endpoint, the request crosses the hole and the key is added here | None |
+    | Never | git and release signing keys, ssh private keys, the Keychain, wallet keys, crates.io and Apple credentials | Not transferable | — |
+
+    - **On demand** means the remote asks for a named credential at the moment a seat needs it. The answer is decided by the machine's policy in Settings (which accounts this machine may receive), with no prompt: tests and the swarm never wait on the operator.
+    - **Every lease is a row**: account, machine, seat, issued, expires, revoked. `plugins.wormhole.sql("select * from leases")`.
+    - **Revoke** closes the lease and deletes the remote copy; for a proxied key it is immediate, for a leased token it also stops renewal.
+    - **Risk to settle (§6 question 1):** Codex and Claude sign-ins use refresh tokens that rotate. If the same sign-in is refreshed on two machines, one of them is signed out. So either only the local side refreshes and the remote gets access tokens (remote seats stop some hours after the laptop goes away), or the account moves entirely and the local side borrows it back.
+
+    ## 5. Order of building
+
+    1. Lanes as a concept over the existing link: `acp` and `mcp` are renamed, nothing else changes. Models updated.
+    2. The runtime on the remote, and sending a module through the hole.
+    3. `kit`: configuration, then leased credentials for one provider, with the lease table and revoke.
+    4. `exec`, so a remote seat's shell and files are remote.
+    5. `pane`, `blob`, `hook`, `log`.
+
+    Each step has its own Yarn model with a broken control, and a real-machine check with the scripted provider (no tokens, no operator).
+
+    ## 6. Open questions for the operator
+
+    1. Must a remote seat keep working when the local machine is off or asleep?
+    2. Are remotes only machines you own, or also shared or rented ones you trust less?
+    3. What should WASM be here: the lanes (as drafted), or something else?
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T00:00:46.271Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG36JVEA6A5AD99JZCXBNV8\""
+    number = json"1794292861628836"
+    updated = json"\"2026-12-23T00:00:46.271Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:9fa02c54418fa9bbcc4a6442ed124ebbff2aeb9f32323da696e902a9d982ad99\",\"frontmatter_digest\":\"sha256:cfbdd53e3726a28cc15581c4c6da3ec2013d1e21c823e25c849329ff98f05a3b\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"j4l+hsKjBy/kc/+l5S22Pch4/pwyTIM42PrQrDfIIrHyJ68G/8BsAsCObCaPz04dFTYlF/YvcCjsXvZC7soPAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9200\",\"event\":{\"id\":\"01MAG36K9G35N1GRJGB1M4J0S9\",\"sequence\":9200,\"hash\":\"be4a3b093eeb6efb178755371cae092058c6a202d2a2d4f50a01175137d9886d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

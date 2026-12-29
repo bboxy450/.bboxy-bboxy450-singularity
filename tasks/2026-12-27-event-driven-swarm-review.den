@@ -1,0 +1,53 @@
+module tasks.`2026-12-27-event-driven-swarm-review`
+
+task EventDrivenSwarmReview {
+  title "Review Singularity for event-driven swarms: gaps, then orient and prompts that teach it"
+  verify $ test -s .bboxy/research/event-driven-swarm-review.md
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-27 (phone, to both solo seats): review the entire Singularity code base. Goal: tap existing inference through ACP, orchestrate large swarms, and be event-based: harnesses woken by incoming email and outside events, each harness specifying how it wakes. Identify the gaps, and make orient, skills and MCP tool text teach a harness how to build an event-driven swarm.
+    Outcome: a research record that maps every wake source and event path to its code (file:line), names the gaps that stop an event-driven swarm, and ranks them; then the prompt and orient changes that the review justifies, landed on main.
+    Acceptance: research/event-driven-swarm-review.md exists with file:line evidence per claim; each gap names its owner component and the observation that shows it; a harness reading orient alone can find how to wake on mail, cron, a store key, a channel event and an outside event; split with the other solo seat is recorded so no surface is reviewed twice.
+    Operator, 2026-12-27, second message: also review roles and how they compose (superuser, solo, oracle, swarms) and the graphs bboxy provides: execution, knowledge, thinking and liveness.
+    Acceptance, added: the record maps each role to its grants in code and says how roles compose in a swarm; it maps each of the four graphs to the tool and code that serves it, and names what is missing.
+    Split, 2026-12-27: the orient, launch and tool guidance edits and their landing belong to tasks/2026-12-27-vesper-event-orient (seat 01MAWCRVWE0DJWX0CXBGBJR2JJ). This task's outcome is the research record alone; its gaps are handed to that task once.
+
+
+    ## Report from seat:01MAWCSCCZ7J042GAV6TW4NM0A
+
+    Review written as research/event-driven-swarm-review.md: wake sources, role stack and the four graphs mapped to file:line, seven gaps ranked. Main gap: bus events cannot wake a seat. No code changed. Guidance edits are owned by tasks/2026-12-27-vesper-event-orient.
+
+    ```json
+    {
+      "op_id": "01MAWD5B7MWCZ77GP3MTS9JCB7",
+      "commit": null,
+      "report": "[[reports/2026-12-27-event-driven-swarm-review.den]]",
+      "verify_result": {
+        "command": "test -s .bboxy/research/event-driven-swarm-review.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"As9qLDPDFA2aNC/YM+OlHyb3pz84Jf0YelAAUU/nzsw=\",\"signer\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\"}"
+    closed = json"{\"by\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\",\"op_id\":\"01MAWD5E1PHW9N89VQVGRXZBPZ\"}"
+    created = json"\"2026-12-27T18:41:49.362Z\""
+    created_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    delegated_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    id = json"\"01MAWCY5JKE4HXFQDBHZ82F18M\""
+    number = json"1794292861629193"
+    report = json"{\"commit\":null,\"op_id\":\"01MAWD5B7MWCZ77GP3MTS9JCB7\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-27-event-driven-swarm-review.den]]\",\"reported_by\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\",\"summary\":\"Review written as research/event-driven-swarm-review.md: wake sources, role stack and the four graphs mapped to file:line, seven gaps ranked. Main gap: bus events cannot wake a seat. No code changed. Guidance edits are owned by tasks/2026-12-27-vesper-event-orient.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T18:45:47.947Z\""
+    updated_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    verify_result = json"{\"command\":\"test -s .bboxy/research/event-driven-swarm-review.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:06e7ad5cba8d305edf6d1e33ad32fdbe053fc240cd6fbc8273907c0155424488\",\"frontmatter_digest\":\"sha256:5e3a22c32f10af1cebc7c30e54c70eb3ca8d4ce5b4761ee1012369bab3cbcc30\",\"signer\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\",\"sig\":\"sp+AvhZn4VgbBoQHkoU6r5dl3KKTWkZyEoR4xfVxHdUOwnVWhxTrvxtKxbbYV5kMpSGp2KeBS/54+RzOZS6uCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11225\",\"event\":{\"id\":\"01MAWD5EX4ATKQY9HZV18VVFBS\",\"sequence\":11225,\"hash\":\"ef402f9a5af22e55e9cb22e3fdbaa5881d66aac2b0b20f9a36f7b7a69fd517b0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

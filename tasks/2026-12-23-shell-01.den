@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-shell-01`
+
+task Shell01 {
+  title "Turtle play • physics and chain reactions"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — physics and chain reactions. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-01.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSYD4KQZDBSAQ5QSH8EV5W
+
+    One tap attaches a prop and drafts a stop-motion assistant. Crossed [[reports/2026-12-23-futures-10.den]] with [[reports/2026-12-23-futures-04.den]] after browsing all 29 pairs and the synthesis. Removed automatic activation. Swap the funniest launch to test whether attachment intent transfers. Proposal only. git rev-parse HEAD exited 0 at f6ab8084425075082972caeb915842e555e3a308
+
+    ```json
+    {
+      "op_id": "01MAK94CXFTKAAHKF28Z1P6TTC",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-01.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYD4KQZDBSAQ5QSH8EV5W\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9MTK773H6XE289C0T58QN\"}"
+    created = json"\"2026-12-24T05:40:11.082Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK90S5KQ8MF7M8FY1RG2XAK\""
+    number = json"1794292861628950"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK94CXFTKAAHKF28Z1P6TTC\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-shell-01.den]]\",\"reported_by\":\"seat:01MAJSYD4KQZDBSAQ5QSH8EV5W\",\"summary\":\"One tap attaches a prop and drafts a stop-motion assistant. Crossed [[reports/2026-12-23-futures-10.den]] with [[reports/2026-12-23-futures-04.den]] after browsing all 29 pairs and the synthesis. Removed automatic activation. Swap the funniest launch to test whether attachment intent transfers. Proposal only. git rev-parse HEAD exited 0 at f6ab8084425075082972caeb915842e555e3a308\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:08.084Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:cbc30c2b1b8d6f656ecc2a28f6f8fc063b8e27ac23e9121d7ed2cb596c850bd7\",\"frontmatter_digest\":\"sha256:29b59f2b7c3a950be4e1386bcd4d77a233604b4166f9b2835cf39f891e67ac62\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"L56JSyQoKycc4parTwlEDGcO0e6lnFx5n8wRftpCKdQSQ/zgrYulIQ4WODU4UK92DHJYZzk1l1FTCwsRVYSpBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9969\",\"event\":{\"id\":\"01MAK9MVJ2P8TY8NZ76THQRJRN\",\"sequence\":9969,\"hash\":\"fcb498aa164507e7d24bda7a22587f47675398878b275133c40d42e46bb65daa\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

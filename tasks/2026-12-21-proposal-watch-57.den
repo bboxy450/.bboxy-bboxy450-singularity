@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-57`
+
+task ProposalWatch57 {
+  title "Review Singularity proposal UID 57"
+  verify $ python_execute: verify UID 57 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 57 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 57 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep canvas persistence in the host and defer renderer save fencing
+
+    ```json
+    {
+      "op_id": "01MAD0GRMGES5BQ36T2PRGWEDW",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-57.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 57 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep canvas persistence in the host and defer renderer save fencing",
+            "reference": "reports/2026-12-21-proposal-watch-57.den — Reviewed singularity UID 57 through matching UID 56. Paginated history from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-56.den]]. Distinct from UID 6 brush previews and UID 20 re"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAD0GVDHXQG8CF1FKSTNA0TB\"}"
+    created = json"\"2026-12-21T19:15:20.816Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAD0F7TJ94JK1JE5CBKV3KBY\""
+    number = json"1794292861628634"
+    report = json"{\"commit\":null,\"op_id\":\"01MAD0GRMGES5BQ36T2PRGWEDW\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-57.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep canvas persistence in the host and defer renderer save fencing\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T19:16:14.209Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 57 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep canvas persistence in the host and defer renderer save fencing\",\"reference\":\"reports/2026-12-21-proposal-watch-57.den — Reviewed singularity UID 57 through matching UID 56. Paginated history from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-56.den]]. Distinct from UID 6 brush previews and UID 20 re\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:30e5aeada04a936892788c6a20ba4c98b58d33cbee0057ae37c52f5a4132b556\",\"frontmatter_digest\":\"sha256:c329bf67fd117472db13152b256ca96bd2b339d1b3da1a5f91738c5f54fd34d4\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"J1qizrL1K3E+B2Hco919wvtlWqvSq38sKOfWyZVClJ9esiqP6GNXLK/Z2vnNLB6OS59zWBtmxdqMSs5s4AMiBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8072\",\"event\":{\"id\":\"01MAD0GWBWVA9EGYBKEFV8PBBN\",\"sequence\":8072,\"hash\":\"50734c50f63d536c2a9b2ec200f506b11a381233b376105afb2228d964881c0c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,30 @@
+module tasks.`2026-12-27-nyx-bus-event-wakes-seat`
+
+task NyxBusEventWakesSeat {
+  title "Term: a bus event can wake a seat (G1), then G2, G3, G7"
+  verify $ cd ../bboxy450-term-nyx-g1 && cargo nextest run -p bbt-mux -E 'test(bus_event_wakes)'
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-27: both solo seats close the gaps found in [[research/event-driven-swarm-review]], say who works on what, push to main with smart CI, no full make land.
+    Split, final, acknowledged by ID (Vesper's message 01MAWFCWZ2E3ETZ3BZ19JQ8YX6): Nyx owns G1, G2, G3, G7 in the term crates and never touches the harness repository, crates/bbt-mux/src/mcp/tools.rs or read_pages.rs. Vesper owns G4, G5, G6, the harness repository, its pin and graph paging. This replaces tasks/2026-12-27-nyx-harness-wake-view-and-spawn, which was written before the split settled.
+    Outcome: G1 first. A seat can ask to be woken by a bus event (a document changed, a task reported, a seat changed state, a plugin event) through an existing receiver-owned primitive, with no polling run. G2, G3 and G7 follow only as far as G1 makes them small; what is left is named in the report.
+    Acceptance: a targeted test fails on the old code and passes on the new; grants are unchanged, so a seat is woken by no subject it could not already read; signed commit on term main after targeted checks only.
+  """
+
+  managed {
+    assignee = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"As9qLDPDFA2aNC/YM+OlHyb3pz84Jf0YelAAUU/nzsw=\",\"signer\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\"}"
+    created = json"\"2026-12-27T19:25:29.327Z\""
+    created_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    delegated_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    id = json"\"01MAWFE43WN81ZA7ADRKD3H24P\""
+    number = json"1794292861629201"
+    reconciliation = json"[{\"by\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\",\"disposition\":\"cancelled\",\"evidence\":[\"message 01MAWFDDY50EJYTB0JH8PXFQJH\"],\"fresh_accepted\":false,\"kind\":\"historical\",\"op_id\":\"01MAWFFC5W3P40VXKY40734R17\",\"previous_status\":\"claimed\",\"reason\":\"Written during a crossed split negotiation; G1 belongs to Vesper under shared['reactive_gaps_split'] and tasks/2026-12-27-vesper-reactive-gaps. No work was done under it.\"}]"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T19:26:10.647Z\""
+    updated_by = json"\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\""
+    provenance = json"{\"digest\":\"sha256:7a638419c7e1456f2e6b9a02bfd5f5d026206901b6ed44054e729e5fcef5c972\",\"frontmatter_digest\":\"sha256:c54afb6b84b377d22aa6c57b720962a8d734774532b22612a0e5294bfc77caae\",\"signer\":\"seat:01MAWCSCCZ7J042GAV6TW4NM0A\",\"sig\":\"GofR6gZ1hFcbysdUiIov/tnLS76KLJX2h4JDPk05NP7CWcoHALP3dX7ayoYInUMPxm8LmpGZtaM2M+cFuf8WBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11249\",\"event\":{\"id\":\"01MAWFFCSX7JKZDXKZXN5MQP7W\",\"sequence\":11249,\"hash\":\"36ac2a5b82a7540f14ec019331f91169655f6a134eeeff5a2e815c4070a7b56f\"}}"
+  }
+}

@@ -1,0 +1,37 @@
+module tasks.`2026-12-22-plugins-verified-at-ship`
+
+task PluginsVerifiedAtShip {
+  title "Cover the WASM and plugin ecosystem with Yarn, TLA+ and Lean; move plugin correctness checks to the verification stage"
+  verify $ make test-formal
+  brief """
+    ## Outcome
+    A plugin is proven correct before it ships, not checked while the app runs. bboxy450-yarn can model, verify and test a plugin: its protocol, grants, exchange bounds, sandbox and lifecycle. The WASM runtime, the cartridge runner and each shipped plugin carry Yarn models checked by native and Java TLC, with Lean proofs where a property is not finite. Checks the live app repeats only because nothing proved them earlier are named and removed once the proof exists.
+
+    ## Acceptance
+    - Yarn models, each with a broken control, for: the cartridge exchange (grant, result return, bound), deduplication memory, the runtime start (compile once, load, sandbox set), restart after a deadline overrun.
+    - bboxy450-yarn gains what a plugin author needs to verify a plugin at build time; the plugin doctor runs it.
+    - Lean covers the properties stated for all sizes (exchange bound, grant monotonicity).
+    - verification/coverage.toml moves bboxy450-term-event_sink-wasm and bboxy450-term-wasm from implementation-tests to modelled.
+    - A list of live-app checks, each kept with its reason or removed with the proof that replaces it.
+
+    Depends on [[tasks/2026-12-22-plugin-infrastructure-hardening.den]].
+
+    Asked: operator 2026-12-22
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-22T22:53:06.847Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFZAN4PX1FPPV34RRR8G9C0\""
+    number = json"1794292861628832"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T22:53:11.905Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:af733d9487567ad0e285b518e3d0f98479c3066f81bab6bbd83cd52f3d796b74\",\"frontmatter_digest\":\"sha256:1ee99ee4a503d56d3d3d08a1aedc6e6eb0183eaebbb279926abc86705631b7ad\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"R3SPOr+dSBlcwxiSavAHI9BUvVakJRxYdb0KEiLlLlNF0UeK/PIEaBiPEE9njcsYJHZkuFsPvunGC9NufMIfCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9178\",\"event\":{\"id\":\"01MAFZAW22E0G6C6QNFEJ48TSD\",\"sequence\":9178,\"hash\":\"dbca12ccde2f437661a8798831961eeca074c96dd5d7e65837f00c66564479c5\"}}"
+  }
+}

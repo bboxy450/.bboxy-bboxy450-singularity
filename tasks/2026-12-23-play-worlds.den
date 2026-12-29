@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-play-worlds`
+
+task PlayWorlds {
+  title "Explore shared builder worlds as playable tests"
+  verify $ git diff --check HEAD^ HEAD -- .bboxy/research/human-correctness-worlds.md
+  brief """
+    Outcome — Explore original multiplayer creator worlds where ordinary play contributes evidence. Extend [[specs/human-correctness]] in the local KB. Research only. Acceptance — Competing ideas, enjoyable actions, precise transfer and negative control, consent, link check. Verify git diff --check HEAD^ HEAD -- .bboxy/research/human-correctness-worlds.md.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Ghost Parade links shared creation to reproducible event histories. Twelve independent responses and three challenges. A toy check caught one stale blend among four orders. No product built or bug claimed.
+
+    ```json
+    {
+      "op_id": "01MAJV12TF3YF64E64BC3TSB91",
+      "commit": "f6ab8084425075082972caeb915842e555e3a308",
+      "report": "[[reports/2026-12-23-play-worlds.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD -- .bboxy/research/human-correctness-worlds.md",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Shared world research",
+            "reference": "reports/2026-12-23-play-worlds.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJV15RZDAKV9RJHTG8XNERV\"}"
+    created = json"\"2026-12-24T01:32:58.220Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTW45VEF0P9341AH2ZTEQB\""
+    number = json"1794292861628936"
+    report = json"{\"commit\":\"f6ab8084425075082972caeb915842e555e3a308\",\"op_id\":\"01MAJV12TF3YF64E64BC3TSB91\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-play-worlds.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Ghost Parade links shared creation to reproducible event histories. Twelve independent responses and three challenges. A toy check caught one stale blend among four orders. No product built or bug claimed.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:35:44.505Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD -- .bboxy/research/human-correctness-worlds.md\",\"evidence\":[{\"criterion\":\"Shared world research\",\"reference\":\"reports/2026-12-23-play-worlds.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8aa0f3ff4fa9b7b40fa4249c2ac08183bb5ecb469128fd15e25a5283a7d1f859\",\"frontmatter_digest\":\"sha256:07001c96b0817122c9d8fa6ae27ec0d1d1758b67049c44f04116817ebc6b579b\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"vfS2wIPa0AO7mCWkRBYg4qAGEfqy5of7JuznW7vf0lGdDu8nAeVL84ybZDzXKKCvtUwdGdhW1tEvyNUqY96WBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9780\",\"event\":{\"id\":\"01MAJV16ZB9GMC91Z52R99RXCE\",\"sequence\":9780,\"hash\":\"18bf553505c76e7903177e3b204a5488085a1f131e45997cf5e17641da93c62b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

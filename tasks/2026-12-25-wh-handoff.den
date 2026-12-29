@@ -1,0 +1,67 @@
+module tasks.`2026-12-25-wh-handoff`
+
+task WhHandoff {
+  title "Wormhole handoff — Check actual private branch 507f188c1 for consistency of native and remote PTY handoff, "
+  verify $ git show 507f188c1:crates/bbt-mux/src/logic/wormhole_control.rs
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+    Check actual private branch 507f188c1 for consistency of native and remote PTY handoff, stale resize and disconnect. Trace dispatch in worker. Identify concrete regression with a witness.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 507f188c1:crates/bbt-mux/src/logic/wormhole_control.rs`
+
+    ## Report from seat:01MAQ9J4WQPXWXTAV9Z857XE5D
+
+    Read-only check of the Wormhole writer fence at 507f188c1. Admission and exclusion hold: remote input and resize are checked for owner and revision at final dispatch, a stale disconnect cannot release a replacement, native resize never takes, reattach drops control. Concrete regression: the fence refuses with a plain io::Error (store::invalid), while callers classify by typed supervisor Failure. An instance wake to a PTY seat whose fence is pending or lost is journaled as a permanent unknown with no byte written (guard.rs:77,89-115; logic.rs:10824 pre-check is seat_origin only) and the ledger never retries it (ledger.rs:1138-1140); before 84f8e2b3d the supervisor's typed Busy made it RecipientStored and retried. Second defect: the status poller treats any InputStatus error, including the client's transient Busy 'not sent' (client.rs:492-511), as loss (wormhole_control.rs:147-161,54), and lost is cleared only by attach (logic.rs:7454). Witness: 23 assertions over pinned blobs, all hold; runtime consequence is inferred, no build or process was run. Falsifiers and five actionable checks are in the report. Note: the worktree HEAD moved to d2c8cc4b3 during the task (another writer); cited files are unchanged between the two commits. Verify command exit 0.
+
+    ```json
+    {
+      "op_id": "01MAQA1SX046HVXH8Q8Z2ZKMKH",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-handoff.den]]",
+      "verify_result": {
+        "command": "git show 507f188c1:crates/bbt-mux/src/logic/wormhole_control.rs",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Grounded in actual files",
+            "reference": "reports/2026-12-25-wh-handoff.den: Strongest observation (file:line chain at 507f188c1)"
+          },
+          {
+            "criterion": "Executable evidence",
+            "reference": "reports/2026-12-25-wh-handoff.den: witness, 23/23 over git show 507f188c1 blobs"
+          },
+          {
+            "criterion": "Concrete regression with a witness",
+            "reference": "guard.rs:77,89-115 + logic.rs:10824-10826 + ledger.rs:1138-1140 versus 84f8e2b3d^ guarded_input"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ9J4WQPXWXTAV9Z857XE5D\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDFE3YQ50TS554VH0N98XD\"}"
+    created = json"\"2026-12-25T19:06:36.992Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9J48JC1H2GXN9HQSXMNNZ\""
+    number = json"1794292861629085"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQA1SX046HVXH8Q8Z2ZKMKH\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-25-wh-handoff.den]]\",\"reported_by\":\"seat:01MAQ9J4WQPXWXTAV9Z857XE5D\",\"summary\":\"Read-only check of the Wormhole writer fence at 507f188c1. Admission and exclusion hold: remote input and resize are checked for owner and revision at final dispatch, a stale disconnect cannot release a replacement, native resize never takes, reattach drops control. Concrete regression: the fence refuses with a plain io::Error (store::invalid), while callers classify by typed supervisor Failure. An instance wake to a PTY seat whose fence is pending or lost is journaled as a permanent unknown with no byte written (guard.rs:77,89-115; logic.rs:10824 pre-check is seat_origin only) and the ledger never retries it (ledger.rs:1138-1140); before 84f8e2b3d the supervisor's typed Busy made it RecipientStored and retried. Second defect: the status poller treats any InputStatus error, including the client's transient Busy 'not sent' (client.rs:492-511), as loss (wormhole_control.rs:147-161,54), and lost is cleared only by attach (logic.rs:7454). Witness: 23 assertions over pinned blobs, all hold; runtime consequence is inferred, no build or process was run. Falsifiers and five actionable checks are in the report. Note: the worktree HEAD moved to d2c8cc4b3 during the task (another writer); cited files are unchanged between the two commits. Verify command exit 0.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:15:03.775Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 507f188c1:crates/bbt-mux/src/logic/wormhole_control.rs\",\"evidence\":[{\"criterion\":\"Grounded in actual files\",\"reference\":\"reports/2026-12-25-wh-handoff.den: Strongest observation (file:line chain at 507f188c1)\"},{\"criterion\":\"Executable evidence\",\"reference\":\"reports/2026-12-25-wh-handoff.den: witness, 23/23 over git show 507f188c1 blobs\"},{\"criterion\":\"Concrete regression with a witness\",\"reference\":\"guard.rs:77,89-115 + logic.rs:10824-10826 + ledger.rs:1138-1140 versus 84f8e2b3d^ guarded_input\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:61bfb0fdcceb74563b593773efe3a7bbe001ec628b7fd9a82cc6407d602ab810\",\"frontmatter_digest\":\"sha256:0977b69f6a60bde6b27c720543c8ac6467d6f59a9821b904e022fb8fad1c740f\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"kxBikq3YOhnIBKfUokbvK6alE9eeAjh+qQCA2IJPtvx9+52oaRPb9hLQXE/L0kP3rJ123orc0amUMIuIKHzeCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10734\",\"event\":{\"id\":\"01MAQDFF82A0THJAQ9HDXXCC81\",\"sequence\":10734,\"hash\":\"5e68a9acb49840cde4d074234512a1f37f2b4d98909ba64a05a92862bc858b0e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,61 @@
+module tasks.`2026-12-20-proposal-watch-8`
+
+task ProposalWatch8 {
+  title "Evaluate new Singularity benchmark proposal UID 8"
+  verify $ bboxy.mail_read(mailbox='singularity', uid=8)
+  brief """
+    Outcome
+
+    Compare the incoming benchmark proposal with existing work and record adopt or discard.
+
+    Acceptance
+
+    Read UID 8 and check the project evidence without external effects. Preserve the review checkpoint.
+
+    Verify
+
+    bboxy.mail_read(mailbox='singularity', uid=8)
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Discard a separate historical benchmark for First Stroke. Reviewed through UID 8
+
+    ```json
+    {
+      "op_id": "01MAACCX1M8MHECRCR2W1Z2YN0",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-8.den]]",
+      "verify_result": {
+        "command": "bboxy.mail_read(mailbox='singularity', uid=8)",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Discard a separate historical benchmark for First Stroke. Reviewed through UID 8",
+            "reference": "reports/2026-12-20-proposal-watch-8.den — UID 8 read and compared to First Stroke lines 9–26"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAACCZNZAYJ4YEJBKSTYMZQG\"}"
+    created = json"\"2026-12-20T18:45:20.670Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAACBJW7VG3TBYQZTH3MC53W\""
+    number = json"1794292861628480"
+    report = json"{\"commit\":null,\"op_id\":\"01MAACCX1M8MHECRCR2W1Z2YN0\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-8.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Discard a separate historical benchmark for First Stroke. Reviewed through UID 8\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T18:46:07.231Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"bboxy.mail_read(mailbox='singularity', uid=8)\",\"evidence\":[{\"criterion\":\"Discard a separate historical benchmark for First Stroke. Reviewed through UID 8\",\"reference\":\"reports/2026-12-20-proposal-watch-8.den — UID 8 read and compared to First Stroke lines 9–26\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9beaddafcc2599fc02bb1f98bb752afc83c57cf418fba727b1f0d3bc7fc835b9\",\"frontmatter_digest\":\"sha256:5eb84ad1d7be0292e4ea92a8bf3d9d5cd19d02f02f11cc4244dbd38045362d42\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"nY9JPrJw+kWqMQT95ozb+wFOMFhjQfD/rkxgm0OP8p15mn6kkCci2OmoN3c9gqOxrKSYYlooL1l0PEyWZTqgCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7217\",\"event\":{\"id\":\"01MAACD0QEVH6X2AX9HXK4J46F\",\"sequence\":7217,\"hash\":\"36177a7193cdfb3a3ac106bae4a4c50c1e21abb2a2b3bc82a30db3873019ec36\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

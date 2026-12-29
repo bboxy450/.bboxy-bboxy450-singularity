@@ -1,0 +1,52 @@
+module tasks.`2026-12-28-wake-six`
+
+task WakeSix {
+  title "Compare six rules to actual wake notifications"
+  verify $ git grep -n 'Due before anything else' -- crates/bbt-mux/src/mcp/attention.rs
+  paths "reports/2026-12-28-wake-six.den"
+  brief """
+    Check screenshot rules against wake wording and runtime behavior. Cite source and distinguish reminders from automation.
+
+    ## Report from seat:01MAZ8SSGXPX4FCXG44EK8RBSY
+
+    Checked six rules against the live reminder and runtime.
+
+    ```json
+    {
+      "op_id": "01MAZDP24A498598ZRRX9RMFFR",
+      "commit": null,
+      "report": "[[reports/2026-12-28-wake-six.den]]",
+      "verify_result": {
+        "command": "git grep -n 'Due before anything else' -- crates/bbt-mux/src/mcp/attention.rs",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Checked six rules against the live reminder and runtime.",
+            "reference": "reports/2026-12-28-wake-six.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"pxZe4+5sSsgTrqRv3ufGjTzSKQaw5ey1WUXUVB+DkQI=\",\"signer\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\"}"
+    closed = json"{\"by\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"op_id\":\"01MAZDP4N0FSBC0VTF0QSR4T7Y\"}"
+    created = json"\"2026-12-28T22:51:36.290Z\""
+    created_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    delegated_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    id = json"\"01MAZDM8438MA5FM4NNY7C3VV3\""
+    number = json"1794292861629226"
+    report = json"{\"commit\":null,\"op_id\":\"01MAZDP24A498598ZRRX9RMFFR\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-28-wake-six.den]]\",\"reported_by\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"summary\":\"Checked six rules against the live reminder and runtime.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-28T22:52:38.615Z\""
+    updated_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    verify_result = json"{\"command\":\"git grep -n 'Due before anything else' -- crates/bbt-mux/src/mcp/attention.rs\",\"evidence\":[{\"criterion\":\"Checked six rules against the live reminder and runtime.\",\"reference\":\"reports/2026-12-28-wake-six.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e1a9c823474645eb06dbbfc6c02fc18c5617a521036248a0fd84c28bf5ad1c23\",\"frontmatter_digest\":\"sha256:c89ea792340f0a4f7840a6cca51428e10083adb1cef20ad0545460d3877bed1f\",\"signer\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"sig\":\"JMYqTaejHh4CXrXxiDm63aA3amo0QmtiBK7FM/Iz7OvzaDzLD7ijUEeRO7VXlm5kBrStOBvre+ktZLyhGNpVBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11418\",\"event\":{\"id\":\"01MAZDP5EBYAQMVA7ETN2YTESN\",\"sequence\":11418,\"hash\":\"baaad83ec34f71b0acba0d1a9ca9755e89ab656f009972f71d24ad45f49fe2e4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

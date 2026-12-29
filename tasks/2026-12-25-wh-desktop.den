@@ -1,0 +1,85 @@
+module tasks.`2026-12-25-wh-desktop`
+
+task WhDesktop {
+  title "Wormhole desktop — Implement actual desktop Hosts UI integration using existing UI"
+  verify $ git diff --check HEAD^ HEAD
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement actual desktop Hosts UI integration using existing UI. Own only crates/bboxy450-term/src desktop-only files excluding lib.rs,main.rs,ctl/,cockpit.rs,cockpit/node.rs. Build on existing Hosts. Add connect/disconnect, summaries, follow, ask/answer, control actions and visible host source. I provide bbt_mux::wormhole::{call, connect(run:&Path,machine:&str)->Result<(),String>,disconnect(run:&Path,machine:&str)->Result<(),String>,machines(run:&Path)->Vec<String>} for background callers. No network on UI thread. Include tests. No desktop builds on Linux.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-desktop. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git diff --check HEAD^ HEAD`
+
+    ## Report from seat:01MAQ90G68Y8MGBM8GMPF9VNEN
+
+    Desktop Hosts now opens a host-scoped Wormhole dialog. git diff --check HEAD^ HEAD exited 0 and three isolated follow tests passed. Signed cherry-pick 8cc2b0d41e769d6fe16e68a3f7fb6c4bb5258f38 adds background connect/disconnect, summaries, follow, questions and answers with answer_status, and revision-bound PTY controls. Removed the fixed Inbox title to reuse the existing modal. Clean private branch. Desktop build and request integration test remain for parent integration under the brief. [[reports/2026-12-25-wh-desktop]]
+
+    ```json
+    {
+      "op_id": "01MAQ9BKDV4DZRGEKJQ7YVJW7X",
+      "commit": "8cc2b0d41e769d6fe16e68a3f7fb6c4bb5258f38",
+      "report": "[[reports/2026-12-25-wh-desktop.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Desktop Hosts integration and isolated follow checks",
+            "reference": "reports/2026-12-25-wh-desktop.den"
+          }
+        ]
+      }
+    }
+    ```
+
+    ## Amendment
+    Fix desktop pairing lookup in your existing files. Host ssh: names invalid. Enumerate hosts::machines(run) independently as configured entries selectable by safe ID; retain settings UI, actionable errors. Check against f0202e921. Followup signed private commit, no push.
+
+    ## Report from seat:01MAQ90G68Y8MGBM8GMPF9VNEN
+
+    Desktop selects verified machine IDs independently through Inbox and Settings rows. Removed ssh: route conversion. Signed follow-up 28ec978c7ffe41605ede210a0ffcfb48245540e8. git diff --check HEAD^ HEAD exited 0. Five isolated Rust tests passed including a fixture using f0202e921 enumeration. No desktop build or live UI check. [[reports/2026-12-25-wh-desktop-pairings]]
+
+    ```json
+    {
+      "op_id": "01MAQ9QGW507VFQ7K7FG5DHCE7",
+      "commit": "28ec978c7ffe41605ede210a0ffcfb48245540e8",
+      "report": "[[reports/2026-12-25-wh-desktop-pairings.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Safe pairing ID selection against f0202e921",
+            "reference": "reports/2026-12-25-wh-desktop-pairings.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ90G68Y8MGBM8GMPF9VNEN\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGJM80QXM01HKQ4EJ5AMXV\"}"
+    created = json"\"2026-12-25T18:56:58.888Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ90FM05NEDBBG7QYNE9K8Z\""
+    number = json"1794292861629046"
+    report = json"{\"commit\":\"28ec978c7ffe41605ede210a0ffcfb48245540e8\",\"op_id\":\"01MAQ9QGW507VFQ7K7FG5DHCE7\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-desktop-pairings.den]]\",\"reported_by\":\"seat:01MAQ90G68Y8MGBM8GMPF9VNEN\",\"summary\":\"Desktop selects verified machine IDs independently through Inbox and Settings rows. Removed ssh: route conversion. Signed follow-up 28ec978c7ffe41605ede210a0ffcfb48245540e8. git diff --check HEAD^ HEAD exited 0. Five isolated Rust tests passed including a fixture using f0202e921 enumeration. No desktop build or live UI check. [[reports/2026-12-25-wh-desktop-pairings]]\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:28:28.779Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[{\"criterion\":\"Safe pairing ID selection against f0202e921\",\"reference\":\"reports/2026-12-25-wh-desktop-pairings.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6438b5a075c5f35e0de88a901acc4b740ff6445f407b5fb991150fc1e5e05641\",\"frontmatter_digest\":\"sha256:a8d222ce95d18ea22ae7b08c3be7edd68c13a9029e2fdef0bd47db17b6cc0c01\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"CVVdppG0ZbclE1Qye22reJxyGLjdSx6qzzyPwzOORx5RF5RWdanM6OBTNwATTRgZ6XNgwoXV4dsPFQqD4gBhCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10764\",\"event\":{\"id\":\"01MARGJNN4RVGJEAMYWZEV6H2Y\",\"sequence\":10764,\"hash\":\"fea530647fb75d58c72d5a913a3d09951fa24a7b0d5c73ee40b31ad71d51870e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

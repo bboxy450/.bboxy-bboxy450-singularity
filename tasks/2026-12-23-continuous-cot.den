@@ -1,0 +1,52 @@
+module tasks.`2026-12-23-continuous-cot`
+
+task ContinuousCot {
+  title "Keep conflict-of-thought active until operator stops swarm"
+  verify $ git status --short --branch
+  brief """
+    Outcome — Keep CoT active across decisions, including after research delivery. Operator instruction supersedes automatic return to collaboration. Keep open until operator stops swarm. No background spend or unrequested work.
+    Acceptance — Each new question gets competing predictions and evidence. Verify live task and git status --short --branch at handoff.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Operator stopped conflict-of-thought. All twelve Play seats closed.
+
+    ```json
+    {
+      "op_id": "01MASSBJAVH5PQ93E0ZV815Y0V",
+      "commit": null,
+      "report": "[[reports/2026-12-26-end-play-swarm.den]]",
+      "verify_result": {
+        "command": "git status --short --branch",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Operator stop and seat closures",
+            "reference": "reports/2026-12-26-end-play-swarm.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"aKN00hXH5fYv+h9DQwm/ugwSFHbEpqYsuyHL/1lGMRY=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MASSBRD2STEEG9Q5XGV7SYWB\"}"
+    created = json"\"2026-12-24T01:16:41.677Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSYAG71EA619B1WQF572NA\""
+    number = json"1794292861628872"
+    report = json"{\"commit\":null,\"op_id\":\"01MASSBJAVH5PQ93E0ZV815Y0V\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-26-end-play-swarm.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Operator stopped conflict-of-thought. All twelve Play seats closed.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-26T18:21:15.038Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git status --short --branch\",\"evidence\":[{\"criterion\":\"Operator stop and seat closures\",\"reference\":\"reports/2026-12-26-end-play-swarm.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:aa406cd9e0e3eeee94cb9cb0f06e8ac4ef93bc91e4813983d62da617be507d75\",\"frontmatter_digest\":\"sha256:078215b2a02d9a92ccc9ecb00c12b8afc9eec333867e3a46f7f5a14ef62e14cb\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"h68jjAe2SZev4HFXae00MZBxCo8qwmxQ1qn3alVxIeAf2hO9QkgQ+awSAwn+oF8f00Osou9Y1ukNjBXqe1bxBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10983\",\"event\":{\"id\":\"01MASSBSGRHSWJ4FRM87SV4Y04\",\"sequence\":10983,\"hash\":\"bb81d95648333ca424b571b729d54a313eea4ebbe9b587dc3b6c9e45dc02a086\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

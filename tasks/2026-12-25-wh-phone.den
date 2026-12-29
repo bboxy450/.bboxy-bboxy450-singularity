@@ -1,0 +1,55 @@
+module tasks.`2026-12-25-wh-phone`
+
+task WhPhone {
+  title "Wormhole phone — Own crates/bbt-mux/src/phone_door"
+  verify $ git diff --check HEAD^ HEAD
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Own crates/bbt-mux/src/phone_door.rs and phone_door/ only. Extend phone door with node-aware mirror v1 negotiated hello, pinned desktop proof before credentials, scoped phone summaries and answers and follower streams via bbt_mux crate::wormhole::phone_call(run:&Path,machine:&str,request:serde_json::Value)->Result<serde_json::Value,String> synchronous provided by me. crate::wormhole::mirrors(run:&Path)->Vec<(String,String)> returns (machine,swarm). Agree phone wire immediately directly with mobile seat Fern River via task thread. No raw inbound to remote, disable on disconnect. Include tests.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-phone. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git diff --check HEAD^ HEAD`
+
+    ## Report from seat:01MAQ90QDTVBM64KPVGY0XH4GT
+
+    Pinned mirror v1 and private heartbeat are ready for cherry-pick at abc4595b5ec9a6edd01aad7a74b12589b1abddde. git diff --check HEAD^ HEAD exited 0. Four isolated checks passed using test doubles for parent interfaces. Removed inline hello handling and partial-line loss. Added scoped summaries, questions, answer/status and cursor follow with no remote raw writer. Mobile status maps to answer_status. Clean private branch. Full mux and remote integration remain with parent. Machine-local report saved, checkpoint rejected because reports are ignored.
+
+    ```json
+    {
+      "op_id": "01MAQ9EYCG855C9MSSCV1WGDRP",
+      "commit": "abc4595b5ec9a6edd01aad7a74b12589b1abddde",
+      "report": "[[reports/2026-12-25-wh-phone.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ90QDTVBM64KPVGY0XH4GT\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGJSRJ5F061CBD1PVAN7YM\"}"
+    created = json"\"2026-12-25T18:57:05.821Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ90P6HWPHN2AT358VYJ1W3\""
+    number = json"1794292861629047"
+    report = json"{\"commit\":\"abc4595b5ec9a6edd01aad7a74b12589b1abddde\",\"op_id\":\"01MAQ9EYCG855C9MSSCV1WGDRP\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-phone.den]]\",\"reported_by\":\"seat:01MAQ90QDTVBM64KPVGY0XH4GT\",\"summary\":\"Pinned mirror v1 and private heartbeat are ready for cherry-pick at abc4595b5ec9a6edd01aad7a74b12589b1abddde. git diff --check HEAD^ HEAD exited 0. Four isolated checks passed using test doubles for parent interfaces. Removed inline hello handling and partial-line loss. Added scoped summaries, questions, answer/status and cursor follow with no remote raw writer. Mobile status maps to answer_status. Clean private branch. Full mux and remote integration remain with parent. Machine-local report saved, checkpoint rejected because reports are ignored.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:28:34.315Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5bbbc81680f3bed6ccfbbe09771c8029e819106cdb95b09705a472ec46877969\",\"frontmatter_digest\":\"sha256:f8ddbe124db7ddd45060244c5a7bdfb078eea489bc0c19c5a078d2e96d1ff16b\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"CsB8YnlEG/GKOSZ9YjTKmVwu1Y0NVVZNp61xKpjGqSD0CafSBXZi0w3z0apdUprR/hB5u9+Ps4h/630mod/jAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10768\",\"event\":{\"id\":\"01MARGJV22B7K25DQ7VDJN7DMZ\",\"sequence\":10768,\"hash\":\"310bdeb78d22c351e723fdd11cdcc1bb32aeb5bee944875c711f02f62f815324\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

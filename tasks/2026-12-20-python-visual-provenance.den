@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-python-visual-provenance`
+
+task PythonVisualProvenance {
+  title "Specify automatic rendering of Python-produced artifacts by execution"
+  verify $ git grep -n 'execution_id' HEAD -- crates/bbt-mux/src/mcp/artifact_source.rs
+  brief """
+    ## Outcome
+    Trace existing execution provenance and specify reuse in specs/visual-python.den.
+    ## Acceptance
+    Identify existing source evidence, automatic rendering, deduplication and replay tests.
+    ## Verify
+    git grep -n 'execution_id' HEAD -- crates/bbt-mux/src/mcp/artifact_source.rs
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Specify generated visuals by execution
+
+    ```json
+    {
+      "op_id": "01MAA5WNZSMZZKB2WZQBHQ71QC",
+      "commit": "fb1860e601b9b86c3a575ffacb28fde1d6b1ef4d",
+      "report": "[[reports/2026-12-20-python-visual-provenance.den]]",
+      "verify_result": {
+        "command": "git grep -n 'execution_id' HEAD -- crates/bbt-mux/src/mcp/artifact_source.rs",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Specify generated visuals by execution",
+            "reference": "reports/2026-12-20-python-visual-provenance.den — [[specs/visual-python]] includes the Tern SWOT, reuse rationale, six stages and execution-scoped artifact contract. Den checked sound with zero diagnostics. Read back 109"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAA5WRWXQ3NJC0JG660GVFKX\"}"
+    created = json"\"2026-12-20T16:45:39.110Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAA5GDM2G46WP634C0Z6JKJE\""
+    number = json"1794292861628462"
+    report = json"{\"commit\":\"fb1860e601b9b86c3a575ffacb28fde1d6b1ef4d\",\"op_id\":\"01MAA5WNZSMZZKB2WZQBHQ71QC\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-python-visual-provenance.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Specify generated visuals by execution\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T16:52:24.303Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"git grep -n 'execution_id' HEAD -- crates/bbt-mux/src/mcp/artifact_source.rs\",\"evidence\":[{\"criterion\":\"Specify generated visuals by execution\",\"reference\":\"reports/2026-12-20-python-visual-provenance.den — [[specs/visual-python]] includes the Tern SWOT, reuse rationale, six stages and execution-scoped artifact contract. Den checked sound with zero diagnostics. Read back 109\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:3b0dd655a2a549081117a0978646244012ef20802b038f2aae05ea4a26b3dd65\",\"frontmatter_digest\":\"sha256:09c098b3f6fbc7b063ccea845f15c035ae506e5d16b54cc43f98d6e89041f43e\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"DaVLrDMKx5etsvG8rOE+AfA4CTeMcYDvepbIb19xvOZp1hAxjxHRfaNus1QqKZEklJ3P90NnQIINdVue79h4Ag==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7107\",\"event\":{\"id\":\"01MAA5WSQENYPQA4N9VJ23S58H\",\"sequence\":7107,\"hash\":\"a3619ce2a0124ccd5e7c0b35850c8247249d94e3d94d6a85a5c571ae38be3659\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

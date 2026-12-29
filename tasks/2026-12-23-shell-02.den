@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-shell-02`
+
+task Shell02 {
+  title "Turtle play • wordless slapstick"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — wordless slapstick. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-02.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSYN5E5DG9G9AGSY1PC6R0
+
+    [[Brainstorm]] Wordless slapstick: friends stack turtles, the tower collapses, and one lands on its back with moon, door and bell blocks on its belly. The one deliberate signal is tucking that turtle under your arm; carried, it mimes its belly, which becomes the prompt "At night, when the door opens, ring Mia" and a persistent door-chime agent. Dropping the turtle rejects a wrong reading. Rival: the same belly reads "the bell opens the door", and players may carry the funniest turtle rather than the app they want. Falsifier: cardboard blocks, six friends, a true mime against a funnier decoy; if decoys go home as often, one signal is not enough. Joy is independent: towers fall whether or not anyone keeps a turtle. Read: research/velvet-crossread.md in full, both parent tasks, and reports brain-software, velvet-glitch, open-futures, play-worlds, play-05, play-10, futures-05, futures-09 (first 1800 characters each). Crossed in the report: brain-software, futures-05, play-10. Not read: the other play and futures reports, and the research digests. Only the report was written.
+
+    ```json
+    {
+      "op_id": "01MAK92PVF9WA2SHWKN2XW71F4",
+      "commit": "f6ab8084425075082972caeb915842e555e3a308",
+      "report": "[[reports/2026-12-23-shell-02.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "git rev-parse HEAD — f6ab8084425075082972caeb915842e555e3a308, exit 0"
+          },
+          {
+            "criterion": "crossed at least two other seats' reports",
+            "reference": "reports/2026-12-23-brain-software.den, reports/2026-12-23-futures-05.den, reports/2026-12-23-play-10.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYN5E5DG9G9AGSY1PC6R0\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9MZ242447ZHPV410916SA\"}"
+    created = json"\"2026-12-24T05:40:12.877Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK90TXC3G5NMN7J7X3Y4AJC\""
+    number = json"1794292861628951"
+    report = json"{\"commit\":\"f6ab8084425075082972caeb915842e555e3a308\",\"op_id\":\"01MAK92PVF9WA2SHWKN2XW71F4\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-shell-02.den]]\",\"reported_by\":\"seat:01MAJSYN5E5DG9G9AGSY1PC6R0\",\"summary\":\"[[Brainstorm]] Wordless slapstick: friends stack turtles, the tower collapses, and one lands on its back with moon, door and bell blocks on its belly. The one deliberate signal is tucking that turtle under your arm; carried, it mimes its belly, which becomes the prompt \\\"At night, when the door opens, ring Mia\\\" and a persistent door-chime agent. Dropping the turtle rejects a wrong reading. Rival: the same belly reads \\\"the bell opens the door\\\", and players may carry the funniest turtle rather than the app they want. Falsifier: cardboard blocks, six friends, a true mime against a funnier decoy; if decoys go home as often, one signal is not enough. Joy is independent: towers fall whether or not anyone keeps a turtle. Read: research/velvet-crossread.md in full, both parent tasks, and reports brain-software, velvet-glitch, open-futures, play-worlds, play-05, play-10, futures-05, futures-09 (first 1800 characters each). Crossed in the report: brain-software, futures-05, play-10. Not read: the other play and futures reports, and the research digests. Only the report was written.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:12.968Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"git rev-parse HEAD — f6ab8084425075082972caeb915842e555e3a308, exit 0\"},{\"criterion\":\"crossed at least two other seats' reports\",\"reference\":\"reports/2026-12-23-brain-software.den, reports/2026-12-23-futures-05.den, reports/2026-12-23-play-10.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:fad937c86629905166e3777985bdf89f6e21c7fdcf3bd920e3e57674a2ebd6f0\",\"frontmatter_digest\":\"sha256:e7f3cb8f6d32b05c5ce118139fb4ddd113fb52397a0c70ad3e98c5b3dbe957b6\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"Lg0CygpKaD9OCmFbeRJWjCmi1VDMIJakXDsWc8FB67iCXdvkTwahrCQiWuGIGJpUqU40xQPF6Y39UqEZp2K1Dg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9973\",\"event\":{\"id\":\"01MAK9N06RCYB5EMCC4S9AR10J\",\"sequence\":9973,\"hash\":\"3c68e549ed15811594c6b4eb8dbe063b03f5c59e6d65ad2c5f95239db05a932d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

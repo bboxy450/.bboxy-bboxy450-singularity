@@ -1,0 +1,50 @@
+module tasks.`2026-12-27-stale-canvas-skill-file`
+
+task StaleCanvasSkillFile {
+  title "Canvas skill still served from a stale file in the lagging checkout"
+  verify $ test ! -e .bboxy/skills/canvas
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-27: "Didn't we completely remove canvas as a skill? Why is it still listed?"
+    Cause: the shared checkout is 72 commits behind origin/main, so `.bboxy/skills/canvas/SKILL.md`, removed by eb5730e9f on 2026-12-23, is still on disk, and the app serves KB skills from that folder.
+    Outcome: the stale file is gone from the checkout and `skill_list` no longer returns `canvas`.
+
+
+    ## Report from seat:01MASVSV22MYRN5HFXHD412X3F
+
+    Removed the stale .bboxy/skills/canvas/SKILL.md from the shared checkout, which is 72 commits behind origin/main and so still held the file eb5730e9f deleted. skill_list no longer returns canvas. No commit: origin/main already has the removal.
+
+    ```json
+    {
+      "op_id": "01MAWASGNQCM2QYHA868PRZ05H",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test ! -e .bboxy/skills/canvas",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"l6QGh91shQfon9QSvO0scCrXAxt+2uQqg0A1UdXcVqM=\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\"}"
+    closed = json"{\"by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"op_id\":\"01MAWASJP6EPT0SB09Y2ET59BX\"}"
+    created = json"\"2026-12-27T18:04:17.499Z\""
+    created_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    delegated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    id = json"\"01MAWASECTG1PJWQZA1C3CT55H\""
+    number = json"1794292861629189"
+    report = json"{\"commit\":null,\"op_id\":\"01MAWASGNQCM2QYHA868PRZ05H\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"summary\":\"Removed the stale .bboxy/skills/canvas/SKILL.md from the shared checkout, which is 72 commits behind origin/main and so still held the file eb5730e9f deleted. skill_list no longer returns canvas. No commit: origin/main already has the removal.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T18:04:22.273Z\""
+    updated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    verify_result = json"{\"command\":\"test ! -e .bboxy/skills/canvas\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:69b2df1b45f77ec7641290679ae65b2601749793cdcc43b693eb3ff439ee671a\",\"frontmatter_digest\":\"sha256:0ea4b1452d5a3c50e2afc5bcbf7d7565e228249f8cfabc46af481103a9979026\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"sig\":\"CCPOpsh8wQKHyfpRVwYKw/4buY2Pi6/yOm27NqHbt/Er9yONgV9bYBl4hrE3FVCAA/0/T5GOs9oWrQY/Jv5cBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11178\",\"event\":{\"id\":\"01MAWASKFAHKRPGVYV05FR8B71\",\"sequence\":11178,\"hash\":\"dbec882394b4f0be771a184cd3d78f8fe4d4c81cc1bc2a001b71c4c5725caed8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

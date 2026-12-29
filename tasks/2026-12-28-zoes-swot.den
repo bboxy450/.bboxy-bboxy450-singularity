@@ -1,0 +1,54 @@
+module tasks.`2026-12-28-zoes-swot`
+
+task ZoesSwot {
+  title "Zoes SWOT and five Singularity improvements"
+  verify $ python3 -m json.tool target/zoes-swot/evidence.json >/dev/null
+  paths "target/zoes-swot/", "reports/2026-12-28-zoes-swot.den"
+  brief """
+    ROLE: EXECUTOR
+    Outcome — Compare pinned Zoes and Singularity source in /Users/feral/mydev/bboxy450-term. Research only.
+    Acceptance — Four SWOT quadrants and five prioritized changes with paired code evidence and tests. Drop gaps contradicted by local code. Validate evidence JSON and check cited lines.
+
+    ## Report from seat:01MAZ8SSGXPX4FCXG44EK8RBSY
+
+    Reviewed five paired source paths and ranked five improvements with regression checks.
+
+    ```json
+    {
+      "op_id": "01MAZCQYS238Y5S1DPKCNZR7AC",
+      "commit": null,
+      "report": "[[reports/2026-12-28-zoes-swot.den]]",
+      "verify_result": {
+        "command": "python3 -m json.tool target/zoes-swot/evidence.json >/dev/null",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Five source pairs and SWOT",
+            "reference": "reports/2026-12-28-zoes-swot.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"pxZe4+5sSsgTrqRv3ufGjTzSKQaw5ey1WUXUVB+DkQI=\",\"signer\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\"}"
+    closed = json"{\"by\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"op_id\":\"01MAZCR0YJYJFK80MXDB51BGSR\"}"
+    created = json"\"2026-12-28T22:34:17.634Z\""
+    created_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    delegated_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    id = json"\"01MAZCMHTPFE77VBFHS9FSKZFV\""
+    number = json"1794292861629218"
+    report = json"{\"commit\":null,\"op_id\":\"01MAZCQYS238Y5S1DPKCNZR7AC\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-28-zoes-swot.den]]\",\"reported_by\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"summary\":\"Reviewed five paired source paths and ranked five improvements with regression checks.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-28T22:36:11.841Z\""
+    updated_by = json"\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\""
+    verify_result = json"{\"command\":\"python3 -m json.tool target/zoes-swot/evidence.json >/dev/null\",\"evidence\":[{\"criterion\":\"Five source pairs and SWOT\",\"reference\":\"reports/2026-12-28-zoes-swot.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9a37fc9a5f7c156ea58ff93b47e1ea1dbf15f9787b25b0f8383f519ca9b90340\",\"frontmatter_digest\":\"sha256:81de711629de808dd3dc6fc66048a6e22f63059cf0c2f4a91eee69da4bc2dcf6\",\"signer\":\"seat:01MAZ8SSGXPX4FCXG44EK8RBSY\",\"sig\":\"qK+tIFHtL07ilkuL2Nj5zfpKAOLLgX7Z/IwJSgh5HKfaKZaaYMlggkBwyAS9jP2mVUI0TB/4GDSQotEmswbBCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11358\",\"event\":{\"id\":\"01MAZCR1SVYYENWKXQ1RWXGTPA\",\"sequence\":11358,\"hash\":\"b664fea42be03f2d8f6ab58d9dce2dff36257bb82f44a77e0d467ff0e0a2e0b9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

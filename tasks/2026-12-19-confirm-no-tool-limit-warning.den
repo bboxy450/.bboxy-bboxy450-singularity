@@ -1,0 +1,61 @@
+module tasks.`2026-12-19-confirm-no-tool-limit-warning`
+
+task ConfirmNoToolLimitWarning {
+  title "Confirm the 128 tool-limit warning is gone in the running version"
+  verify $ git -C crates/bboxy450-harness grep -n 'tool limit' $(git rev-parse v0.3.11:crates/bboxy450-harness) -- src; test $? -eq 1
+  brief """
+    ## Outcome
+    Answer: does the installed/running Singularity still show 'mcp bboxy: tool limit 128'?
+
+    ## Acceptance
+    - Running version and harness pin observed; warning string absent at that pin.
+
+    Asked: operator 2026-12-19
+
+    ## Report from seat:01MA5KSJNRXRXY3VRWXFCDZG83
+
+    Warning gone from 0.3.9 on; installed app is 0.3.8, which still has it. Update to 0.3.11.
+
+    ```json
+    {
+      "op_id": "01MA5KZRB9N23R6K5NDWJV7MJN",
+      "commit": null,
+      "report": "[[reports/2026-12-19-confirm-no-tool-limit-warning.den]]",
+      "verify_result": {
+        "command": "git -C crates/bboxy450-harness grep -n 'tool limit' $(git rev-parse v0.3.11:crates/bboxy450-harness) -- src; test $? -eq 1",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Running version observed",
+            "reference": "~/Applications/Singularity.app CFBundleShortVersionString=0.3.8; seat harness runs from that bundle"
+          },
+          {
+            "criterion": "Warning absent at pin",
+            "reference": "git grep at harness ced1041 (v0.3.11): no hits; d6fa826 (v0.3.8): src/mcp.rs:426"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"yjYTBX8ziAnx5m0FTdtckcOsttHjz7rAo8YnfLuehoQ=\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\"}"
+    closed = json"{\"by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"op_id\":\"01MA5KZV1V6B2GTVDG5M0TB6HE\"}"
+    created = json"\"2026-12-18T22:22:19.241Z\""
+    created_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    delegated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    id = json"\"01MA5KZE9BK0SHT0MQ78NFQA0Q\""
+    number = json"1794292861628392"
+    report = json"{\"commit\":null,\"op_id\":\"01MA5KZRB9N23R6K5NDWJV7MJN\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-confirm-no-tool-limit-warning.den]]\",\"reported_by\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"summary\":\"Warning gone from 0.3.9 on; installed app is 0.3.8, which still has it. Update to 0.3.11.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-18T22:22:32.699Z\""
+    updated_by = json"\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\""
+    verify_result = json"{\"command\":\"git -C crates/bboxy450-harness grep -n 'tool limit' $(git rev-parse v0.3.11:crates/bboxy450-harness) -- src; test $? -eq 1\",\"evidence\":[{\"criterion\":\"Running version observed\",\"reference\":\"~/Applications/Singularity.app CFBundleShortVersionString=0.3.8; seat harness runs from that bundle\"},{\"criterion\":\"Warning absent at pin\",\"reference\":\"git grep at harness ced1041 (v0.3.11): no hits; d6fa826 (v0.3.8): src/mcp.rs:426\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a468851d4f4e89711b41465d40892147ff9f36b1e38e881dc765d8a82b073105\",\"frontmatter_digest\":\"sha256:7f941fbc67d3a8d529aef6c38bf7c54d806ed9bda47f99ef314819c890e42d89\",\"signer\":\"seat:01MA5KSJNRXRXY3VRWXFCDZG83\",\"sig\":\"TaTK801IrufPIwe88ekJfFOuUgsrZMK5kSnktgZQVta/XRAKlkkbMC4m3+6Ek0tWU0C26AJgLRaNcT1sUdR/CQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6636\",\"event\":{\"id\":\"01MA5KZVVT3825ZKAMTDYM5PS0\",\"sequence\":6636,\"hash\":\"ef591cfa61094c4d4f0705ba36ed6b627f65016485374c061dedbd144a0b0449\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

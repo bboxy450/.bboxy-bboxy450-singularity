@@ -1,0 +1,53 @@
+module tasks.`2026-12-19-test-wake-attention-focus`
+
+task TestWakeAttentionFocus {
+  title "Test attention and focus in wakes from python_execute sleeps"
+  verify $ true
+  brief """
+    ## Outcome
+    Completion wakes from python_execute runs that sleep are observed on 0.3.14 in three states: task in focus, task not in focus (due), two tasks.
+
+    ## Acceptance
+    - The text of each wake's seat-attention block, or its absence, is recorded.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Six live wakes on 0.3.14: completion wakes of finished python runs lose the attention block because the run's own result marks it heard; cancelled-run and cron wakes keep it. Fixed by separate wake/result ledgers (term f5f2d6327, harness cf2f6c7), mux 75/75 and harness 24/24 targeted tests; live check needs a new build.
+
+    ```json
+    {
+      "op_id": "01MA7MVKQA06Y0D6B4C409ZT1E",
+      "commit": null,
+      "report": "[[reports/2026-12-19-test-wake-attention-focus.den]]",
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"5\",\"public_key\":\"Em39z767fc9HEa0ps57aQJ9/IhdOWFhowUEyQxwIJ8A=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA7MVP4X950B5KJRP1QQE91F\"}"
+    created = json"\"2026-12-19T17:01:45.185Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA7M161X9HSNB4JNY3P6A7BK\""
+    number = json"1794292861628426"
+    report = json"{\"commit\":null,\"op_id\":\"01MA7MVKQA06Y0D6B4C409ZT1E\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-test-wake-attention-focus.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Six live wakes on 0.3.14: completion wakes of finished python runs lose the attention block because the run's own result marks it heard; cancelled-run and cron wakes keep it. Fixed by separate wake/result ledgers (term f5f2d6327, harness cf2f6c7), mux 75/75 and harness 24/24 targeted tests; live check needs a new build.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T17:16:14.019Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:084eefb6a900e35d3ef3cd74581b4e6d00843e8aaafd0922a3930b7a47e4e2ee\",\"frontmatter_digest\":\"sha256:572e91b487566e3f1ad541a4d8a879f785c93eff4c4ced661e29e80eb0ba9c85\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"tYR/iR51fBhXXaijw83VdxkshLFy/ixAvVOAd8GXuaWkFp/Rl28qDre4cNtQdD2xRkc4rXIpzrZK/kldj4rcCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6858\",\"event\":{\"id\":\"01MA7MVPXJ4JPYPQX9H9K4R5HV\",\"sequence\":6858,\"hash\":\"84ceb4a5b461f056513d3d9bcb572a124ee51330fd889c8497174d937415cdc7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

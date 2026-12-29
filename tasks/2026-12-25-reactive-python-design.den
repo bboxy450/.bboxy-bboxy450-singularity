@@ -1,0 +1,51 @@
+module tasks.`2026-12-25-reactive-python-design`
+
+task ReactivePythonDesign {
+  title "Unify harness notifications and design reactive Python watchers"
+  verify $ make tool-usage
+  brief """
+    Outcome: evidence-based design for common event delivery and reactive Python variables. Acceptance: trace producers and wormhole, analyze usage, specify minimal API, migration, failure semantics and checks. Verify via make tool-usage and source inspection.
+
+    ## Report from seat:01MARN41JHHMCCXXK76AR1P0R4
+
+    Traced both wake paths and proposed one receiver with versioned Python values and replaceable transport.
+
+    ```json
+    {
+      "op_id": "01MARNG7FTNDDRBWG6W6YPFZRT",
+      "commit": null,
+      "report": "[[reports/2026-12-25-reactive-python-design.den]]",
+      "verify_result": {
+        "command": "make tool-usage",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Review evidence",
+            "reference": "make tool-usage exit 0, 76978 executions. SQL sample and cursor replay checks in report."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MARN41JHHMCCXXK76AR1P0R4\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"1USNhZPpGBvL/7/mwJ/7XIvULJKL6WMBf4Az1xTfYGo=\",\"signer\":\"seat:01MARN41JHHMCCXXK76AR1P0R4\"}"
+    closed = json"{\"by\":\"seat:01MARN41JHHMCCXXK76AR1P0R4\",\"op_id\":\"01MARNH61072JZMEXNPDZK73SQ\"}"
+    created = json"\"2026-12-26T07:51:09.451Z\""
+    created_by = json"\"seat:01MARN41JHHMCCXXK76AR1P0R4\""
+    delegated_by = json"\"seat:01MARN41JHHMCCXXK76AR1P0R4\""
+    id = json"\"01MARNA1M5FF4N8NV6DM2Y17H1\""
+    number = json"1794292861629137"
+    report = json"{\"commit\":null,\"op_id\":\"01MARNG7FTNDDRBWG6W6YPFZRT\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-25-reactive-python-design.den]]\",\"reported_by\":\"seat:01MARN41JHHMCCXXK76AR1P0R4\",\"summary\":\"Traced both wake paths and proposed one receiver with versioned Python values and replaceable transport.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T07:55:03.858Z\""
+    updated_by = json"\"seat:01MARN41JHHMCCXXK76AR1P0R4\""
+    verify_result = json"{\"command\":\"make tool-usage\",\"evidence\":[{\"criterion\":\"Review evidence\",\"reference\":\"make tool-usage exit 0, 76978 executions. SQL sample and cursor replay checks in report.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a13356727815cb1138576d218f1a840564d0fbf52ead963da027052127c45458\",\"frontmatter_digest\":\"sha256:011685a418cfbf9155304272ac4108f814ea26e48938a336b676d71d886207ee\",\"signer\":\"seat:01MARN41JHHMCCXXK76AR1P0R4\",\"sig\":\"S8iJjhxiLHqCezXvCIgr0uhDZLKhC0iNlIqVdwuhMdXq5yZvwzatNwAw/DwNpUuOaXFd60Fn4Rs9ddQ34tetDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10860\",\"event\":{\"id\":\"01MARNH6XD1X7ZXM0R636A7GHD\",\"sequence\":10860,\"hash\":\"5d51fc76b022dce0a08878b298dfbbd56abd4df83976bc5bf8816b5d98850e1c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-video-editing-workbook`
+
+task VideoEditingWorkbook {
+  title "Video editing workbook in Singularity"
+  verify $ python3 -m zipfile -t /Users/feral/Documents/VideoEditing/Workbook.xlsx
+  paths "/Users/feral/Documents/VideoEditing/"
+  brief """
+    Extract the supplied creator workflow into an editable local workbook usable from Singularity. Accept when the catalog, pilot, two-style batch, review, results and tool directions are present, the workbook reopens and available media operations are exercised on synthetic input. No posting or private footage.
+
+    ## Report from seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q
+
+    Local workbook reopened with eight tabs and 14 edits. Singularity rendered and decoded a synthetic cut and loaded the guide.
+
+    ```json
+    {
+      "op_id": "01MB1EM2STTKBHNZ08X5KVG3F4",
+      "commit": null,
+      "report": "[[reports/2026-12-29-video-editing-workbook.den]]",
+      "verify_result": {
+        "command": "python3 -m zipfile -t /Users/feral/Documents/VideoEditing/Workbook.xlsx",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reopen and verify 14 cuts",
+            "reference": "Workbook.xlsx Batch!B6:B19 and reports/2026-12-29-video-editing-workbook.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"4TRkC+MILjcbQDOoBtnez2zFm0qxRnbHWpi1xR4TBag=\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\"}"
+    closed = json"{\"by\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"op_id\":\"01MB1EM5KFDX8A9VM4G5SW4901\"}"
+    created = json"\"2026-12-29T17:44:00.292Z\""
+    created_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    delegated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    id = json"\"01MB1EDQR4MGT83QEWJ1TZH2AT\""
+    number = json"1794292861629250"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1EM2STTKBHNZ08X5KVG3F4\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-video-editing-workbook.den]]\",\"reported_by\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"summary\":\"Local workbook reopened with eight tabs and 14 edits. Singularity rendered and decoded a synthetic cut and loaded the guide.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-29T17:47:31.530Z\""
+    updated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    verify_result = json"{\"command\":\"python3 -m zipfile -t /Users/feral/Documents/VideoEditing/Workbook.xlsx\",\"evidence\":[{\"criterion\":\"Reopen and verify 14 cuts\",\"reference\":\"Workbook.xlsx Batch!B6:B19 and reports/2026-12-29-video-editing-workbook.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:4e4e601dd8bfa55494706b9506c0c15cbc0428bde91ff7e6170a7b67b946d5f8\",\"frontmatter_digest\":\"sha256:b01c2e15e3f1f2a0c3d667ec6badd86914db3754a5c89deed159974ec1d4e6e2\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"sig\":\"7R01iPg6QAUNOfUOt0a03g0HvJTO6sDXIOuamJcHSMxxUSRGJPrQ8SboEgIy1/U1cy+WtF0pYvdwewzM9or4Cg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11568\",\"event\":{\"id\":\"01MB1EM6EF297RVVC2JV4C9DZQ\",\"sequence\":11568,\"hash\":\"406be47d5b02686763cfbb60c5af8ca62e33f8e8581e00c7f23f4d85508a1944\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

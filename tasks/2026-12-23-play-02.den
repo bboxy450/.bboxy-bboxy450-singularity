@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-play-02`
+
+task Play02 {
+  title "Low literacy visual puzzle design"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Conflict-of-thought stays active until operator stops swarm. Parent [[tasks/2026-12-23-human-correctness.den]]. Same question and starting evidence for all: Can a few seconds of voluntary, enjoyable play by nonengineers give falsifiable correctness evidence for LLM-written software beyond production replay, tests and static checks? Consider reCAPTCHA book transcription and our TLA+/Yarn stack. Decision: what, if anything, deserves a pilot? Your independent lens is Low literacy visual puzzle design. Do not read peers or share until collected. Return claim, strongest observation with primary reference or concrete trace, rival prediction, falsifier and one surprising design in <=350 words. Name what can be deleted. No implementation, no file edits, no spawning. Read-only /Users/feral/mydev/bboxy450-term. Allowed output only your machine-local reports/2026-12-23-play-02.den via knowledge_write and task_report. Verify git rev-parse HEAD for source context. Report promptly. Stay in CoT for objections.
+
+    ## Report from seat:01MAJSYN5E5DG9G9AGSY1PC6R0
+
+    [[Brainstorm]] Low literacy lens: play cannot verify code, but it can falsify specs. A nonreader sees a conjuring trick (a thing doubles, vanishes, a key opens the wrong door), so bounded safety invariants are judgeable without words; liveness is not. Strongest observation: SeatMove / BrokenSeatMove at verification/contracts.toml:30-34 is already a picture, and every `Broken*` twin is reCAPTCHA's control word. Design "Spot the cheat": two silent four-frame strips, tap the one that cheated; control rounds use Broken counterexamples, work rounds use traces from mutant models TLC still passes, so a consistently tapped mutant is a candidate missing invariant. Rival: taps follow visual salience, not meaning. Falsifier: controls under 90%, mutants tapped no more than matched legal traces, or no flagged trace becomes an added invariant. Deletable: tutorial, words, scores, accounts, per-model art, and the idea that players check code. [[Recommended]] one pilot on SeatMove, paper strips first. [[Unverified]] that SeatMove has surviving mutants. **Check:** remove one guard at a time and run TLC before drawing. No files edited beyond the report; HEAD is source context only.
+
+    ```json
+    {
+      "op_id": "01MAJT0GQ6AACXMSST87PRN984",
+      "commit": "01eb7f762b150f14cd427f8a58d9c621db669f2c",
+      "report": "[[reports/2026-12-23-play-02.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "git rev-parse HEAD — 01eb7f762b150f14cd427f8a58d9c621db669f2c, exit 0"
+          },
+          {
+            "criterion": "strongest observation with concrete trace",
+            "reference": "verification/contracts.toml:30-34 — SeatMove / BrokenSeatMove property, A -> B -> A"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYN5E5DG9G9AGSY1PC6R0\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTFX4AFCE8ANA1XAG31T4E\"}"
+    created = json"\"2026-12-24T01:16:52.029Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSYM99HKN1E7QRYF8P90E7\""
+    number = json"1794292861628874"
+    report = json"{\"commit\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\",\"op_id\":\"01MAJT0GQ6AACXMSST87PRN984\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-play-02.den]]\",\"reported_by\":\"seat:01MAJSYN5E5DG9G9AGSY1PC6R0\",\"summary\":\"[[Brainstorm]] Low literacy lens: play cannot verify code, but it can falsify specs. A nonreader sees a conjuring trick (a thing doubles, vanishes, a key opens the wrong door), so bounded safety invariants are judgeable without words; liveness is not. Strongest observation: SeatMove / BrokenSeatMove at verification/contracts.toml:30-34 is already a picture, and every `Broken*` twin is reCAPTCHA's control word. Design \\\"Spot the cheat\\\": two silent four-frame strips, tap the one that cheated; control rounds use Broken counterexamples, work rounds use traces from mutant models TLC still passes, so a consistently tapped mutant is a candidate missing invariant. Rival: taps follow visual salience, not meaning. Falsifier: controls under 90%, mutants tapped no more than matched legal traces, or no flagged trace becomes an added invariant. Deletable: tutorial, words, scores, accounts, per-model art, and the idea that players check code. [[Recommended]] one pilot on SeatMove, paper strips first. [[Unverified]] that SeatMove has surviving mutants. **Check:** remove one guard at a time and run TLC before drawing. No files edited beyond the report; HEAD is source context only.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:18.918Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"git rev-parse HEAD — 01eb7f762b150f14cd427f8a58d9c621db669f2c, exit 0\"},{\"criterion\":\"strongest observation with concrete trace\",\"reference\":\"verification/contracts.toml:30-34 — SeatMove / BrokenSeatMove property, A -> B -> A\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8393bf6ecfd80ec7d6df290c6eedc17151547c78334d7b01268fdd1b7e330c9b\",\"frontmatter_digest\":\"sha256:d9b7b24983975be19ee4552358fd965ecfb00d314e2f889c17ee4e302678761d\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"p1tviaU4C5sUrdBOobSnx6pBN1hzZ9tmkYn0JkO+QGiywU8TrM5pqqV/3bs3yZQW1JTOvXnzHDKUtRW2fix2Cw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9643\",\"event\":{\"id\":\"01MAJTFYN7ASYRT1K82GWYEMYF\",\"sequence\":9643,\"hash\":\"80b15f3b7707baba712407864eb145387ea375d81e140da7a394b36e8b38be38\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

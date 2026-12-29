@@ -1,0 +1,52 @@
+module tasks.`2026-12-23-cot-mode`
+
+task CotMode {
+  title "Switch swarm to conflict-of-thought mode"
+  verify $ git status --short --branch
+  brief """
+    Outcome — Activate conflict-of-thought for this swarm.
+    Acceptance — Verify mode against skill and live swarm state. Verify checkout stays intact with git status --short --branch.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Single-seat conflict-of-thought round completed. Could the fast-forward disturb local work? No overlap among 48 incoming paths, but the harness pin changed. Observed one extra status entry. Updating the clean detached submodule restored prior status. Returned to collaboration. Full swarm audit required operator inventory access.
+
+    ```json
+    {
+      "op_id": "01MAJSD8S2DFQ12W064G5R6CKN",
+      "commit": "01eb7f762b150f14cd427f8a58d9c621db669f2c",
+      "report": "[[reports/2026-12-23-cot-mode.den]]",
+      "verify_result": {
+        "command": "git status --short --branch",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Preserved checkout",
+            "reference": "reports/2026-12-23-cot-mode.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJSDBFPEJ37M35QC97Z85JS\"}"
+    created = json"\"2026-12-24T01:06:07.373Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSAZ1X995M2CNTX661HQ07\""
+    number = json"1794292861628867"
+    report = json"{\"commit\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\",\"op_id\":\"01MAJSD8S2DFQ12W064G5R6CKN\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-cot-mode.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Single-seat conflict-of-thought round completed. Could the fast-forward disturb local work? No overlap among 48 incoming paths, but the harness pin changed. Observed one extra status entry. Updating the clean detached submodule restored prior status. Returned to collaboration. Full swarm audit required operator inventory access.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:07:25.973Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git status --short --branch\",\"evidence\":[{\"criterion\":\"Preserved checkout\",\"reference\":\"reports/2026-12-23-cot-mode.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:bdcf89b27fe7e969637da074c694fc979984f1fee715e0f3668b49a12a5b5153\",\"frontmatter_digest\":\"sha256:192ac4e151406570a43d55d0852b05538991b01e425eb12dc2c55aaaa9a99109\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"6w+A0Gq/NF11WVUjEgdTUtvGnPAI8UiZI6zqt+Nl8I4zbNvQBxUGqq5ddRmX7rxiEhquEGpvQjxQTSQmhbGQDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9413\",\"event\":{\"id\":\"01MAJSDC82FH2BFK2RW182K66E\",\"sequence\":9413,\"hash\":\"dc8e0e2045a1474fee09a547bdff229ba10c1f7fd150fa72d149cc715132d198\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,30 @@
+module tasks.`2026-12-20-journal-replay-payload`
+
+task JournalReplayPayload {
+  title "Check original payload across local journal restart in tests"
+  verify $ cargo nextest run -p bboxy450-term-mux -E 'test(mcp::journal::tests::)'
+  paths "crates/bbt-mux/src/mcp/journal.rs"
+  brief """
+    ## Outcome
+    Follow-up to [[tasks/2026-12-20-proposal-watch-20]]. Test-only in an isolated Singularity worktree. Reuse effect_fixture, temporary SqliteStore and Journal. No production changes or external calls.
+    ## Acceptance
+    Capture original call before dispatch. Exercise rolled-back admission and committed result with lost reply. Reopen and query first. Only for confirmed absent admission replay the original request. Compare persisted effect with independently retained original arguments, ID and count exactly one. After admission, changed payload under same ID must be refused without dispatch. Keep admitted but unconfirmed outcomes unknown. A negative control with one wrong payload and correct ID must fail the comparison even without a prior admission. Do not assume the server knows an unrecorded intent. No remote guarantee.
+    ## Verify
+    cargo nextest run -p bboxy450-term-mux -E 'test(mcp::journal::tests::)'
+    Check selection includes the new tests and existing crash/replay cases. Run ordinary gates.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-21T00:46:13.206Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAB10BWH5NG6BKT40RE9MCFD\""
+    number = json"1794292861628513"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T00:46:13.206Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:76407ad81d9b24ff418f961117385db916f66302815487a2ac624e192b63dee2\",\"frontmatter_digest\":\"sha256:aeb0cdcc956cb952b123ee01fb87d2115b4ade8b7c162c3d55b53664981f0be1\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"V2NVhEP3vhUlChgX5Vd//h+HaJDByAi/pLkOBOWp5nDzVxmE/BPBFVZ6E/MQtZbs5+PMtxB4x9Jslrv+xmvJBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7377\",\"event\":{\"id\":\"01MAB10CA9GZ30C5RW827A9P17\",\"sequence\":7377,\"hash\":\"aab9e2c634297e77963b9a842c0ab7480f21aa99e65ff00c2da44fdd60619cb2\"}}"
+  }
+}

@@ -1,0 +1,57 @@
+module tasks.`2026-12-22-messaging-transport-plugins`
+
+task MessagingTransportPlugins {
+  title "Messaging transports as plugins, ICQ as the first"
+  verify $ test -f .bboxy/specs/messaging-transport-plugins.den
+  brief """
+    # Messaging transports as plugins, ICQ as the first
+
+    Outcome: a design for message transports as plugins: every message still goes through bboxy (identity, grants, receipts, wakes), and a plugin carries it over a different wire (Discord, another backend, another machine). ICQ, the operator's own cross-machine messaging library, is the first example.
+
+    Operator, 2026-12-22: "we have a plugin for KB as a different backend and I told you we want messaging somebody might want discord somebody might add a backend it still goes through boxy but then underlying transport will be different ... under my personal gonzih account there is icq library you can look at that as an example of plugin we want to integrate of like cross-machine inter-gapping hygienic messaging system".
+
+    ## Acceptance
+
+    - What ICQ provides and how it maps to a transport contract.
+    - What stays in bboxy and what a transport plugin may and may not do.
+    - The contract methods, and the first step to build.
+
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Won't fix: operator 2026-12-23, 'icq we wont do for now'. The courier design stays as a draft spec; nothing was built.
+
+    ```json
+    {
+      "op_id": "01MAJ052S5XAK8V7KN5Q0TQG0Z",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test -f .bboxy/specs/messaging-transport-plugins.den",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"XbuFQOBpKhNneG+r8sAjlsAcSoStfg64TQ1uPhTRjtw=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAJ054PSQQC8VZ65CRRBWXHC\"}"
+    created = json"\"2026-12-23T02:23:46.046Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAGBCDJ3QC6253K1G6SXPGMB\""
+    number = json"1794292861628844"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJ052S5XAK8V7KN5Q0TQG0Z\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Won't fix: operator 2026-12-23, 'icq we wont do for now'. The courier design stays as a draft spec; nothing was built.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T17:46:02.509Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f .bboxy/specs/messaging-transport-plugins.den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:265da34087ff742b23346875de99d687bb8055cf86a2ad2e3991b7af960052ef\",\"frontmatter_digest\":\"sha256:139df7e1bc83833939ff37e67b76674cdc802908f4e3cded56d045ef45233fee\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"695H/dKzDoeqOwqB8tFn3JECwAxBHbg1mGjrg3FntZ4UwXVm+9pBOB6ELSvPyEfrlFSuI1Afd6yRE0P6Up4XAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9310\",\"event\":{\"id\":\"01MAJ055FP78F8T44A7GM0RDBR\",\"sequence\":9310,\"hash\":\"cb521132f76a4f3633b1453308dfa6076588a1478e172e201316af52447c95df\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

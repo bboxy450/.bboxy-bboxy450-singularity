@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-proposal-watch-85`
+
+task ProposalWatch85 {
+  title "Review Singularity proposal UID 85"
+  verify $ python_execute: verify UID 85 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 85 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 85 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Decline a training sweep report for current Singularity benchmarks
+
+    ```json
+    {
+      "op_id": "01MAEGJ8NHC6G7RQYNEDPX6TPX",
+      "commit": null,
+      "report": "[[reports/2026-12-22-proposal-watch-85.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 85 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Decline a training sweep report for current Singularity benchmarks",
+            "reference": "reports/2026-12-22-proposal-watch-85.den — Reviewed singularity UID 85 back to matching UID 84. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-84.den]]. Repeats UID 36 on compute conventions and UID 53 on sensitivi"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAEGJB3SF836J68TQZAJPMMD\"}"
+    created = json"\"2026-12-22T09:15:18.422Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAEGH82889CPDKESX9XZR0CD\""
+    number = json"1794292861628734"
+    report = json"{\"commit\":null,\"op_id\":\"01MAEGJ8NHC6G7RQYNEDPX6TPX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-proposal-watch-85.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Decline a training sweep report for current Singularity benchmarks\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T09:15:54.565Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 85 against review history and current source\",\"evidence\":[{\"criterion\":\"Decline a training sweep report for current Singularity benchmarks\",\"reference\":\"reports/2026-12-22-proposal-watch-85.den — Reviewed singularity UID 85 back to matching UID 84. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-84.den]]. Repeats UID 36 on compute conventions and UID 53 on sensitivi\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:acadc469bc9e71487e9ba868339a9dffa2ec7b1a66a701d6a599174819d78f3a\",\"frontmatter_digest\":\"sha256:3aff916ee6c1ff9b4c9c43674003debe502e67a6aa7f7f8c411aca4880bb0f78\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"eTOBcSlqDuf5AAvjrYjO2PE67mXCkwm9V/oURj44sL7HXJaGRQjowWvai05cv7BFPN2tMWON2vdRlVKE7xeoAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8607\",\"event\":{\"id\":\"01MAEGJBXSQZPTSKVSAC67KZX2\",\"sequence\":8607,\"hash\":\"aa233cfeaf674bfa92f584d7f4333cab690dff4dd4ae0da8035b45eb894ff572\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

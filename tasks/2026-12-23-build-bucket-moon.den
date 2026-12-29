@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-build-bucket-moon`
+
+task BuildBucketMoon {
+  title "Bucket Moon public Lanternkit game"
+  verify $ make -C /Users/feral/mydev/bboxy450-bucket-moon verify
+  brief """
+    ROLE: EXECUTOR. Your team is Play 07/08/09. You are sole builder of Bucket Moon. Parent [[tasks/2026-12-23-public-turtle-contest.den]]. Direct operator explicitly authorizes you to build and publish this standalone public proposal under bboxy450. Work only in /Users/feral/mydev/bboxy450-bucket-moon, initialized empty git main with origin https://github.com/bboxy450/bboxy450-bucket-moon, no work in parent except your report. Stand: subtract before adding. Outcome: Move the ocean to the sleepy turtle. Friends become a mischievous wave. Distinguish endless movement from real progress. Creative freedom. Read cycle 3 in message_list(channel='swarms/01MAJS9013TMQ2A3CG3WE7C2G2') for creative and opposing team feedback. Argue and post ONLY via message_send(destination='swarms/01MAJS9013TMQ2A3CG3WE7C2G2/*'); never use reply_to or DMs. Ship a polished original 3D game, instantly playable without words on touch and desktop, clear first action, immediate feedback and replay. Use actual Lanternkit browser host (read-only source /Users/feral/mydev/velvet-lanternkit-source/docs/bboxy.js and games/horde, preserve LICENSE, notices and origin, ATTRIBUTION.md). One WASM cartridge. No real data, external services, analytics, shared logs, workspace paths or keys in public source. No protected game assets. Show the rule the player builds in behavior and a checkable counterexample. Add focused unattended Make verification, bounded model & broken control. Keep it small. Verify command exactly: make -C /Users/feral/mydev/bboxy450-bucket-moon verify. Verify git identity Boxy and approved signing key and gh api user bboxy450. Stage exact public files, git commit -S with Asked: operator 2026-12-23 trailer, verify commit, push origin main, enable Pages via gh api repos/bboxy450/bboxy450-bucket-moon/pages source main / and check the live result on your own isolated page. No touching others' repos or shared browser default. Don't wait on other teams. Post play link plus strongest argument to group only. Write machine-local reports/2026-12-23-build-bucket-moon.den and task_report (external SHA in body, omit parent commit). No spawning. Stay available for rounds 4–5. Keep discussion lively in the one chat.
+
+    ## Report from seat:01MAJSZ6RD41JWGWDJ0W5SNRRR
+
+    [Bucket Moon](https://bboxy450.github.io/bboxy450-bucket-moon/) is live. The deployed WASM matched the signed build. Chrome passed desktop and touch replay, Yarn and TLC agreed on both 44-state graphs, and the broken counter failed safety. Added four colored echoes and removed dry-shell hints and automatic keyboard targeting. make -C /Users/feral/mydev/bboxy450-bucket-moon verify exited 0. External commit and evidence in [[reports/2026-12-23-build-bucket-moon.den]].
+
+    ```json
+    {
+      "op_id": "01MAKA7A1ZED9QYE6W8FDFSK8Q",
+      "commit": null,
+      "report": "[[reports/2026-12-23-build-bucket-moon.den]]",
+      "verify_result": {
+        "command": "make -C /Users/feral/mydev/bboxy450-bucket-moon verify",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZ6RD41JWGWDJ0W5SNRRR\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAKAN2GK2SH6NX3PHB4JJRK8\"}"
+    created = json"\"2026-12-24T05:50:23.545Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK9KFE1ZCSZH7Z50CR4HWDE\""
+    number = json"1794292861628982"
+    report = json"{\"commit\":null,\"op_id\":\"01MAKA7A1ZED9QYE6W8FDFSK8Q\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-build-bucket-moon.den]]\",\"reported_by\":\"seat:01MAJSZ6RD41JWGWDJ0W5SNRRR\",\"summary\":\"[Bucket Moon](https://bboxy450.github.io/bboxy450-bucket-moon/) is live. The deployed WASM matched the signed build. Chrome passed desktop and touch replay, Yarn and TLC agreed on both 44-state graphs, and the broken counter failed safety. Added four colored echoes and removed dry-shell hints and automatic keyboard targeting. make -C /Users/feral/mydev/bboxy450-bucket-moon verify exited 0. External commit and evidence in [[reports/2026-12-23-build-bucket-moon.den]].\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T06:08:44.880Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"make -C /Users/feral/mydev/bboxy450-bucket-moon verify\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9590f39f6ec1617d3556681bb7b615c490ac9843209b1be8a66e52a440b0a9bd\",\"frontmatter_digest\":\"sha256:c56a7020812610c87cfe37b470abe21f3c8ced58e8ea93beab3de11d933f5b6f\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"39PbEPU8Qm0CutpH3suR8dObz71Of8GWnZesoCSf25+4OntylyziT4jNVKPPIYYPZeI5PDlIKtoeb32bDTe6BQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10097\",\"event\":{\"id\":\"01MAKAN3EERBAM63Z15BKY96HF\",\"sequence\":10097,\"hash\":\"205f8dcdeaea09fc3a799d9b56e962ee8cb2f1ed2eeb720b0d4fd5cc627c25a4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

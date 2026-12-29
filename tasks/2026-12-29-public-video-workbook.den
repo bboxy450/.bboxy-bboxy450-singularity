@@ -1,0 +1,26 @@
+module tasks.`2026-12-29-public-video-workbook`
+
+task PublicVideoWorkbook {
+  title "Ship a public Singularity video editing workbook"
+  verify $ cd /Users/feral/mydev/bboxy450-workbooks && make test
+  paths "/Users/feral/mydev/bboxy450-workbooks/", "/Users/feral/mydev/bboxy450-term/"
+  brief """
+    Assess native Den and Python workflow support, build and verify a portable video editing workbook in a clean standalone public bboxy450 repository. Test actual execution, distribution and document gaps. Extend Singularity only for demonstrated requirements. Keep private data out.
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"4TRkC+MILjcbQDOoBtnez2zFm0qxRnbHWpi1xR4TBag=\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\"}"
+    created = json"\"2026-12-29T18:08:56.293Z\""
+    created_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    delegated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    id = json"\"01MB1FVCQ5ESK0ZNNQ6TRX1MKW\""
+    number = json"1794292861629252"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-29T18:08:57.350Z\""
+    updated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    provenance = json"{\"digest\":\"sha256:41236440b7fb215519de2184f0112b93cbacc501bc19437f9d85d0a593189b7c\",\"frontmatter_digest\":\"sha256:7eabdb7140d0c5e47df15ffac246b3cd37d40b7508bc3ef3d47312d5afa457d3\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"sig\":\"Jor4NWBu3qHhczSl5xodfmQBL631N7VDWyRBPNe2/CJZVhRXwmkHe5+8MUpJ7b1vgwBlQfDvzlh25hZl8l2EDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11572\",\"event\":{\"id\":\"01MB1FVE4666Z5672AY6ZJAYTE\",\"sequence\":11572,\"hash\":\"a6e2e57511a0d91763d8a5f601d944d5599deccce5f8e24805d2ef89fffb976d\"}}"
+  }
+}

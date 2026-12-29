@@ -1,0 +1,29 @@
+module tasks.`2026-12-21-mobile-review-reconnect`
+
+task MobileReviewReconnect {
+  title "Verify mobile review visibility after a missed change notice"
+  verify $ cargo test --locked -p bboxy450-term-mobile review_reconnect
+  paths "crates/bboxy450-term-mobile/src/link.rs", "crates/bboxy450-term-mobile/src/inbox.rs"
+  brief """
+    ## Outcome
+    Test only in the Singularity mobile repository. Extend the scripted door and inbox fixtures. See [[reports/2026-12-21-proposal-watch-58.den]].
+    ## Acceptance
+    Use two loopback connections and synthetic state. Drop the first connection while a review opens without a delivered change notice. The second must request questions without a notice. Deliver the same fresh snapshot twice with a later unrelated update. Require one visible review with the original seat, generation and item. Assert no answer or steering command from reconnect or refresh. A subsequent resolved snapshot must clear it. Suppressing the reconnect request must fail the check. No live devices, external actions, production protocol or scheduling changes.
+    ## Verify
+    Name the focused tests review_reconnect and run cargo test --locked -p bboxy450-term-mobile review_reconnect. Require nonzero executed test count.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-21T19:46:51.498Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAD28Y65VZHH9ETKRFCWJA9B\""
+    number = json"1794292861628638"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T19:46:51.498Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:fd3c8cd070fbceb674b9f385b1f289cde22370879124af792b97c0be935e8802\",\"frontmatter_digest\":\"sha256:74cdb906e3ebd493a52181f28ded9db362b17a41dfd302561407e6f5c2ac3d06\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"pRyYYOyZG2wVjBkjrnJe9NFVLh10j8rv1Sg11YmWzmBrGQlKGihB5wjkZDKoiOLJddfpD5m1g9/inILf6p4tDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8086\",\"event\":{\"id\":\"01MAD28YJNMDBVZ8NRAPHMVDYG\",\"sequence\":8086,\"hash\":\"663e6730a2f92a8469b8c2ad1ebf4040ea05c61b14310f9a0daf62e1b6fe9277\"}}"
+  }
+}

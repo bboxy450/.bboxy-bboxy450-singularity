@@ -1,0 +1,63 @@
+module tasks.`2026-12-25-wh-operator`
+
+task WhOperator {
+  title "Wormhole operator — What is the earliest failure of the multi-client acceptance flow and what would disprove"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+    What is the earliest failure of the multi-client acceptance flow and what would disprove it? Conflict-of-thought round, independent answer, same evidence: 11c931884, mobile 3bd163c and the two specs. Simulate a real desktop business operator and second laptop, try acceptance and usability edge cases. Produce concise executable user journeys.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ8YDC24EDK46DSB7QN77H8
+
+    Claim: the multi-client flow fails at the operator's first move. The only link a desktop can dial ends in a separate per-state-directory daemon, not the running node, so acceptance line 1 of specs/wormhole-ready is false on every clause; a second laptop then takes the first desktop's session with no credential and no notice. Strongest observation (private node with one real seat, shipped bboxy450-term-remote 0.2.0, remote crate identical at 11c931884): connect starts a new daemon; the node's seat answers 'unknown session'; the only way to see it is Spawn (agents 0 to 1); a link with a wrong swarm name is welcomed and adopts the session; the first desktop's input is refused 'session belongs to another link' with no notice; a replayed id with a changed payload returns 'applied'; a wrong link major gets 20 s of silence. One move earlier at 11c931884, a clean headless build fails (lib.rs:49 ungated settings, target/build-wh.log, 40 errors); 9b99a07ab on vesper25-ship gates it, unbuilt. Falsifier: make test-linux exits 0 on a clean tree and the journey script in the report shows the node's seat resolving with zero new processes, the wrong swarm refused, the first desktop keeping its stream, the changed payload rejected and a wrong major answered within 5 s. Eight actionable checks with broken controls and the executable journey are in the report. Gaps: no build run, macOS not Linux, mobile 3bd163c code not read, claim_gui not exercised; this worktree was switched to vesper25-ship by another actor mid-task, I made no edits.
+
+    ```json
+    {
+      "op_id": "01MAQ979V3PCS7WY9ZXJ3C5JKR",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-operator.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ground result in actual files and executable evidence",
+            "reference": "reports/2026-12-25-wh-operator.den: journey J1-J7 output and file:line mechanisms at 11c931884"
+          },
+          {
+            "criterion": "No user interaction, no operator secrets",
+            "reference": "private HOME under /tmp, --unattended --test-account, /bin/cat agent; pgrep after run exit 1"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ8YDC24EDK46DSB7QN77H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDEQK635E3GF632J3WYCSC\"}"
+    created = json"\"2026-12-25T18:55:50.468Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ8YCNN58Z1Q2DHF23NMY45\""
+    number = json"1794292861629040"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ979V3PCS7WY9ZXJ3C5JKR\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-25-wh-operator.den]]\",\"reported_by\":\"seat:01MAQ8YDC24EDK46DSB7QN77H8\",\"summary\":\"Claim: the multi-client flow fails at the operator's first move. The only link a desktop can dial ends in a separate per-state-directory daemon, not the running node, so acceptance line 1 of specs/wormhole-ready is false on every clause; a second laptop then takes the first desktop's session with no credential and no notice. Strongest observation (private node with one real seat, shipped bboxy450-term-remote 0.2.0, remote crate identical at 11c931884): connect starts a new daemon; the node's seat answers 'unknown session'; the only way to see it is Spawn (agents 0 to 1); a link with a wrong swarm name is welcomed and adopts the session; the first desktop's input is refused 'session belongs to another link' with no notice; a replayed id with a changed payload returns 'applied'; a wrong link major gets 20 s of silence. One move earlier at 11c931884, a clean headless build fails (lib.rs:49 ungated settings, target/build-wh.log, 40 errors); 9b99a07ab on vesper25-ship gates it, unbuilt. Falsifier: make test-linux exits 0 on a clean tree and the journey script in the report shows the node's seat resolving with zero new processes, the wrong swarm refused, the first desktop keeping its stream, the changed payload rejected and a wrong major answered within 5 s. Eight actionable checks with broken controls and the executable journey are in the report. Gaps: no build run, macOS not Linux, mobile 3bd163c code not read, claim_gui not exercised; this worktree was switched to vesper25-ship by another actor mid-task, I made no edits.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:40.659Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Ground result in actual files and executable evidence\",\"reference\":\"reports/2026-12-25-wh-operator.den: journey J1-J7 output and file:line mechanisms at 11c931884\"},{\"criterion\":\"No user interaction, no operator secrets\",\"reference\":\"private HOME under /tmp, --unattended --test-account, /bin/cat agent; pgrep after run exit 1\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0914b9b0015e4aaca978185543082d1fb2b395b44d52d274784a09d0b3776a18\",\"frontmatter_digest\":\"sha256:431c661117df5835d207ea811e942c88312c483c3879c0699fe2fb52c49c7ebd\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"EhrEuZwjFA12m2Xtp0DihnPMLc7Y0GuLpnJN2DZivgjm7FY2Q/CRrLWLY3CAOslvUUZN7VwQSrYIUDsUvNzyBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10714\",\"event\":{\"id\":\"01MAQDERM323N16HT8FM97JYWV\",\"sequence\":10714,\"hash\":\"a9ca9c08844f1d34d355591a37a416a1dcbb68a8ad6db6b6ea2ca4fb28d90a8f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

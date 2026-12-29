@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-creative-contest`
+
+task CreativeContest {
+  title "Conflict-of-thought creative contest for wordless play"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Make the shared five-cycle CoT a creative contest before rebuilding. Acceptance — distinct pitches, accountable objections, contestant votes, evidence check, independent ruling and surviving dissent. Verify git rev-parse HEAD plus room ledger.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Four designs and eight rival ballots
+
+    ```json
+    {
+      "op_id": "01MAKAEJBF5N7APYH368123SF2",
+      "commit": null,
+      "report": "[[reports/2026-12-23-creative-contest.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Four designs and eight rival ballots",
+            "reference": "reports/2026-12-23-creative-contest.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAKAEN9STKGX8ZB4AZ9XSF4J\"}"
+    created = json"\"2026-12-24T05:49:05.115Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK9H28F23EZ3KC0E0MRPPGK\""
+    number = json"1794292861628978"
+    report = json"{\"commit\":null,\"op_id\":\"01MAKAEJBF5N7APYH368123SF2\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-creative-contest.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Four designs and eight rival ballots\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T06:05:14.936Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Four designs and eight rival ballots\",\"reference\":\"reports/2026-12-23-creative-contest.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8ae5c636f98da669d891e27ce752d9af47a19b2f31df924aa1e4fe0e2038b4f2\",\"frontmatter_digest\":\"sha256:c9755453b457a656c2d0aafac8c82963f05ef530100c4a956c45119c308f8a51\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"BUwGfZTqPIylCu8GakVGRG4nWsdlMFirtEA6e3jcO0vnKK2xn0J7yRh9cGHl1v/G8TfwtsaWX/ryOj5nqTiUDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10085\",\"event\":{\"id\":\"01MAKAEPDMY40H9Q2MC0K99WS1\",\"sequence\":10085,\"hash\":\"adfdce95d738ecbceb7f7b3d1f8304f9ad3d9c4984fdc75ba3902035fdaf1e65\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

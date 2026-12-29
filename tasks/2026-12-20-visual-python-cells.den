@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-visual-python-cells`
+
+task VisualPythonCells {
+  title "Render Python results and generated visuals in notebook cells"
+  verify $ make test-visual-python
+  brief """
+    ## Outcome
+    Implement notebook-first Python results in Singularity using tracked values and generated artifacts. Preserve raw access and compact logs.
+    ## Acceptance
+    Build, test and exercise result rendering and matching visual artifacts. Implement visual exploration per visual-python spec as supported. Scope harness GUI, Python execution, Singularity integration, corresponding tests, verification, attribution and Make targets.
+    ## Verify
+    make test-visual-python
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Render tracked Python data and images as notebook cells
+
+    ```json
+    {
+      "op_id": "01MAACC03T99HNH9MM9ED97SZJ",
+      "commit": "04fc69daecf026ee8349892ae0372aa7d47c99ed",
+      "report": "[[reports/2026-12-20-visual-python-cells.den]]",
+      "verify_result": {
+        "command": "make test-visual-python",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Render tracked Python data and images as notebook cells",
+            "reference": "reports/2026-12-20-visual-python-cells.den — make test-visual-python exited 0, 76 tests passed. make smoke-visual-python exited 0 after fixing the orphan completion fixture. Inspected [the capture](file:///Users/fer"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAACC2YNVE91ZZC281Z3K67T\"}"
+    created = json"\"2026-12-20T16:46:11.631Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAA5HD7JX63J1M3TJFVM4J1C\""
+    number = json"1794292861628463"
+    report = json"{\"commit\":\"04fc69daecf026ee8349892ae0372aa7d47c99ed\",\"op_id\":\"01MAACC03T99HNH9MM9ED97SZJ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-visual-python-cells.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Render tracked Python data and images as notebook cells\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T18:45:37.632Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"make test-visual-python\",\"evidence\":[{\"criterion\":\"Render tracked Python data and images as notebook cells\",\"reference\":\"reports/2026-12-20-visual-python-cells.den — make test-visual-python exited 0, 76 tests passed. make smoke-visual-python exited 0 after fixing the orphan completion fixture. Inspected [the capture](file:///Users/fer\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:68c225db24e75f62a1c7ebaffd64cd6640fc4ff73c9e69963fa2c487d8d884bb\",\"frontmatter_digest\":\"sha256:7a9bda031d9889012c3144861e6d1b82dc3ccccc99c4c001d509442dd2b5c663\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"4NJIbVtEZPu3qLZ42iaUCgZu9wQNEITG4/w9CrbWGJgJzTgAIuhfv1IDMJcOkFy/05Ut8jB6XMYqiA4iNorFBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7193\",\"event\":{\"id\":\"01MAACC3TV24GTBV9J78GGX1WK\",\"sequence\":7193,\"hash\":\"ed9becf8acc07a428da1ab04183f1a9115d8c31c19b1fd5555708e519919efe4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

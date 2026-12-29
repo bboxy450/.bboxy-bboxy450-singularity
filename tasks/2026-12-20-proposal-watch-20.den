@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-20`
+
+task ProposalWatch20 {
+  title "Evaluate Singularity proposal UID 20"
+  verify $ python_execute: verify UID 20 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 20 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 20 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 20. Adopt an original-payload assertion for local recovery tests
+
+    ```json
+    {
+      "op_id": "01MAB10PXES3FCEH2WNN3W91FX",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-20.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 20 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 20. Adopt an original-payload assertion for local recovery tests",
+            "reference": "reports/2026-12-20-proposal-watch-20.den — Read-only singularity inbox 20–1. Complete UID 20 differs from UID 19 and prior reviews including UID 14's publication checks. Adopt [[tasks/2026-12-20-journal-replay-payload]] for testing only. No change to retries or e"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAB10SGVEAJZJHM69H3E2P50\"}"
+    created = json"\"2026-12-21T00:45:22.630Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAB0YTHJB19A0T3RT3YYK1A8\""
+    number = json"1794292861628512"
+    report = json"{\"commit\":null,\"op_id\":\"01MAB10PXES3FCEH2WNN3W91FX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-20.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 20. Adopt an original-payload assertion for local recovery tests\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T00:46:27.538Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 20 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 20. Adopt an original-payload assertion for local recovery tests\",\"reference\":\"reports/2026-12-20-proposal-watch-20.den — Read-only singularity inbox 20–1. Complete UID 20 differs from UID 19 and prior reviews including UID 14's publication checks. Adopt [[tasks/2026-12-20-journal-replay-payload]] for testing only. No change to retries or e\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:52fa65c1a747a5c182ad9770cbfca5d55acb232906e75039d52654d19e29056e\",\"frontmatter_digest\":\"sha256:0cdd92206eee9c2bedc36b46fd28a6e7ea325a47e4809e133562ec4ae0974fc9\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"xUCF2YWhDCn3fE9hZMP3Y46ydxJBJYnjKKW64GE+qTDnx/3gRZXv541L3XK2t9+k9uJ3Gh1wqyp3Jvjtn5AiDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7385\",\"event\":{\"id\":\"01MAB10T9Q9D4435PZV6VQMH7P\",\"sequence\":7385,\"hash\":\"6d5638fa7ed27473655e401e14b2b5f3fdfabcad7cddfe03cfe0f8adf9ec8955\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

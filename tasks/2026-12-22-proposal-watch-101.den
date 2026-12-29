@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-proposal-watch-101`
+
+task ProposalWatch101 {
+  title "Review Singularity proposal UID 101"
+  verify $ python_execute: verify UID 101 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 101 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 101 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Decline benchmark rankings by seconds saved until paired timings exist
+
+    ```json
+    {
+      "op_id": "01MAFC1C7NH8VR0GZTXTD2RY1G",
+      "commit": null,
+      "report": "[[reports/2026-12-22-proposal-watch-101.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 101 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Decline benchmark rankings by seconds saved until paired timings exist",
+            "reference": "reports/2026-12-22-proposal-watch-101.den — Reviewed singularity UID 101 through matching UID 100. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-100.den]]. Timing labels overlap UID 23, pairing UID 71 and operation"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAFC1ES4TC8TJHM95CSC698J\"}"
+    created = json"\"2026-12-22T17:15:22.474Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAFC096J5GC7ESY0VSM3E6ES\""
+    number = json"1794292861628791"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFC1C7NH8VR0GZTXTD2RY1G\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-proposal-watch-101.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Decline benchmark rankings by seconds saved until paired timings exist\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T17:16:01.373Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 101 against review history and current source\",\"evidence\":[{\"criterion\":\"Decline benchmark rankings by seconds saved until paired timings exist\",\"reference\":\"reports/2026-12-22-proposal-watch-101.den — Reviewed singularity UID 101 through matching UID 100. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-100.den]]. Timing labels overlap UID 23, pairing UID 71 and operation\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a5da1dfbdec1af0f27b74d095c15981e658be10658af06c6a16ddbfbc68c3786\",\"frontmatter_digest\":\"sha256:e206b48a6ddf924066266bc9a758b5109923348501c04ac4adf0d4d3133c36cd\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"akgtz/1RgeOGx63QB01YoeBHOEbsYdvifyFlaVRBrO/tQ1Ip26DOCyeUhp/F8VyHwGmcu6ZhCI0H5HaqgCKBAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8927\",\"event\":{\"id\":\"01MAFC1FJ0S6H14GJWD25BJPJD\",\"sequence\":8927,\"hash\":\"a08823aa985aa1823ceacfa3fd39903e30b8eced3d2efca763c34c6755140f3d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

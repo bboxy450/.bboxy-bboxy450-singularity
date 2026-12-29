@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-brain-crossread`
+
+task BrainCrossread {
+  title "Cross-read the full creative research and reimagine neural software"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — One creative conflict-of-thought pass with shared access to all earlier tasks, reports and research from the playable correctness project. Acceptance — Cross-pollinated ideas, countercases, grounded Neuralink limits and a design experiment. Verify git rev-parse HEAD plus evidence of participation.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Twelve cross-read arguments collected
+
+    ```json
+    {
+      "op_id": "01MAK9QZS9TB5JR4WBK9D1T7XB",
+      "commit": null,
+      "report": "[[reports/2026-12-23-brain-crossread.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Twelve cross-read arguments collected",
+            "reference": "reports/2026-12-23-brain-crossread.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9R2JER3FGQVAZN9FGXG07\"}"
+    created = json"\"2026-12-24T05:39:10.714Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK8YYCNYA4SHDJ68SY3Z1Y2\""
+    number = json"1794292861628947"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK9QZS9TB5JR4WBK9D1T7XB\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-brain-crossread.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Twelve cross-read arguments collected\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:52:54.698Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Twelve cross-read arguments collected\",\"reference\":\"reports/2026-12-23-brain-crossread.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2de467ef928eeeaf926a85acb76a2ee0896441e343d6d978b2df6f1a8d7d2d4b\",\"frontmatter_digest\":\"sha256:805240951cb92bbc87a865a5dc46e942df3320d1a4ba1b1284a671a89862c895\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"WQsO59tD0FlwvTpKtRZ4QuBlO2iJxbdh7L45DafyvLwntATNLMEIViNUTPIJs4qBPg0MRINcNnGlPglnw1YFDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10021\",\"event\":{\"id\":\"01MAK9R3H1VHM963WR1M7FK164\",\"sequence\":10021,\"hash\":\"b2bbccd497be5b00477aaacf652ff643b29f2c5e4e6ceb8067e31fc4f6eed0fd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

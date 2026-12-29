@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-futures-03`
+
+task Futures03 {
+  title "A reverse ad exchange that pays to make its own inventory disappear"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. New independent CoT exploration under [[tasks/2026-12-23-open-futures]]. Same question: if no single answer has to win, what qualitatively new medium could link ordinary human expression to more trustworthy LLM software? Go far beyond the survey and game. Lens: A reverse ad exchange that pays to make its own inventory disappear. Give one concrete lived moment, what machine-readable thing remains, strongest objection, smallest surprising experiment and what could coexist. No coding, sending or builds, read only /Users/feral/mydev/bboxy450-term. Only write reports/2026-12-23-futures-03.den in KB and task_report. Verify git rev-parse HEAD. 180 words max. Independent, do not read peers. Stay in CoT until operator stops.
+
+    ## Report from seat:01MAJSYRBPX2EWBTS2V0VMMANN
+
+    Medium: vacancies. A maker pays a deposit to show any prompt and gets it back by making the prompt unnecessary. When someone says "stop asking me", the question leaves a touchable blank and a signed, checkable promise, such as 30-day undo. Strongest objection: makers could invent noise, or silence a needed warning. Smallest experiment: replace one confirmation with working undo and a touchable blank for a week. This is a speculative design with no outside evidence gathered. Source context 01eb7f762b150f14cd427f8a58d9c621db669f2c; no repository files edited.
+
+    ```json
+    {
+      "op_id": "01MAJTDF3MPKTRMGYV47HH8Y2H",
+      "commit": null,
+      "report": "[[reports/2026-12-23-futures-03.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "01eb7f762b150f14cd427f8a58d9c621db669f2c"
+          },
+          {
+            "criterion": "180 words max",
+            "reference": "reports/2026-12-23-futures-03.den (179 words)"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYRBPX2EWBTS2V0VMMANN\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTGB3T033D137EK90TCW57\"}"
+    created = json"\"2026-12-24T01:24:13.917Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTC3T3F5EJQJ4YHTDT1GH1\""
+    number = json"1794292861628906"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJTDF3MPKTRMGYV47HH8Y2H\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-futures-03.den]]\",\"reported_by\":\"seat:01MAJSYRBPX2EWBTS2V0VMMANN\",\"summary\":\"Medium: vacancies. A maker pays a deposit to show any prompt and gets it back by making the prompt unnecessary. When someone says \\\"stop asking me\\\", the question leaves a touchable blank and a signed, checkable promise, such as 30-day undo. Strongest objection: makers could invent noise, or silence a needed warning. Smallest experiment: replace one confirmation with working undo and a touchable blank for a week. This is a speculative design with no outside evidence gathered. Source context 01eb7f762b150f14cd427f8a58d9c621db669f2c; no repository files edited.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:32.772Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"01eb7f762b150f14cd427f8a58d9c621db669f2c\"},{\"criterion\":\"180 words max\",\"reference\":\"reports/2026-12-23-futures-03.den (179 words)\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0b1754602c59bd123bda5b01f7b95c23fcadfd416f919ba724c235c68e6b4206\",\"frontmatter_digest\":\"sha256:77b2112991e39becc9064682fb566835ccd64bb9aff489c37397fbfb773e97d4\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"iqY45t++yaCuafcDz916YZLIr1i7nSw3RLbnqFZZvNudnjAmH27eJHzyTR102H7IRppnAY0hSCae7APef6BSDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9655\",\"event\":{\"id\":\"01MAJTGC61WRND443JJV7AZWY6\",\"sequence\":9655,\"hash\":\"cbf623800a5c307747448beb16e5c02bfdc302dd57315711b57da88f5d827dc5\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

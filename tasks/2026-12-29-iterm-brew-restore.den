@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-iterm-brew-restore`
+
+task ItermBrewRestore {
+  title "Hand off Homebrew upgrade, restart and session restoration to iTerm Codex after publication"
+  verify $ gh release view singularity-v0.3.22 -R bboxy450/releases
+  brief """
+    After confirmed publication, identify the operator’s iTerm Codex harness and send the instruction to pull via brew, restart Singularity and restore sessions. Verify release and delivery. Do not inject OS input. Check Homebrew offers the published version. If stale, update only Casks/singularity.rb in a private bboxy450/homebrew-tap worktree using the verified published ZIP SHA256 and signed commit, verify syntax and Brew version before handoff.
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Delivered Homebrew upgrade, restart and session restore request to the existing iTerm Codex session.
+
+    ```json
+    {
+      "op_id": "01MB0VPVVD8WP4K20VFW3RH8Y1",
+      "commit": null,
+      "report": "[[reports/2026-12-29-iterm-brew-restore.den]]",
+      "verify_result": {
+        "command": "gh release view singularity-v0.3.22 -R bboxy450/releases",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Hand off Homebrew upgrade, restart and session restoration to iTerm Codex after publication",
+            "reference": "gh release view singularity-v0.3.22 -R bboxy450/releases exited 0. Casks/singularity.rb signed tap commit db2841e9a9d28e92a1dbe223b1ad46183e767cb1. ruby -c, push and brew info exited 0. Brew offered 0.3.22 matching the release ZIP SHA256, installed 0.3.21 before handoff. Removed temporary tap worktree. Verified ttys000 foreground Codex and empty composer. Native iTerm write text exited 0 once. Readback exited 0 and matched the request for 0.3.22 and restoring all existing sessions with composer empty again. Restart and restoration results remain with Codex."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"Casks/singularity.rb\"]"
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"xEGIyScyHfuQcSdYIxARMMwCZQ3HLhpGESjMD12u/y4=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB0VPY9FCRVDEB0W23854Y8M\"}"
+    created = json"\"2026-12-29T04:40:58.160Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB01KYCG5MKFQEFA2HE3NTDT\""
+    number = json"1794292861629237"
+    report = json"{\"commit\":null,\"op_id\":\"01MB0VPVVD8WP4K20VFW3RH8Y1\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-iterm-brew-restore.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Delivered Homebrew upgrade, restart and session restore request to the existing iTerm Codex session.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T12:16:59.318Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    verify_result = json"{\"command\":\"gh release view singularity-v0.3.22 -R bboxy450/releases\",\"evidence\":[{\"criterion\":\"Hand off Homebrew upgrade, restart and session restoration to iTerm Codex after publication\",\"reference\":\"gh release view singularity-v0.3.22 -R bboxy450/releases exited 0. Casks/singularity.rb signed tap commit db2841e9a9d28e92a1dbe223b1ad46183e767cb1. ruby -c, push and brew info exited 0. Brew offered 0.3.22 matching the release ZIP SHA256, installed 0.3.21 before handoff. Removed temporary tap worktree. Verified ttys000 foreground Codex and empty composer. Native iTerm write text exited 0 once. Readback exited 0 and matched the request for 0.3.22 and restoring all existing sessions with composer empty again. Restart and restoration results remain with Codex.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:958191672bcd4dce040151447c5150d78e271efebee038f69873a38790ccb25d\",\"frontmatter_digest\":\"sha256:e437c98f66d7f9e482fda06fb19fa6e4baf3f9806d575001e12746f24bf161a5\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"1Fda5qNrtArkhLgWRs1o0PRVwxb42T+A2re3ot/YEnhV4dHaegFbZ2EOt9XlypQS1JVaBfzAQvD3wSeD8ch2Ag==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11526\",\"event\":{\"id\":\"01MB0VPZ19R94NWWKT8MVKKVMR\",\"sequence\":11526,\"hash\":\"887465dfb43036722b1f19fd10a79f82664ce669aa4537b1a87e312818ff487e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

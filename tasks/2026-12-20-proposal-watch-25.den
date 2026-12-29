@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-25`
+
+task ProposalWatch25 {
+  title "Evaluate Singularity proposal UID 25"
+  verify $ python_execute: verify UID 25 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 25 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 25 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 25. Discard a separate training baseline comparison for now
+
+    ```json
+    {
+      "op_id": "01MAB9JZ3R0CXJBSC0EGASKP5F",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-25.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 25 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 25. Discard a separate training baseline comparison for now",
+            "reference": "reports/2026-12-20-proposal-watch-25.den — Read-only singularity inbox 25–1. Complete UID 25 extends [[reports/2026-12-20-proposal-watch-24]] with a same-checkpoint feature toggle.\n\nKeep existing paired verification. Discard a separate training baseline column an"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAB9K1V1VJSFJ3WS9RR0QGYC\"}"
+    created = json"\"2026-12-21T03:15:19.443Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAB9HCG9FK66CVTA73CZ1P0S\""
+    number = json"1794292861628523"
+    report = json"{\"commit\":null,\"op_id\":\"01MAB9JZ3R0CXJBSC0EGASKP5F\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-25.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 25. Discard a separate training baseline comparison for now\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T03:16:14.477Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 25 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 25. Discard a separate training baseline comparison for now\",\"reference\":\"reports/2026-12-20-proposal-watch-25.den — Read-only singularity inbox 25–1. Complete UID 25 extends [[reports/2026-12-20-proposal-watch-24]] with a same-checkpoint feature toggle.\\n\\nKeep existing paired verification. Discard a separate training baseline column an\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e50e9382c32c27123be751a273ff48d2f4583aa0b85cbe6bbb2175681c49d80d\",\"frontmatter_digest\":\"sha256:9ff3e83c08356b74f1c09cdca239f269509dec7a026dd18a0cdc086982242951\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"rTJEkUIs1+hApG9HipKWkrQDYyQQ22WPmxHjiy2S86DADbt377t7rr4kxNZQ4aDLWaifb5zUAu9i58+tF/q3CQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7445\",\"event\":{\"id\":\"01MAB9K2KGKV8YG8YSN0JNK3ZX\",\"sequence\":7445,\"hash\":\"140267229dacd3ff69da69159487a841c722118ce9dac2e61b8b41a2f3588fa8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

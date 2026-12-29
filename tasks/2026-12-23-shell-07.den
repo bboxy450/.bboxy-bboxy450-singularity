@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-shell-07`
+
+task Shell07 {
+  title "Turtle play • a speedrun and its surprising real use"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — a speedrun and its surprising real use. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-07.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZ6RD41JWGWDJ0W5SNRRR
+
+    Encore proposes one timed pin that lets a turtle race continue through a scenery rewind and generates a persistent rehearsal app. Crossed [[reports/2026-12-23-futures-01.den]] with [[reports/2026-12-23-futures-10.den]]. Removed the need for a prompt editor. git rev-parse HEAD exited 0. Concept only.
+
+    ```json
+    {
+      "op_id": "01MAK952DWY5QVP7A98FE116GF",
+      "commit": "f6ab8084425075082972caeb915842e555e3a308",
+      "report": "[[reports/2026-12-23-shell-07.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZ6RD41JWGWDJ0W5SNRRR\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9NHC4D5NQ238HZ77HWMM9\"}"
+    created = json"\"2026-12-24T05:40:26.163Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK917WP6GA838X9DYF2XKT5\""
+    number = json"1794292861628956"
+    report = json"{\"commit\":\"f6ab8084425075082972caeb915842e555e3a308\",\"op_id\":\"01MAK952DWY5QVP7A98FE116GF\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-shell-07.den]]\",\"reported_by\":\"seat:01MAJSZ6RD41JWGWDJ0W5SNRRR\",\"summary\":\"Encore proposes one timed pin that lets a turtle race continue through a scenery rewind and generates a persistent rehearsal app. Crossed [[reports/2026-12-23-futures-01.den]] with [[reports/2026-12-23-futures-10.den]]. Removed the need for a prompt editor. git rev-parse HEAD exited 0. Concept only.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:31.423Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ded6ad5b69cba5fafeea7a57593de1ab28b62079adc769b707f8c0384b1c121b\",\"frontmatter_digest\":\"sha256:da3796832a4ea75c441528fb56454ec58d511ec1e34b6f666d6f5db355ebfa4b\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"wR1OK2pDJ8+vAEehVgipUhqF0qfEfa+QGWj3dZYtqXxD3qqElwSgxsmJ/TvcggmoqkJzqReSQ5wWn9TUkRGGAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9993\",\"event\":{\"id\":\"01MAK9NJ6KQQ3REYA4ADH3Q0HK\",\"sequence\":9993,\"hash\":\"4429b43ef22e94df931c765cc3efd142089bfb3febcd31a2f4f4bc9c190ee682\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

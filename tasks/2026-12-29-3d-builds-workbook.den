@@ -1,0 +1,26 @@
+module tasks.`2026-12-29-3d-builds-workbook`
+
+task BuildsWorkbook {
+  title "Generate, inspect and prepare 3D prints in Singularity"
+  verify $ cd /Users/feral/mydev/bboxy450-workbooks && make test
+  paths "/Users/feral/mydev/bboxy450-workbooks/"
+  brief """
+    Study the public Claude 3D Builds experience with the requested skill or available equivalent. Publish second Den workbook. Exercise Python generation, view, slicing, event monitoring with fixtures. No live printer actuation.
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"4TRkC+MILjcbQDOoBtnez2zFm0qxRnbHWpi1xR4TBag=\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\"}"
+    created = json"\"2026-12-29T18:10:02.241Z\""
+    created_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    delegated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    id = json"\"01MB1FXD374R7BX6TCEG0FNREW\""
+    number = json"1794292861629255"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-29T18:10:03.312Z\""
+    updated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    provenance = json"{\"digest\":\"sha256:f2d8908047c0bd6cde2d3a11ad6484eb7d5eb52d547839a548938c3fed35b094\",\"frontmatter_digest\":\"sha256:de19be004e3096ee06495f572be2331094d2f0e888b5aaadb44db1334dff2c86\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"sig\":\"wXng4NvWUF3EMfwLypZraqK/yH2Y16wq4xRd407fG488U1hzmCudldng2xbcb+05OzMxCb1hH4ydQ9UwnTKMDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11584\",\"event\":{\"id\":\"01MB1FXEHFP9GYH4XWKPE6H34K\",\"sequence\":11584,\"hash\":\"39725481f93ad69baa1a721cb3994602462e3c1f79a562429184ee2873243bde\"}}"
+  }
+}

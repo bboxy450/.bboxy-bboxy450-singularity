@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-13`
+
+task ProposalWatch13 {
+  title "Evaluate Singularity proposal UID 13"
+  verify $ python_execute: verify UID 13 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 13 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 13 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 13. Discard paired release scorecards for now
+
+    ```json
+    {
+      "op_id": "01MAAMZMJ3JN66WZW1KGGB7WG6",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-13.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 13 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 13. Discard paired release scorecards for now",
+            "reference": "reports/2026-12-20-proposal-watch-13.den — Read-only singularity inbox 13 through 1. Read UID 12 at the boundary and complete UID 13. Compared [[reports/2026-12-20-proposal-watch-12]] and earlier decisions through UID 11. Pairing task outcomes is distinct from ra"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAAMZQ0FZF8S0VTRYWBP5Y3G\"}"
+    created = json"\"2026-12-20T21:15:19.036Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAAMY6C6YVDP4NDH89HQVVY0\""
+    number = json"1794292861628495"
+    report = json"{\"commit\":null,\"op_id\":\"01MAAMZMJ3JN66WZW1KGGB7WG6\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-13.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 13. Discard paired release scorecards for now\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T21:16:09.273Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 13 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 13. Discard paired release scorecards for now\",\"reference\":\"reports/2026-12-20-proposal-watch-13.den — Read-only singularity inbox 13 through 1. Read UID 12 at the boundary and complete UID 13. Compared [[reports/2026-12-20-proposal-watch-12]] and earlier decisions through UID 11. Pairing task outcomes is distinct from ra\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9ef968eff93ed4ad62f78a6c5bea1f4d8a627de85dfac3a0fbf1f2bef84c8622\",\"frontmatter_digest\":\"sha256:b529bb328a3e42aaeab3cb1b632744d462603e9a51bd63d274f7b88898325870\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"NdF4U3V5lYFHUeDJAqlaL3rlbs6+ddkb0VA6bblaxX5LrG5GPa1l2ejp6+5ZteAfPoZi4YAnFSvccm0lHDo6Cw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7285\",\"event\":{\"id\":\"01MAAMZQS40K4QZ8PEDY6VFHGK\",\"sequence\":7285,\"hash\":\"447a97ed5fd4137e80132f1e91968a91dc05f7f5a015c01bfe2711562dd88c17\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

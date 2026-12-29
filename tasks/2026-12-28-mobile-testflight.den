@@ -1,0 +1,54 @@
+module tasks.`2026-12-28-mobile-testflight`
+
+task MobileTestflight {
+  title "Publish fresh mobile build from updated main to TestFlight and verify Apple status"
+  verify $ make testflight
+  paths "ios", "mobile"
+  brief """
+    ROLE: EXECUTOR
+    Outcome and acceptance — Publish fresh mobile build from updated main to TestFlight and verify Apple status. Use private worktree and repository gates. Verify with `make testflight`. Release must contain signed main dbc8f07c725e63d3a06f0c961efe1ae4e3fb74f0 with all six Movement graphs and sidebar quick graph, via the desktop source or mobile vendor pin. Verify ancestry before publishing. Operator resumed release after Ctrl+Enter lands. Verify latest harness and main before release.
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    TestFlight 0.3.22 (69) uploaded successfully. Apple reported processing.
+
+    ```json
+    {
+      "op_id": "01MB0VP2SJZTCF0QWFNWFVJMEC",
+      "commit": "ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59",
+      "report": "[[reports/2026-12-28-mobile-testflight.den]]",
+      "verify_result": {
+        "command": "make testflight",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Publish fresh mobile build from updated main to TestFlight and verify Apple status",
+            "reference": "Mobile 0cb9429ad8aa8a5cd9bf1be371bd89524a96d036 pins desktop ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59 and harness e770abf. Both remote heads and graph and Ctrl+Enter ancestry verified. Changed vendor/bboxy450-term, Cargo.lock and apps/ios/Info.plist. make test exited 0 (44 passed, 1 skipped), make ios-smoke exited 0 (Metal Inbox screenshot inspected), git push origin HEAD:main exited 0, make testflight exited 0. Archive team UQB3368A84, com.bboxy450.term.mobile. /Users/feral/mydev/bboxy450-term-mobile-wt/rook-0322/target/ios/upload.log says Upload succeeded, EXPORT SUCCEEDED at 04:15 PST. Tester availability unverified. docs/testflight.md signed upload record 577bf99b53d5e1052f5caa38e9795b941135df19 verified on mobile main, worktree clean. No files removed."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"/Users/feral/mydev/bboxy450-term-mobile-wt/rook-0322\"]"
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"xEGIyScyHfuQcSdYIxARMMwCZQ3HLhpGESjMD12u/y4=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB0VP5B8PTB1G54MGK3QBE3X\"}"
+    created = json"\"2026-12-28T21:47:40.973Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MAZ9Z6GR0C1DG0Y9HY8D6JV6\""
+    number = json"1794292861629215"
+    report = json"{\"commit\":\"ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59\",\"op_id\":\"01MB0VP2SJZTCF0QWFNWFVJMEC\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-28-mobile-testflight.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"TestFlight 0.3.22 (69) uploaded successfully. Apple reported processing.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T12:16:33.823Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    verify_result = json"{\"command\":\"make testflight\",\"evidence\":[{\"criterion\":\"Publish fresh mobile build from updated main to TestFlight and verify Apple status\",\"reference\":\"Mobile 0cb9429ad8aa8a5cd9bf1be371bd89524a96d036 pins desktop ae683d458cb4ccbb6248dd7d2aa98ad2dbc22b59 and harness e770abf. Both remote heads and graph and Ctrl+Enter ancestry verified. Changed vendor/bboxy450-term, Cargo.lock and apps/ios/Info.plist. make test exited 0 (44 passed, 1 skipped), make ios-smoke exited 0 (Metal Inbox screenshot inspected), git push origin HEAD:main exited 0, make testflight exited 0. Archive team UQB3368A84, com.bboxy450.term.mobile. /Users/feral/mydev/bboxy450-term-mobile-wt/rook-0322/target/ios/upload.log says Upload succeeded, EXPORT SUCCEEDED at 04:15 PST. Tester availability unverified. docs/testflight.md signed upload record 577bf99b53d5e1052f5caa38e9795b941135df19 verified on mobile main, worktree clean. No files removed.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a712ac1f56355e8c6e13d8815cd829b274e97a210fd2c7921c44541d51c04c46\",\"frontmatter_digest\":\"sha256:28a24251ba1b388cb9073424fbbe47e9dbc7ae15e4b1d1848bffe97086952d94\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"27FyCSrZEkJLEmWMvyp7Vn1LVF6h6ajFgJXrTEEi7rXO1dpQ7k3O/N7m6OJukDLhUpUb55DqGyc3cvuzkw+wBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11518\",\"event\":{\"id\":\"01MB0VP64HDP9CKEWRRRQPRQMT\",\"sequence\":11518,\"hash\":\"8a51873e8ca048925640cd1ae20524e32115b9ea58b9179c8d765005d879a02a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

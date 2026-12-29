@@ -1,0 +1,67 @@
+module tasks.`2026-12-25-wh-journey`
+
+task WhJourney {
+  title "Wormhole journey — Simulate a user switching between two live phones and 20 hosts on 507f188c1, trace actua"
+  verify $ git show 507f188c1:crates/bbt-mux/src/phone_door/mirror.rs
+  brief """
+    ROLE: CREATIVITY
+    ## Outcome
+    Simulate a user switching between two live phones and 20 hosts on 507f188c1, trace actual desktop and phone source. Find the smallest real UI improvement and first broken step.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 507f188c1:crates/bbt-mux/src/phone_door/mirror.rs`
+
+    ## Report from seat:01MAQ9J9J7E2KZ8RFS8K135MKY
+
+    [[Investigate]] Source-traced the two-phone, 20-host journey; no build, no repo edit. **First broken step on 507f188c1:** the first desktop click. Sidebar host rows open the Wormhole panel with `ssh:<host>` (scene/navigation.rs:106-114, navigation.rs:540), and wormhole/hosts.rs:19-29 refuses any name with a colon, so 0 of 20 hosts can be inspected or connected (model check: 0/20 vs 20/20 without the prefix). Fixed on the branch by 295747c51. Second break at 507f188c1: answer_status demands the original reply that door, phone and desktop all strip (projection.rs:380), fixed by f0202e921. **Smallest real UI improvement:** one line on the phone, show the door's error text instead of the fixed `stale · retrying` (mobile 394a8a8 mirror.rs:238; door already sends it, phone_door/mirror.rs:186). Still open at branch head: routes have no cursor so more than 128 consented (host, swarm) pairs refuses the mirror for every phone; no UI writes mirror consent; outstanding answers re-query only on reconnect; answerer shown as a 162-char principal; Settings client row has no slot or followed route; desktop picker is names only, 5 per page. Falsifier and six actionable checks are in the report. The worktree HEAD moved under me during the task; all quotes are pinned with git show.
+
+    ```json
+    {
+      "op_id": "01MAQ9XHT3HYEDHTRSB37R01N1",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-journey]]",
+      "verify_result": {
+        "command": "git show 507f188c1:crates/bbt-mux/src/phone_door/mirror.rs",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ground result in actual files and executable evidence",
+            "reference": "python_execute 01MAQ9V03TR4Y4BFKVCQFX0HQT: source asserts at 507f188c1/f0202e921/295747c51/mobile 394a8a8 plus six models"
+          },
+          {
+            "criterion": "Report in KB and task_report",
+            "reference": "reports/2026-12-25-wh-journey"
+          },
+          {
+            "criterion": "Read-only, no builds",
+            "reference": "no files changed; git show and grep only"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ9J9J7E2KZ8RFS8K135MKY\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDFJFAR66P07JGZ3X3KBT5\"}"
+    created = json"\"2026-12-25T19:06:41.858Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9J8QDA9JQ7WP9319YKESB\""
+    number = json"1794292861629086"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9XHT3HYEDHTRSB37R01N1\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-25-wh-journey]]\",\"reported_by\":\"seat:01MAQ9J9J7E2KZ8RFS8K135MKY\",\"summary\":\"[[Investigate]] Source-traced the two-phone, 20-host journey; no build, no repo edit. **First broken step on 507f188c1:** the first desktop click. Sidebar host rows open the Wormhole panel with `ssh:<host>` (scene/navigation.rs:106-114, navigation.rs:540), and wormhole/hosts.rs:19-29 refuses any name with a colon, so 0 of 20 hosts can be inspected or connected (model check: 0/20 vs 20/20 without the prefix). Fixed on the branch by 295747c51. Second break at 507f188c1: answer_status demands the original reply that door, phone and desktop all strip (projection.rs:380), fixed by f0202e921. **Smallest real UI improvement:** one line on the phone, show the door's error text instead of the fixed `stale · retrying` (mobile 394a8a8 mirror.rs:238; door already sends it, phone_door/mirror.rs:186). Still open at branch head: routes have no cursor so more than 128 consented (host, swarm) pairs refuses the mirror for every phone; no UI writes mirror consent; outstanding answers re-query only on reconnect; answerer shown as a 162-char principal; Settings client row has no slot or followed route; desktop picker is names only, 5 per page. Falsifier and six actionable checks are in the report. The worktree HEAD moved under me during the task; all quotes are pinned with git show.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:15:08.339Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 507f188c1:crates/bbt-mux/src/phone_door/mirror.rs\",\"evidence\":[{\"criterion\":\"Ground result in actual files and executable evidence\",\"reference\":\"python_execute 01MAQ9V03TR4Y4BFKVCQFX0HQT: source asserts at 507f188c1/f0202e921/295747c51/mobile 394a8a8 plus six models\"},{\"criterion\":\"Report in KB and task_report\",\"reference\":\"reports/2026-12-25-wh-journey\"},{\"criterion\":\"Read-only, no builds\",\"reference\":\"no files changed; git show and grep only\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1f7d60b2b06ea7e4708fc4d5efeeccf7b47981630bed3cccb7c90a33734194bf\",\"frontmatter_digest\":\"sha256:19a31e3bb1a050ad360871413bd8467d0186b99a770e08ad01f861995e432eb2\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"Kx3h2Snw5TIN2Cbw/lpd9kVH78b5i5fF5EDx1v4TxdNw0ShRaswYleKC58AfVhyC/ipBIPbhlHQG9OuLbCwUBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10738\",\"event\":{\"id\":\"01MAQDFKP83HQ1XA62PTYE4JMV\",\"sequence\":10738,\"hash\":\"81c021867f830ea9bb2ede840c19e99d0aa986f575696e864f9db81f1853b32a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

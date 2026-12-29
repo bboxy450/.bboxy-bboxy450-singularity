@@ -1,0 +1,79 @@
+module tasks.`2026-12-24-claude-wormhole-critique`
+
+task ClaudeWormholeCritique {
+  title "Independent Claude critique of the unchanged Wormhole draft"
+  verify $ git show origin/main:.bboxy/specs/wormhole-clients.den
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+    Review [[specs/wormhole-clients]] at fe54c86fb1331e067dc7db9ddb70f522751ff212 independently. User wants KISS, reuse the working local harness. One desktop sees 20 instances, clients may overlap, mobile mirrors desktop clients. Keep design as is. No edits, implementation, spawning or external actions.
+    ## Scope
+    Read-only in /Users/feral/mydev/bboxy450-term via git show origin/main and KB. Compare [[specs/wormhole]], [[specs/nodes]], [[specs/mobile]], actual GUI/remote boundaries. Check the phone mirror interpretation separately from the unchanged draft.
+    ## Acceptance
+    Give a concise verdict, rank real gaps with file:line evidence, say what can be omitted, and give one scenario that would disprove the design. Report via KB and task_report only. No source changes.
+    ## Verify
+    `git show origin/main:.bboxy/specs/wormhole-clients.den`
+
+    ## Report from seat:01MANAG40G32G7M375HNQW35WC
+
+    [[Keep]] the client-side graph: each client holds direct connections, no mesh or shared database. [[At risk]] the reuse claim. Ranked gaps: (1) no process owns a connection, the 'local harness' is per seat and the link has no list or attach-to-owner frame (remote-supervisor-link.md:28-29,61-64,99); (2) the existing link ends in a daemon with no swarm or KB, the real instance is `node` behind gui.sock (node.rs:57, ICD:95); (3) 'writer exclusion' does not exist, input and resize are keyed by process generation only (logic.rs:1503-1512,1784-1793; supervisor-logic.den:35-36 is about ring cursors); (4) per-action grants are unbuilt, seat-keys is linked by nothing and gui.sock admission is PID ancestry (ctl_door.rs:7-14); (5) the landed phone door, the one real second-client boundary, is not mentioned (phone_door.rs:7-49); (6) specs/wormhole.den is not on origin/main and nodes §7 retires the crate this draft keeps; (7) no budget numbers. Omit: lanes and kit, seat-keys grants, terminal writer arbitration, export policy, cross-host search, both open decisions. Phone: reading B (phone is one more client with the desktop's host list, dialling each instance's own phone door) fits the draft; reading A (relay through the Mac) contradicts draft lines 29 and 47. **Do:** confirm B with the operator. Disproving scenario: native window, desktop and laptop on one PTY seat at one generation, two resizes and two typists. Read-only; no files changed, no commit.
+
+    ```json
+    {
+      "op_id": "01MANAP5YXD6V4KY2767G97K4V",
+      "commit": null,
+      "report": "[[reports/2026-12-24-claude-wormhole-critique.den]]",
+      "verify_result": {
+        "command": "git show origin/main:.bboxy/specs/wormhole-clients.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Concise verdict",
+            "reference": "reports/2026-12-24-claude-wormhole-critique.den#Verdict"
+          },
+          {
+            "criterion": "Gaps ranked with file:line evidence",
+            "reference": "reports/2026-12-24-claude-wormhole-critique.den#Gaps, ranked"
+          },
+          {
+            "criterion": "What can be omitted",
+            "reference": "reports/2026-12-24-claude-wormhole-critique.den#What can be omitted"
+          },
+          {
+            "criterion": "Phone mirror checked separately",
+            "reference": "reports/2026-12-24-claude-wormhole-critique.den#Phone mirror, checked separately"
+          },
+          {
+            "criterion": "One disproving scenario",
+            "reference": "reports/2026-12-24-claude-wormhole-critique.den#The scenario that would disprove the design"
+          },
+          {
+            "criterion": "No source changes",
+            "reference": "git status: no tracked file modified by this seat; commits: []"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MANAG40G32G7M375HNQW35WC\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MANARK92JQ5KZ8771SB50WYF\"}"
+    created = json"\"2026-12-25T00:44:26.792Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MANAFZSMNH5FPYG889Q3T5F4\""
+    number = json"1794292861629018"
+    report = json"{\"commit\":null,\"op_id\":\"01MANAP5YXD6V4KY2767G97K4V\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-24-claude-wormhole-critique.den]]\",\"reported_by\":\"seat:01MANAG40G32G7M375HNQW35WC\",\"summary\":\"[[Keep]] the client-side graph: each client holds direct connections, no mesh or shared database. [[At risk]] the reuse claim. Ranked gaps: (1) no process owns a connection, the 'local harness' is per seat and the link has no list or attach-to-owner frame (remote-supervisor-link.md:28-29,61-64,99); (2) the existing link ends in a daemon with no swarm or KB, the real instance is `node` behind gui.sock (node.rs:57, ICD:95); (3) 'writer exclusion' does not exist, input and resize are keyed by process generation only (logic.rs:1503-1512,1784-1793; supervisor-logic.den:35-36 is about ring cursors); (4) per-action grants are unbuilt, seat-keys is linked by nothing and gui.sock admission is PID ancestry (ctl_door.rs:7-14); (5) the landed phone door, the one real second-client boundary, is not mentioned (phone_door.rs:7-49); (6) specs/wormhole.den is not on origin/main and nodes §7 retires the crate this draft keeps; (7) no budget numbers. Omit: lanes and kit, seat-keys grants, terminal writer arbitration, export policy, cross-host search, both open decisions. Phone: reading B (phone is one more client with the desktop's host list, dialling each instance's own phone door) fits the draft; reading A (relay through the Mac) contradicts draft lines 29 and 47. **Do:** confirm B with the operator. Disproving scenario: native window, desktop and laptop on one PTY seat at one generation, two resizes and two typists. Read-only; no files changed, no commit.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T00:49:09.159Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show origin/main:.bboxy/specs/wormhole-clients.den\",\"evidence\":[{\"criterion\":\"Concise verdict\",\"reference\":\"reports/2026-12-24-claude-wormhole-critique.den#Verdict\"},{\"criterion\":\"Gaps ranked with file:line evidence\",\"reference\":\"reports/2026-12-24-claude-wormhole-critique.den#Gaps, ranked\"},{\"criterion\":\"What can be omitted\",\"reference\":\"reports/2026-12-24-claude-wormhole-critique.den#What can be omitted\"},{\"criterion\":\"Phone mirror checked separately\",\"reference\":\"reports/2026-12-24-claude-wormhole-critique.den#Phone mirror, checked separately\"},{\"criterion\":\"One disproving scenario\",\"reference\":\"reports/2026-12-24-claude-wormhole-critique.den#The scenario that would disprove the design\"},{\"criterion\":\"No source changes\",\"reference\":\"git status: no tracked file modified by this seat; commits: []\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c74297a6b2a9b43c0815e0db66c74a700a4077a8c70c2e1e794b335c16142792\",\"frontmatter_digest\":\"sha256:dbbcbf2f1e87b05a9c939da6ecfaf2fe3c5af747416b0ee76625de21b9a27917\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"cuWIj9sTrmmFHNnam1oLMzQC7oN5Jjpaih+a3f33A0kddfr+/ECxwK4C1334Rs7ThZCEmVrSSHKv+fXN4BZPBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10266\",\"event\":{\"id\":\"01MANARM50QP38K57T6KP1C0R8\",\"sequence\":10266,\"hash\":\"63c276f52a983caf7b8049a530529d1cace29ee53f6beaf2e0176cd5bc388dcd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

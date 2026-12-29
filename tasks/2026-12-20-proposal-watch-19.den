@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-proposal-watch-19`
+
+task ProposalWatch19 {
+  title "Evaluate Singularity proposal UID 19"
+  verify $ python_execute: verify UID 19 against review history and current source
+  brief """
+    ## Outcome
+    Review UID 19 against prior proposals and current work.
+    ## Acceptance
+    Read only, deduplicate, record evidence and decision, link bounded follow-up if adopted. Preserve recurrence.
+    ## Verify
+    python_execute: verify UID 19 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Reviewed through UID 19. Discard batch-weighted decode estimates for now
+
+    ```json
+    {
+      "op_id": "01MAAZ8QRGY8P7WRP5T1385950",
+      "commit": null,
+      "report": "[[reports/2026-12-20-proposal-watch-19.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 19 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed through UID 19. Discard batch-weighted decode estimates for now",
+            "reference": "reports/2026-12-20-proposal-watch-19.den — Singularity inbox 19–1. Read complete UID 19 and matched UID 18 to [[reports/2026-12-20-proposal-watch-18]]. Unlike UID 15's per-stream delay, this asks whether batch-size mix changes which decoder wins.\n\nDiscard the est"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAAZ8TGWB83CMRBTK1Z3TEMK\"}"
+    created = json"\"2026-12-21T00:15:21.015Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAAZ7V5ZWYGRAFRBFWNAWZKD\""
+    number = json"1794292861628510"
+    report = json"{\"commit\":null,\"op_id\":\"01MAAZ8QRGY8P7WRP5T1385950\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-proposal-watch-19.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Reviewed through UID 19. Discard batch-weighted decode estimates for now\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T00:15:53.543Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 19 against review history and current source\",\"evidence\":[{\"criterion\":\"Reviewed through UID 19. Discard batch-weighted decode estimates for now\",\"reference\":\"reports/2026-12-20-proposal-watch-19.den — Singularity inbox 19–1. Read complete UID 19 and matched UID 18 to [[reports/2026-12-20-proposal-watch-18]]. Unlike UID 15's per-stream delay, this asks whether batch-size mix changes which decoder wins.\\n\\nDiscard the est\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c2693f81608a9f87e74e71ca3b0aed45d3323889ef3e798efd35c14056aa77cb\",\"frontmatter_digest\":\"sha256:c565bf09bee8ed4717372c28efba8d7a2303ef86908961ce773fddab3083a668\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"PFIf+7OIYc06+AmEfz9xM7srY2SqtqLMDj718UtDyAcNsTQeK4scZggalDUNBY+WJhxBzB2HN1y/T20FBqBhDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7371\",\"event\":{\"id\":\"01MAAZ8V995WB79RZKTWNAXAFN\",\"sequence\":7371,\"hash\":\"737cc42fd2dd34b5d52008e372d42486ff1a57ee683393d52092ec32c74ee992\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

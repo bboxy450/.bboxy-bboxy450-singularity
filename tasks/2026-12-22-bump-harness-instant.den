@@ -1,0 +1,59 @@
+module tasks.`2026-12-22-bump-harness-instant`
+
+task BumpHarnessInstant {
+  title "make bump-harness is instantaneous"
+  verify $ make -n bump-harness
+  brief """
+    # make bump-harness is instantaneous
+
+    Outcome: `make bump-harness` moves the harness pin and lock and builds nothing.
+
+    Operator, 2026-12-22: "make bump harness should be instantenious".
+
+    Cause: since tasks/2026-11-25-dream-c1-gate-repair the recipe also rebuilt the Dream worker with the cache off to re-measure its approval tuple, on every bump.
+
+    ## Acceptance
+
+    - `make bump-harness` runs only `scripts/bump-harness.py`.
+    - The Dream worker build is its own target, `make stage-dream-worker`, with the same command as before.
+    - The bump prints that the tuple was not re-measured and which target does it.
+
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    make bump-harness now only moves the pin and lock; the Dream worker rebuild is its own target, make stage-dream-worker. Landed on main.
+
+    ```json
+    {
+      "op_id": "01MAG9FCQX6QTK9BXW7HY06QR2",
+      "commit": "8677fe3a24e5bbf17eb0f3e7c37bce1401da8010",
+      "report": "[[reports/2026-12-22-bump-harness-instant.den]]",
+      "verify_result": {
+        "command": "make -n bump-harness",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAG9FFF7Z1QTQYQMH2VCX9DR\"}"
+    created = json"\"2026-12-22T23:50:46.988Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG2M9JXC31BKCGQ86HR8480\""
+    number = json"1794292861628834"
+    report = json"{\"commit\":\"8677fe3a24e5bbf17eb0f3e7c37bce1401da8010\",\"op_id\":\"01MAG9FCQX6QTK9BXW7HY06QR2\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-bump-harness-instant.den]]\",\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"make bump-harness now only moves the pin and lock; the Dream worker rebuild is its own target, make stage-dream-worker. Landed on main.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T01:50:29.526Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"make -n bump-harness\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5638d06bd905687c147b7a1e1983babbcbdcbe76eb634095f56cf771e66b368a\",\"frontmatter_digest\":\"sha256:b8b14d03e1ee8b77c71c373cc6d2bc555cab6043104cb75dcaf97fcb698fd155\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"qOFBMyh1WHHaJxjeKX6u6Fo0V03LWlQfx/FU/EwakSYyaHMVvZWpHQFSMAmACl+O/0KMsVHIzj9FR1N2D2vcCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9228\",\"event\":{\"id\":\"01MAG9FG8MBT8BACJGFGYCK24X\",\"sequence\":9228,\"hash\":\"36df5d8fcbfe98c432cb8e3f17cd1362a4eeff9d00e358c37e6c2ffa23b73a79\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

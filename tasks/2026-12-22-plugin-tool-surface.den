@@ -1,0 +1,68 @@
+module tasks.`2026-12-22-plugin-tool-surface`
+
+task PluginToolSurface {
+  title "One surface for plugin-provided tools"
+  verify $ cargo nextest run --locked -p bboxy450-term-plugin-sdk
+  brief """
+    # One surface for plugin-provided functions: a Python object
+
+    Outcome: each WASM plugin becomes one object in `python_execute` whose methods are the functions the module registers; `sql` is an optional method by convention.
+
+    Operator, 2026-12-22: "i would do object in python execute with methods and optional object.sql method - that would be a convention, MCP call is too much pollution, we already register too many MCP tools, so each wasm object becomes an object in python runtime that has methods, in wasm we can register methods and sql becomes universal convention, some objects can implement if they need to, another dont have to".
+
+    ## Ruling (operator; supersedes Rook's first reading)
+
+    - The surface is the Python object. A plugin registers methods in its WASM module; the host builds the object from them.
+    - No MCP tool is registered per plugin method. The existing `plugin_tool_<provider>_<name>` MCP registrations are retired once the object carries them.
+    - `object.sql(query, ...)` is a convention, not a second registry: an object implements it when it has something to query, and others leave it out.
+
+    ## Virtual SQL (operator, 2026-12-22)
+
+    "its not sql table, its virtual SQL, so whatever wasm module does with sql is up to it - we have sql that searches logs - that can be wasm module".
+
+    - `object.sql(query, ...)` hands the query text to the module. The module decides what it means: parse it, forward it to its own store, translate it to an API call. The host imposes no schema, no tables and no engine.
+    - The host owns only the convention: text in, rows out, and an error the caller can read.
+    - Proof case: today's built-in `sql(...)` over the event log, bus, messages and KB records becomes one such object, so the host keeps no special SQL path.
+
+    Acceptance, added:
+    - The built-in log search is reachable as an object's `sql` method with the same results as `sql(...)` today.
+
+    ## Call form (operator, 2026-12-22: "maybe sql(object, query) and object.method?")
+
+    - Actions: `object.method(...)`.
+    - Questions: `sql(object, query)`. One verb for every queryable thing, the same way `len(x)` works in Python. A module opts in by registering its query handler; `sql(object, ...)` on a module without one raises a plain error naming the object.
+    - `sql(query)` with no object keeps today's meaning (the event log, bus, messages and KB records), so nothing existing breaks. That store is the default object.
+    - One form only: there is no `object.sql(...)` alias. Where the text above says `object.sql`, read `sql(object, ...)`.
+
+    ## Settled form (2026-12-22, after reading the code)
+
+    - `plugins.<name>.<method>(...)` for everything; `plugins.<name>.sql(query, *params)` where the plugin registers a method named `sql`. This replaces the `sql(object, query)` form above: a method named `sql` appears on the object with no host code, so the convention costs nothing.
+    - The Python proxy refuses a tool that is not in the MCP catalogue, so one entry carries every plugin call: `plugin_call {plugin, method, arguments}`. Per-plugin entries leave `tools/list`; `orient` lists the objects under `plugins`.
+    - Moving the built-in `sql(...)` log search into a module is a follow-up, not part of this change.
+
+    ## Acceptance
+
+    - A trusted WASM plugin appears in `python_execute` as a named object; its registered methods are callable and discoverable (`dir`, `help`, `tools.search`).
+    - Installing a plugin adds zero entries to the MCP tool catalogue.
+    - An object with `sql` answers a query and returns rows; an object without it has no `sql` attribute.
+    - Grants apply per method, the same as today's plugin tool calls.
+    - The plugin doctor checks registered methods and, when present, `sql`.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-22T23:09:30.883Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG08QK4DHSZ58MQ7VFKV0MN\""
+    number = json"1794292861628833"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T23:17:01.577Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:da34728ccf8b9420cd68d7f7c56bbb59ef0098cce148aa17904a924d7c67d432\",\"frontmatter_digest\":\"sha256:5cf6250558020bf6e1654b5174a0e1d2a4b793c72df2b430c54d1b84f83f92f8\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"j0Zb1KuukX0Fcc/myi5kTTUrSzKJNAN3MUcSPzFdLQbRkUcxNHp/eJjzvurYUSGOtdfCWHJxZU6R55t9F6XWDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9190\",\"event\":{\"id\":\"01MAG0PG3W18VWQ64H6Z0NQG6P\",\"sequence\":9190,\"hash\":\"b2751293c1e845be2fb7f6626da9367c703327e8a627adb7e05f207771636c9b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

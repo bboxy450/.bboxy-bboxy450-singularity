@@ -1,0 +1,59 @@
+module interfaces.`plugin-wasm`
+
+interface PluginWasm {
+  title "ICD: host ↔ WASM plugin"
+  status Baselined
+  body """
+    # ICD: host ↔ WASM plugin
+
+    | | |
+    |---|---|
+    | Side A | the plugin host (`bbt-mux` `plugins/`), the WASM plugin runtime (`crates/bboxy450-term-wasm`) and the cartridge runner (`plugins/wasm`) |
+    | Side B | a plugin delivered as one `.wasm` file: a contract plugin built for `wasm32-wasip1`, or an event cartridge on the `bboxy450-wasm` port ABI |
+    | The agreement | [[plugin-host]] holds everything a native plugin and the host agree on; this record adds only what differs for WASM |
+    | What crosses | the same plugin protocol on stdio (contract plugin); JSON messages on one port, `event` (cartridge) |
+    | Verified by | `crates/bboxy450-term-wasm/tests/wasi.rs`, `plugins/wasm/src/lib.rs` and `src/main.rs` tests, `bbt-mux` `plugins::wasm_tests`, `make check-gitkb-wasm` |
+    | Open | the harness keeps its own copy of the port host (`bboxy450-harness` `src/plugin.rs`) until `bboxy450-wasm` is published: the harness takes singularity crates only from crates.io. The memory cap and the compiled-code directory are per user, not per plugin |
+
+    ## Contract plugins
+
+    | Aspect | Agreement |
+    |---|---|
+    | Discovery | `bboxy450-term-<contract>-<name>.wasm` is found beside native plugins; the name without `.wasm` is the plugin's name. The trusted digest is the `.wasm` file's |
+    | Start | a pinned copy that begins with `\0asm` is started as `bboxy450-term-wasm run --native <plugins>/native [--dir <project>] <copy>`. The runtime ships beside the app; `BBOXY_WASM_RUNTIME` names another. With no runtime the plugin is refused `plugin_spawn_failed`, never run as a program |
+    | Native code | the module runs as machine code. At trust the host runs `bboxy450-term-wasm compile <copy> <plugins>/native` once; each start maps `<sha256>.cwasm`. A start that finds none compiles it once. Code nothing has started for 30 days is removed at the next compile |
+    | Files | the working directory (the plugin's data directory), `TMPDIR`, the project of the root the host binds (`--dir`; a root named `.bboxy` or `.kb` opens its parent), and read-only the directory of each program in `bboxy:run`. Nothing else opens |
+    | Memory | linear memory is capped at 2 GiB |
+    | Network | none |
+    | Processes | one import beyond WASI, `bboxy.call`, carrying `process.run`. It starts only the programs the module names in its custom section `bboxy:run` (SDK `may_run!`), with exactly the given environment, an output cap and the call's remaining time |
+    | Threads and deadlines | one thread: a cancellation cannot interrupt a call. A call that overruns its deadline ends the process: a data-source client is shut down on any error, and a shared connection is marked closed by its first overrun, so the next use starts a new process |
+    | Unchanged | contracts, shape, skills, host API, hooks, trace spans, trust, the conformance check, budgets and the Plugins page are the native ones |
+
+    ## Event cartridges
+
+    | Aspect | Agreement |
+    |---|---|
+    | Host | one `event_sink` plugin, `bboxy450-term-event_sink-wasm`, runs every `.wasm` in `cartridges/` of its data directory. The directory is read at each event |
+    | In | `{"event":"bus","subject":…,"envelope":…}`, then for each call it made `{"event":"result","method":…,"id":…,"result":…}` or `…"error":…` |
+    | Out | `{"call": METHOD, "params": {…}, "id": …}`; anything else is ignored |
+    | Bound | at most four rounds of answers for one event; a call made in the last round is dropped and logged |
+    | Authority | two grants, both required. The operator's grant to the runner bounds every cartridge. `NAME.grant` beside `NAME.wasm` holds `{"sha256", "calls"}`: the cartridge may call only those methods, and only while the file has that digest. With no grant, or one for other bytes, it runs and each call is answered `not_granted` |
+    | Methods | `events.publish`, `messages.send`, `records.search`, `records.fetch` |
+    | Seat tools | `plugin_tool_wasm_cartridge_add {path, name?, calls?}` and `…_cartridge_remove {name}` for Oracle seats, `…_cartridge_list` for every seat. Add writes the file and its grant together |
+    | Failure | a cartridge that traps, runs past its call limit or does not load is set aside until its file changes; the others still answer |
+    | Deduplication | by envelope id, over the last 4,096 deliveries |
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-22T22:48:37.318Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFZ2BQH90BK68EBMQ8KX1FW\""
+    links = json"[{\"rel\":\"index\",\"to\":\"[[interfaces]]\"},{\"rel\":\"extends\",\"to\":\"[[plugin-host]]\"}]"
+    number = json"1794292861628830"
+    updated = json"\"2026-12-22T22:48:37.318Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:bbe227628595e868b50d69c061f94b0804cd37c95457ea59b9c417ffbde64b72\",\"frontmatter_digest\":\"sha256:a7a65680f41b0d1702d5d847c4dc4f5ddcda816cdf42c2a992952eaa93b95988\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"AH92C4V8e6sFd8tPW8O9e4gEX6a0kk+72RYDOxiTURjtgVN3c3Rkadg6deP7XQ4r+G7QnQOsmO7LyiOUpZqvCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9170\",\"event\":{\"id\":\"01MAFZ2FYF2WECHEVRD5QY6W6A\",\"sequence\":9170,\"hash\":\"a73c5949f56321625fe62caf25277cf9096ba922eeff49783739d8485797c45f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

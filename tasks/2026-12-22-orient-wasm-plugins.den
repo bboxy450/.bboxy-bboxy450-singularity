@@ -1,0 +1,52 @@
+module tasks.`2026-12-22-orient-wasm-plugins`
+
+task OrientWasmPlugins {
+  title "Orient on the WASM plugin infrastructure"
+  verify $ test -f plugins/wasm/README.md
+  brief """
+    ## Outcome
+    This seat has read the WASM plugin runtime (plugins/wasm, bbt-plugin-sdk os/runtime, mux plugin loading, the harness side) and reports how it fits together, from source.
+
+    ## Acceptance
+    - A summary with file references of the runner, the contract, how a plugin is built and loaded, and what is not yet covered.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Read the WASM plugin infrastructure from source: the cartridge runner (plugins/wasm lib.rs, main.rs), the wasm32-wasip1 contract-plugin runtime (wasi.rs), the SDK os shims and may_run!, the mux launch/discovery path, and the harness turn-end plugins (src/plugin.rs, imsorrydave). Summary given to the operator in the seat reply; no code changed.
+
+    ```json
+    {
+      "op_id": "01MAFXBMJHZ876JDWPJY7EKSBB",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test -f plugins/wasm/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAFXBPCNQ399K38FNWSX1TWG\"}"
+    created = json"\"2026-12-22T22:18:26.308Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFXB6WNA9WH45KS14FTJ1DD\""
+    number = json"1794292861628825"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFXBMJHZ876JDWPJY7EKSBB\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Read the WASM plugin infrastructure from source: the cartridge runner (plugins/wasm lib.rs, main.rs), the wasm32-wasip1 contract-plugin runtime (wasi.rs), the SDK os shims and may_run!, the mux launch/discovery path, and the harness turn-end plugins (src/plugin.rs, imsorrydave). Summary given to the operator in the seat reply; no code changed.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T22:18:42.755Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f plugins/wasm/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2fa4de9d2f257a488f6be7b78cdbe660e0c7d700558d7e89398a1915d8acef88\",\"frontmatter_digest\":\"sha256:82fec3376066ea7065b090aa77ba38bbc4b9eef204aeaa561751940d87813880\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"03DL/x+CSvw7w82boO6CQpMyW8mAFpNhVg4UU+J5QMvvnEIq6U5y8huS9DUaDnZpq8M0EoYwPotrd7/clkGoAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9146\",\"event\":{\"id\":\"01MAFXBQ9SPNHK1Z7M1M4F9B8M\",\"sequence\":9146,\"hash\":\"9eeb0aa442c8b2201ce1fa968a54a9aaf01439686717f467173d7b15cf979eb4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

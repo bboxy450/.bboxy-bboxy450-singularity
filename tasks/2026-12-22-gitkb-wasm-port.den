@@ -1,0 +1,54 @@
+module tasks.`2026-12-22-gitkb-wasm-port`
+
+task GitkbWasmPort {
+  title "Port the GitKB plugin onto the WASM plugin system; carry over what the process plugin system did well"
+  verify $ cd /Users/feral/mydev/term-acp-plugins && source scripts/cache-env.sh && cargo nextest run -p bboxy450-term-event_sink-wasm
+  brief """
+    Outcome: the GitKB plugin runs as a WASM cartridge in the cartridge runner, and the runner has the worthwhile parts of the process plugin system (the one GitKB was built on).
+
+    Acceptance:
+    - A written comparison: what the process plugin system gives (contracts, trust, budgets, outcomes, host API, doctor) and which parts the cartridge system now has.
+    - GitKB cartridge builds to wasm32 and answers the same contract calls as the process plugin, under a test.
+    - Report names what was removed.
+
+    Asked: operator 2026-12-22.
+
+
+    ## Report from seat:01MADQ5Z4V3BCE1D7DY02GJHBS
+
+    GitKB now builds as one wasm32-wasip1 file and runs in a new WASI plugin runtime with the same protocol, shape, doctor result and backend calls as native; OS access goes through SDK shims; the mux discovers and launches .wasm plugins. Real GitKB conformance not run (not installed here).
+
+    ```json
+    {
+      "op_id": "01MAFN70S0T21KC5XKGMP3T7EF",
+      "commit": "9ff75334ba84d38e20ffbd95f5883b8438e6c6c1",
+      "report": "[[reports/2026-12-22-gitkb-wasm-port.den]]",
+      "verify_result": {
+        "command": "cd /Users/feral/mydev/term-acp-plugins && source scripts/cache-env.sh && cargo nextest run -p bboxy450-term-event_sink-wasm",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xTVhxPYXPKsGto7jwIW/gebtDn4SzvPru4EV098wX3k=\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\"}"
+    closed = json"{\"by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"op_id\":\"01MAFN73F9YT92VFY9Y9GYN4J2\"}"
+    created = json"\"2026-12-22T19:00:15.950Z\""
+    created_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    delegated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    id = json"\"01MAFJ0B55BYHKEQDXQZT30KDJ\""
+    number = json"1794292861628802"
+    report = json"{\"commit\":\"9ff75334ba84d38e20ffbd95f5883b8438e6c6c1\",\"op_id\":\"01MAFN70S0T21KC5XKGMP3T7EF\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-gitkb-wasm-port.den]]\",\"reported_by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"summary\":\"GitKB now builds as one wasm32-wasip1 file and runs in a new WASI plugin runtime with the same protocol, shape, doctor result and backend calls as native; OS access goes through SDK shims; the mux discovers and launches .wasm plugins. Real GitKB conformance not run (not installed here).\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T19:56:23.574Z\""
+    updated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    verify_result = json"{\"command\":\"cd /Users/feral/mydev/term-acp-plugins && source scripts/cache-env.sh && cargo nextest run -p bboxy450-term-event_sink-wasm\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7c279b29a3b60a40ee02b1642c67151e08e337e78834eab7596e1cc22908ff57\",\"frontmatter_digest\":\"sha256:1180d01be7f6ab8ce0f4d9748034c4cd1f4155a440ed3ebee7dd8a2e1db24172\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"sig\":\"v4xKosfCnmhB3iqsSlvt2CGnj29xU++OW22f83iRrUjkMVbhp8Kw5L0VliGeqfVtPv/XoWHJffbfJ6l9mnYdBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9037\",\"event\":{\"id\":\"01MAFN747T9AXGFNHAG7NZTVE8\",\"sequence\":9037,\"hash\":\"80b9ba91a9a493752e2a3f3619e64d933e4432e27bbd625152e6458d763da047\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

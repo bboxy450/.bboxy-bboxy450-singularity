@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-shell-05`
+
+task Shell05 {
+  title "Turtle play • genuine couch co-op chaos"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — genuine couch co-op chaos. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-05.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSYZ4S9M4Z2YA93YPRCV9B
+
+    [[Brainstorm]] Tuck: four couch turtles carry blocks on their shells, stack into towers whose order is the sentence, and topple each other. Wildest moment: a belly-slide knocks a tower into the tide as bell, moon, Sam's mailbox; everyone tucks, and a hatchling trots to Sam's mailbox at moonrise. Move → prompt → app: landing order → "Each night at moonrise, if the doorbell rang today, tell Sam" → a persistent agent doing that. One signal: a unanimous tuck builds, any head left out vetoes, and flipping the hatchling rejects the reading and keeps a shard. Rival: the joy is the shoving, the blocks are a three-slot menu and the model fills gaps unseen. Falsifier: cardboard shells, a human tide, one planted misreading per round; kill if friends tuck on the plant or stop playing once blocks build nothing. Crossed reports: futures-11 (curse tablet), brain-software (surprise is not authorization), play-12 (nothing knows the answer), plus my futures-05; also read play-10, futures-03, futures-08, velvet-glitch, play-worlds, open-futures and research/velvet-crossread.md, each only to its first 1,100 to 2,500 characters. No files edited.
+
+    ```json
+    {
+      "op_id": "01MAK92WWNEWK4VZ625ZYXPAWH",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-05.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "f6ab8084425075082972caeb915842e555e3a308"
+          },
+          {
+            "criterion": "crossed at least two other seats' reports",
+            "reference": "reports/2026-12-23-futures-11.den, reports/2026-12-23-play-12.den, reports/2026-12-23-brain-software.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYZ4S9M4Z2YA93YPRCV9B\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9N9AFBMCTGJX5KP8QPJS0\"}"
+    created = json"\"2026-12-24T05:40:21.842Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK913NZMP1PTSH23W7RB7Y2\""
+    number = json"1794292861628954"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK92WWNEWK4VZ625ZYXPAWH\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-shell-05.den]]\",\"reported_by\":\"seat:01MAJSYZ4S9M4Z2YA93YPRCV9B\",\"summary\":\"[[Brainstorm]] Tuck: four couch turtles carry blocks on their shells, stack into towers whose order is the sentence, and topple each other. Wildest moment: a belly-slide knocks a tower into the tide as bell, moon, Sam's mailbox; everyone tucks, and a hatchling trots to Sam's mailbox at moonrise. Move → prompt → app: landing order → \\\"Each night at moonrise, if the doorbell rang today, tell Sam\\\" → a persistent agent doing that. One signal: a unanimous tuck builds, any head left out vetoes, and flipping the hatchling rejects the reading and keeps a shard. Rival: the joy is the shoving, the blocks are a three-slot menu and the model fills gaps unseen. Falsifier: cardboard shells, a human tide, one planted misreading per round; kill if friends tuck on the plant or stop playing once blocks build nothing. Crossed reports: futures-11 (curse tablet), brain-software (surprise is not authorization), play-12 (nothing knows the answer), plus my futures-05; also read play-10, futures-03, futures-08, velvet-glitch, play-worlds, open-futures and research/velvet-crossread.md, each only to its first 1,100 to 2,500 characters. No files edited.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:23.112Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"f6ab8084425075082972caeb915842e555e3a308\"},{\"criterion\":\"crossed at least two other seats' reports\",\"reference\":\"reports/2026-12-23-futures-11.den, reports/2026-12-23-play-12.den, reports/2026-12-23-brain-software.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:186a8e44b5d0c4b1ca215dfa4e6a734d16493ecfeac4857bfb77d001992ec8ac\",\"frontmatter_digest\":\"sha256:5e9eaf3ad18edd33286df53b11d1b67a3f206309d13f65940857ef72f7034a3d\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"+zw9dUh0iVmGPRvFQDMk7iWyW5Q5ZFOdd/jtrxGo+BF40l/2dLmTWCbxMgHhtesoN4VVJfaNOoeHNe3J0RSIAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9985\",\"event\":{\"id\":\"01MAK9NA30N3KFRTAR1NSQNZ4B\",\"sequence\":9985,\"hash\":\"20f598cb7e13e49098ca579967ea51800bd08c4c9f59029294f4d04b4019f31b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

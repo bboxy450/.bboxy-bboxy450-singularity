@@ -1,0 +1,25 @@
+module tasks.`2026-12-29-shared-den-repo`
+
+task SharedDenRepo {
+  title "Share an independent .bboxy repository across code checkouts"
+  verify $ python3 scripts/test-shared-den.py
+  brief """
+    Support separate public or private Git storage for Den shared by multiple code repos. Preserve existing local roots. Verify with two isolated checkouts, independent Git state and no live migration. Signed direct push. Update prompts and instructions with the separate Git workflow and exact task commit commands.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4av7PPjbLTkB20ZK6xe5U5ca6+5xGXvHCnU3I5gU82E=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    created = json"\"2026-12-29T18:16:00.167Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB1G8AJJA5Y3M1DNK1QJ4XTA\""
+    number = json"1794292861629259"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T18:16:31.188Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    provenance = json"{\"digest\":\"sha256:0b42d1910337fa4d50cdb1587fa14e1fbe0c6009e77a271508cbaab0b2610ddf\",\"frontmatter_digest\":\"sha256:8b946ebfe8b24651472e1cc6a558afcec74f7119a4183f3ecba7563c229c98f2\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"B5CjeaHkBTlWkyXRw9Y1jV258MhYRCXxRE8hjyvD9NYBmsCIy1aoc4+c2MwiopUp4gO7bZUMRCgn8vDo+mMmAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11602\",\"event\":{\"id\":\"01MB1G99AW5VTZHW61CJ3PAP05\",\"sequence\":11602,\"hash\":\"a245992129e2532865c700668ae272c8daca924b01a278209dfa338ba21b7689\"}}"
+  }
+}

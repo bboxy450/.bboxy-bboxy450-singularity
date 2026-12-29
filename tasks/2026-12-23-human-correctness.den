@@ -1,0 +1,53 @@
+module tasks.`2026-12-23-human-correctness`
+
+task HumanCorrectness {
+  title "Human play as software correctness evidence"
+  verify $ git diff --check -- .bboxy/specs/human-correctness.den .bboxy/research/human-correctness*
+  brief """
+    Outcome — Research low-effort human play as evidence for LLM software correctness in a 10+ harness conflict-of-thought round. Deliver a linked KB spec and research graph only.
+    Acceptance — Independent claims, competing tests, sources, game designs, economics, limitations and traceable graph. No product build.
+    Verify — git diff --check -- .bboxy/specs/human-correctness.den .bboxy/research/human-correctness* and read back the graph.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    [[specs/human-correctness]] connects eight research records, 24 reports, twelve cross-checks and two experiments. Visible labels cap the synthetic predictor at 8 of 12, an extra bit separates all 12.
+
+    ```json
+    {
+      "op_id": "01MAJTPBBV2TKHQZY2VF5PXVYG",
+      "commit": "01193c6e5158291e546af61b7da964302ab856fa",
+      "report": "[[reports/2026-12-23-human-correctness.den]]",
+      "verify_result": {
+        "command": "git diff --check -- .bboxy/specs/human-correctness.den .bboxy/research/human-correctness*",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Linked KB research",
+            "reference": "reports/2026-12-23-human-correctness.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTPE28DCG1AYVMMZSJBDWH\"}"
+    created = json"\"2026-12-24T01:15:38.367Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSWCRHHBX9S660SHEVX2GY\""
+    number = json"1794292861628871"
+    report = json"{\"commit\":\"01193c6e5158291e546af61b7da964302ab856fa\",\"op_id\":\"01MAJTPBBV2TKHQZY2VF5PXVYG\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-human-correctness.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"[[specs/human-correctness]] connects eight research records, 24 reports, twelve cross-checks and two experiments. Visible labels cap the synthetic predictor at 8 of 12, an extra bit separates all 12.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:29:52.266Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git diff --check -- .bboxy/specs/human-correctness.den .bboxy/research/human-correctness*\",\"evidence\":[{\"criterion\":\"Linked KB research\",\"reference\":\"reports/2026-12-23-human-correctness.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a40f117a04b553319b2876a782039882a5b43159deca954030896b876d53563b\",\"frontmatter_digest\":\"sha256:cee39692b73327f30e75163f29f5b69efb9fe0cfc76c86b796b04081d2222b78\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"/DvwGocGuzs4kyEO+nNU8ltMEsPbiLX55O4CO//5/ede0b+lzuzKXK1+GntqejwfOrNmxWE/Xzc0vSesEAhzDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9758\",\"event\":{\"id\":\"01MAJTPEZXW0DQK20586Y46GE1\",\"sequence\":9758,\"hash\":\"b3d737f5f3b953bdd838fbfabcf3e168c2db9ff89f40b24e8bc8ad6e38732bbd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

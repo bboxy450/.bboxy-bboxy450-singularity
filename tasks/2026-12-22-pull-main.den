@@ -1,0 +1,53 @@
+module tasks.`2026-12-22-pull-main`
+
+task PullMain {
+  title "Pull main into the shared checkout"
+  verify $ test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+  brief """
+    ## Outcome
+    The shared checkout's main is at origin/main, with local uncommitted work preserved.
+
+    ## Acceptance
+    - HEAD equals origin/main.
+    - No local modification or untracked record is lost.
+
+    Asked: operator 2026-12-22
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Fast-forwarded the shared checkout 64 commits to origin/main 1b746d5d2 and moved the harness submodule to the pinned cc0d0f21b. Three task records whose local copy was newer than the committed one were kept; nothing local was lost.
+
+    ```json
+    {
+      "op_id": "01MAFXB3FCNJNDPBTBD430ZYP3",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test \"$(git rev-parse HEAD)\" = \"$(git rev-parse origin/main)\"",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ePIooRQf0YhLLWfrXifJUoiOMXIvrk5239Ibd9bo15k=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAFXB5G3XYGSBB96NQ0C1H8S\"}"
+    created = json"\"2026-12-22T22:17:39.307Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAFX9RVBN1A7F0R9D526X6H4\""
+    number = json"1794292861628823"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFXB3FCNJNDPBTBD430ZYP3\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Fast-forwarded the shared checkout 64 commits to origin/main 1b746d5d2 and moved the harness submodule to the pinned cc0d0f21b. Three task records whose local copy was newer than the committed one were kept; nothing local was lost.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T22:18:25.311Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test \\\"$(git rev-parse HEAD)\\\" = \\\"$(git rev-parse origin/main)\\\"\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:df7c77ee08147954c9263dc360ace95a90655abef401589e54665e1a112e96dd\",\"frontmatter_digest\":\"sha256:409fec4230111f68ea27f9b4399b74553b42b2dd55a77185c75d8e51ac331d5a\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"bLC1KQf6LxJJoJ3mw+Rlif7ctgSOvXVLoA65tHbG6QZaY+XcHA2o16GmexXtzja9Nw2hAwSPAs0TOwmuQIg5AQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9136\",\"event\":{\"id\":\"01MAFXB68HWABG97J71PX22NXK\",\"sequence\":9136,\"hash\":\"507622c756ac22ef6443c4e0ea835ffae2401de1f9008529dde97aa3bf747b3f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

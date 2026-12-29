@@ -1,0 +1,49 @@
+module tasks.`2026-12-26-disk-cleanup-before-release`
+
+task DiskCleanupBeforeRelease {
+  title "Free disk space before the 0.3.19 release"
+  verify $ test $(df -g /System/Volumes/Data | tail -1 | awk '{print $4}') -ge 30
+  brief """
+    ROLE: SOLO
+    Operator, 2026-12-26: "cleanup disk space".
+    Outcome: at least 30 GiB free, by removing idle build directories and trimming caches. Nothing with open files, no other project's simulators or volumes.
+
+
+    ## Report from seat:01MASVSV22MYRN5HFXHD412X3F
+
+    Free space went from 12 to 37 GiB: removed four idle build directories (two task checkouts, the shared checkout target, the gate-slot tree), none with open files. Simulators and the kache cache left alone.
+
+    ```json
+    {
+      "op_id": "01MATWQ7FR8KBKCZY6J8ARVTYG",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test $(df -g /System/Volumes/Data | tail -1 | awk '{print $4}') -ge 30",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"/e0WjYVNVPMBnMETBtNeSeOCB80cHmTmY+2t5SCnmRk=\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\"}"
+    closed = json"{\"by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"op_id\":\"01MATWQ9JKYQYATS0RF8TYB6BK\"}"
+    created = json"\"2026-12-27T04:38:36.844Z\""
+    created_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    delegated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    id = json"\"01MATWP6EK79P5XXFF301R9A5N\""
+    number = json"1794292861629171"
+    report = json"{\"commit\":null,\"op_id\":\"01MATWQ7FR8KBKCZY6J8ARVTYG\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"summary\":\"Free space went from 12 to 37 GiB: removed four idle build directories (two task checkouts, the shared checkout target, the gate-slot tree), none with open files. Simulators and the kache cache left alone.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T04:39:13.045Z\""
+    updated_by = json"\"seat:01MASVSV22MYRN5HFXHD412X3F\""
+    verify_result = json"{\"command\":\"test $(df -g /System/Volumes/Data | tail -1 | awk '{print $4}') -ge 30\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ee9a5ad7c593d04644c194d6646c50517c49221dc5822931fb8fe35adf58a4bc\",\"frontmatter_digest\":\"sha256:188dc14d1605dc30e9694ba67112a8395756b2013f7648209353deaf21c1522b\",\"signer\":\"seat:01MASVSV22MYRN5HFXHD412X3F\",\"sig\":\"YjtflFVprUw+di/dTVF8pxEf4msih8cI/0qD8gvzyj8rcWbuPhSkohlrhyQN0PRpKWg+jm2JeLioXrjqLmgWBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11064\",\"event\":{\"id\":\"01MATWQAH54ET83NQ95V023Z65\",\"sequence\":11064,\"hash\":\"484acb99dadfd9f07ad33c1037e2f2751ccee5f82b1db63e88ea0e16b88f89d4\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

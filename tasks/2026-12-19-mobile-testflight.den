@@ -1,0 +1,53 @@
+module tasks.`2026-12-19-mobile-testflight`
+
+task MobileTestflight {
+  title "Cut a new mobile app build and push it to TestFlight"
+  verify $ true
+  brief """
+    ## Outcome
+    A new build of the mobile app from current main is uploaded to TestFlight.
+
+    ## Acceptance
+    The upload command exits 0 and App Store Connect accepts the build; version and build number reported.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Mobile 0.3.16 uploaded to TestFlight: mobile fcda23c (signed, on main) pins term 2951d9572; make testflight exit 0, 'Upload succeeded', EXPORT SUCCEEDED. Apple processing and tester delivery not observed.
+
+    ```json
+    {
+      "op_id": "01MA8CN99J6RYHY410C2YHSGK1",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"7\",\"public_key\":\"RcRj2xcaqNNSCV0ypPUQFOXHGF7h6u6D+f5DWVFvXpE=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA8CNAXE2ZQ1DDBJK627BEZC\"}"
+    created = json"\"2026-12-19T23:59:18.333Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA8BXR1KANQESNE5QT9N2MQX\""
+    number = json"1794292861628449"
+    report = json"{\"commit\":null,\"op_id\":\"01MA8CN99J6RYHY410C2YHSGK1\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Mobile 0.3.16 uploaded to TestFlight: mobile fcda23c (signed, on main) pins term 2951d9572; make testflight exit 0, 'Upload succeeded', EXPORT SUCCEEDED. Apple processing and tester delivery not observed.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T00:12:11.675Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:73e83e4e6fc84a7d5072fe578e5a4a92a965ad01d2d0edacc84d041f0fc52503\",\"frontmatter_digest\":\"sha256:ff0584391a39e61c3e9c82ce99053ab77f44c259c9b6806d0404593b71519428\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"Sw+uwy7ACgmU/LwuLRegi/Be8T0PcjAEcE1U1uW/ce4eey0FsE8uocHoHH8EzaPiV5Y+pk5kHSdoKb0tb4pQAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7000\",\"event\":{\"id\":\"01MA8CNBMBBKY51Y2PYPSW8QDD\",\"sequence\":7000,\"hash\":\"068386ff841ec82f851bb091feab635bc3a5b316d02b10e40e5c1d37f828ed39\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

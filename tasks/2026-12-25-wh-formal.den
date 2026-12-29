@@ -1,0 +1,82 @@
+module tasks.`2026-12-25-wh-formal`
+
+task WhFormal {
+  title "Wormhole formal — Implement formal models and broken controls for all stateful rules in the contract"
+  verify $ make test-formal
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement formal models and broken controls for all stateful rules in the contract. Own verification/ and model-only files, no Makefile or product changes. Coordinate implementation witness names with me. Include bounded liveness and negative witnesses.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-formal. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `make test-formal`
+
+    ## Report from seat:01MAQ8YVVEA2CPXP03GYSVXV47
+
+    All 48 Wormhole native graphs match retained TLC graphs across 3,618 states and 13,526 edges. Logs show 8 positive cases, 39 safety violations and 1 liveness violation. make test-formal exited 2 before the boot control fix. The corrected run lost its exit receipt to execution_storage. Integration needs a fresh gate. Removed the assumption that reboot always returns a fully current snapshot and reclaimed idle build outputs.
+
+    ```json
+    {
+      "op_id": "01MAQBMTFPREGRG6SVA9ZHBD55",
+      "commit": "a48034fa41774858a47e18a7b9dc2e481f65c03c",
+      "report": "[[reports/2026-12-25-wh-formal.den]]",
+      "verify_result": {
+        "command": "make test-formal",
+        "exit_code": 2,
+        "evidence": [
+          {
+            "criterion": "First run exit. Corrected run exit unavailable. All 48 graph comparisons matched.",
+            "reference": "reports/2026-12-25-wh-formal.den"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MAHYNBT9CPD4HGQF7ZHPDCBD
+
+    Verified Wormhole models in the signed landing gate
+
+    ```json
+    {
+      "op_id": "01MARGN8VAK19EGXAXAM69R4TQ",
+      "commit": "46c8e8e6c3c931314ff3abc72213ba8e7bd4e738",
+      "report": "[[reports/2026-12-25-wh-formal-integrated.den]]",
+      "verify_result": {
+        "command": "make test-formal",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Verified Wormhole models in the signed landing gate",
+            "reference": "make test-formal exited 0 in full normal CI on 46c8e8e6c3c931314ff3abc72213ba8e7bd4e738. Previous partial run exited 2. verification/wormhole_model.rs and corpus controls are included in 1128 models over 48 crates and 344 contracts. Native/TLC parity held. Formal hash 45c5625880e57b779945e3a1d0cf267cc7a434b868c7936b406eb42752e6927b. Source checked "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MARGNDQ399MD0YWHF6SVPXQX\"}"
+    created = json"\"2026-12-25T18:56:05.300Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ8YVEA01R6SG0VEVKPA4QB\""
+    number = json"1794292861629043"
+    report = json"{\"commit\":\"46c8e8e6c3c931314ff3abc72213ba8e7bd4e738\",\"op_id\":\"01MARGN8VAK19EGXAXAM69R4TQ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-25-wh-formal-integrated.den]]\",\"reported_by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"summary\":\"Verified Wormhole models in the signed landing gate\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-26T06:30:00.146Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"make test-formal\",\"evidence\":[{\"criterion\":\"Verified Wormhole models in the signed landing gate\",\"reference\":\"make test-formal exited 0 in full normal CI on 46c8e8e6c3c931314ff3abc72213ba8e7bd4e738. Previous partial run exited 2. verification/wormhole_model.rs and corpus controls are included in 1128 models over 48 crates and 344 contracts. Native/TLC parity held. Formal hash 45c5625880e57b779945e3a1d0cf267cc7a434b868c7936b406eb42752e6927b. Source checked \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:302cd0f883ca472e20c1cfea7dc61ffdefa684afeb4fdc6a18a50085a8186da9\",\"frontmatter_digest\":\"sha256:ae5bdad4eae25c304bbb838c2b7e5b551866b15a07db2d344580ad7045a6fb48\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"tiLmwwPsESCKrU9JdiM1jIswduMUrx5rhXqsWy8AAHY7231bOghosuN7oc34p7ehZEaZAPjnT1bZ4z4GTiotCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10802\",\"event\":{\"id\":\"01MARGNF474Z06GSYZ082WY4YT\",\"sequence\":10802,\"hash\":\"73ce9718b48b0338003093d42d7100155a36f761c038ba10a01eec2c6384adee\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

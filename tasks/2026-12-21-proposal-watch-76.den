@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-76`
+
+task ProposalWatch76 {
+  title "Review Singularity proposal UID 76"
+  verify $ python_execute: verify UID 76 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 76 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 76 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep time and tokens separate and decline a new trial latency report
+
+    ```json
+    {
+      "op_id": "01MAE13WN2Z9FPNNSXEFNWY7V5",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-76.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 76 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep time and tokens separate and decline a new trial latency report",
+            "reference": "reports/2026-12-21-proposal-watch-76.den — Reviewed singularity UID 76 through matching UID 75. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-75.den]]. Extends UID 75's output thresholds with completion and first-"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAE13ZD9GB8Y7XXKSJ515QN0\"}"
+    created = json"\"2026-12-22T04:45:18.330Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAE12VVWNENN7KDZT73ATKG1\""
+    number = json"1794292861628712"
+    report = json"{\"commit\":null,\"op_id\":\"01MAE13WN2Z9FPNNSXEFNWY7V5\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-76.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep time and tokens separate and decline a new trial latency report\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T04:45:55.146Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 76 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep time and tokens separate and decline a new trial latency report\",\"reference\":\"reports/2026-12-21-proposal-watch-76.den — Reviewed singularity UID 76 through matching UID 75. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-75.den]]. Extends UID 75's output thresholds with completion and first-\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:adc2ecb7b12aacce207d93dad9388268a0ef0875ad83c983e3de94c9af9ecf0b\",\"frontmatter_digest\":\"sha256:b2e9bb307c74df71c7741ef5c6b808d7034e88c65d8c95a7a395a20bedbe5324\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"5d+ahZvaYeWVEWREPt0Xfz+qPSn0jO6wDT4Q7S9IpU6Yh85/cMzieH+pzzjsHHMnDngI77I+Cr6U32fgOALaDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8489\",\"event\":{\"id\":\"01MAE1405WA9F0BJDXC7PY89EC\",\"sequence\":8489,\"hash\":\"870217e4b15c7126a22dc741cf35c524573bdd35292030174fc7e486057f7938\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

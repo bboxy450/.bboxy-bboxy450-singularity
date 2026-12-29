@@ -1,0 +1,29 @@
+module tasks.`2026-12-21-gateway-tied-timestamps`
+
+task GatewayTiedTimestamps {
+  title "Check newest-first gateway replay across equal timestamps"
+  verify $ cargo nextest run --lib -E "test(gateway::window_tests)"
+  paths "crates/bboxy450-harness/src/gateway/mod.rs"
+  brief """
+    ## Outcome
+    Extend the harness gateway window_tests using existing paged and whole-log helpers for a single session and epoch. Test-only scope. See [[reports/2026-12-21-proposal-watch-72.den]].
+    ## Acceptance
+    Keep unique increasing sequence numbers. Give two adjacent distinct items identical wall times and force a page boundary between them. Assert multiple pages actually load newest first. For each valid event prefix compare reconstructed order, items, cursor and transcript with whole replay of that prefix. Include a later update that masks an intermediate difference. Show that a fixture-only stable timestamp sort on reversed pages fails the ordering assertion. Preserve the original increasing-time cases. No cross-stream ordering or runtime changes.
+    ## Verify
+    Run cargo nextest run --lib -E "test(gateway::window_tests)" in the harness checkout and confirm the new test ran.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T02:46:01.935Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MADT8F3S1DM2ZJ5G4TSY9MYG\""
+    number = json"1794292861628703"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T02:46:01.935Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:fdb8a80959893237a92351c215542ddee7ab73dd529209fed422a669ad3b6946\",\"frontmatter_digest\":\"sha256:e54cc1e3d295f922619f86535149d1470d35452ce04daa20d52fece7d4f93cbc\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"Br0o2XP2rf2WChK/D0Ilqh2wLNZa7xxihQwIYtW+yj++fIQjyhmczmbU+JJVH/oIfFsXXVxzIf3FyO+k2b14Dw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8425\",\"event\":{\"id\":\"01MADT8FHYCVKCGSSKJJEGWWQN\",\"sequence\":8425,\"hash\":\"2c7e7b23fcf339f9191a1c76b73595375f2539c73bcb00c462d1d6f3c5f36958\"}}"
+  }
+}

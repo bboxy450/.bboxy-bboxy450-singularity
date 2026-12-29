@@ -1,0 +1,56 @@
+module tasks.`2026-12-25-wh-creative-round`
+
+task WhCreativeRound {
+  title "Expand Claude user simulations and adversarial review"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ## Outcome
+    More Claude-based bboxy harnesses for creative tests in [[tasks/2026-12-25-wormhole-ship]].
+    ## Acceptance
+    Independent ideas and concrete tests feed the implementation.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den` and inspect findings.
+
+    ## Report from seat:01MAHYNBT9CPD4HGQF7ZHPDCBD
+
+    Claude simulations exposed launch, pairing and receipt mismatches
+
+    ```json
+    {
+      "op_id": "01MAQ9R6R9G516JAJE8B1DT8QE",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-creative-round.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Claude simulations exposed launch, pairing and receipt mismatches",
+            "reference": "## Evidence\ngit show 11c931884:.bboxy/specs/wormhole-ready.den exited 0. §5 requires overlapping clients, actual node identities, and status after dropped replies. Reviewed [[tasks/2026-12-25-wh-fleet]], [[tasks/2026-12-25-wh-daily]] and [[tasks/2026-12-25-wh-chaos]] against the integration branch.\n## Changes\nscripts/wormhole_fly.py now starts each"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQ9R9XGW5DRPB72JHG65646\"}"
+    created = json"\"2026-12-25T19:02:30.226Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9AK9CFM562YM38B2H4PRN\""
+    number = json"1794292861629070"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9R6R9G516JAJE8B1DT8QE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-25-wh-creative-round.den]]\",\"reported_by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"summary\":\"Claude simulations exposed launch, pairing and receipt mismatches\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T19:09:59.799Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Claude simulations exposed launch, pairing and receipt mismatches\",\"reference\":\"## Evidence\\ngit show 11c931884:.bboxy/specs/wormhole-ready.den exited 0. §5 requires overlapping clients, actual node identities, and status after dropped replies. Reviewed [[tasks/2026-12-25-wh-fleet]], [[tasks/2026-12-25-wh-daily]] and [[tasks/2026-12-25-wh-chaos]] against the integration branch.\\n## Changes\\nscripts/wormhole_fly.py now starts each\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:26758e01543d443e16b749f2ac5312078c13a43b5a950972846c96ad8f9e49e1\",\"frontmatter_digest\":\"sha256:e56a14693636f7ad6a5a49ea299f669cb81301e26b0f6606859aadff946d409f\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"tQJ5KDtclXmh0DUUaKGqgE7kefuHYcprzeIdW6jKF4+iPi3KXVxoFryQhNx37Vj97bsdAOGs6bgWY8waT2gQAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10611\",\"event\":{\"id\":\"01MAQ9RAR06PC76VH93JEDBZPN\",\"sequence\":10611,\"hash\":\"b65e8574ae01be90a6284b0c192077b153c9b761caf58d05d4b75ec42fc56da2\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,54 @@
+module tasks.`2026-12-19-release-0-3-15`
+
+task Release0315 {
+  title "Release Singularity 0.3.15: completion wakes keep attention"
+  verify $ gh release view singularity-v0.3.15 --repo bboxy450/releases
+  brief """
+    ## Outcome
+    Singularity 0.3.15 released with the wake/result ledger fix (term f5f2d6327, harness cf2f6c7); installed through brew and restarted with seats kept.
+
+    ## Acceptance
+    - Notarized release, signed tag, GitHub release, cask and site on 0.3.15.
+    - After upgrade and restart, the completion wake of a finished python_execute run carries the seat-attention block (wake tests 1, 2 and 5 rerun).
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    0.3.15 released (notarized, signed tag, GitHub release, cask, site), installed via brew and restarted. Live retests 2, 5 and 1: every completion wake of a finished python run carried the seat-attention block; all three were silent on 0.3.14.
+
+    ```json
+    {
+      "op_id": "01MA7STT3TC0CTGKHK6XBP7FSD",
+      "commit": "7e8f59e55f39e5612c42bdf0b7f3f8c6cc72de0e",
+      "report": "[[reports/2026-12-19-release-0-3-15.den]]",
+      "verify_result": {
+        "command": "gh release view singularity-v0.3.15 --repo bboxy450/releases",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"6\",\"public_key\":\"5QpQuOuXqRVRIuYpslUJK3Z2wIi6QpJeVDvcHpW6TAQ=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA7STWGD7JM6HE94TN50KFC8\"}"
+    created = json"\"2026-12-19T17:58:37.959Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA7Q9AN6SAXD5T7468GDR2PH\""
+    number = json"1794292861628430"
+    report = json"{\"commit\":\"7e8f59e55f39e5612c42bdf0b7f3f8c6cc72de0e\",\"op_id\":\"01MA7STT3TC0CTGKHK6XBP7FSD\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-release-0-3-15.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"0.3.15 released (notarized, signed tag, GitHub release, cask, site), installed via brew and restarted. Live retests 2, 5 and 1: every completion wake of a finished python run carried the seat-attention block; all three were silent on 0.3.14.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T18:43:10.650Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"gh release view singularity-v0.3.15 --repo bboxy450/releases\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b4753f9859066644aafbaa6f699de4cb6e4264bf4eaaaf4efdfdeadd86ef7a0d\",\"frontmatter_digest\":\"sha256:6b5a9af5d2d945205eb1a8783e96672f63be0d0a74ad26642a95525b1d021075\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"AGEtXwdzTCBY2TYaipDiN9/pTmuGuZdwhsNU7SZ01jzFSj9vVtiIcVLwBBatstub+94BYA/HN22U+Qvo4ZDKCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6904\",\"event\":{\"id\":\"01MA7STX9EJW92PZRNGXB5XC1Q\",\"sequence\":6904,\"hash\":\"90ffddb3092552a227ee6713b3ff802021f0f69386de408851b92f9e995128bc\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

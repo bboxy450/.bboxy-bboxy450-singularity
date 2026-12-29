@@ -1,0 +1,70 @@
+module tasks.`2026-12-23-shell-12`
+
+task Shell12 {
+  title "Turtle play • a rival to the whole prompt metaphor"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: ARCHITECT. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — a rival to the whole prompt metaphor. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-12.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZSAD5HGK0KXR7B1MES9V
+
+    **Rival: don't write a prompt. Build a place, then let something live there.**
+
+    **Moment.** Friends smuggle cake past Mo's house. A goose keeps grabbing it. Someone shoves a snoring turtle into Mo's doorway; the goose bonks, honks, and wears the cake. Everyone wants another go.
+
+    **One signal.** Blow the whistle and the goose hatches into an app. No whistle, just a game.
+
+    **Move → prompt → app.** Turtle blocks Mo's door until the party bell → "You are the goose. Carry gifts. Live here." → a persistent courier collects birthday messages and delivers them at the bell. If Mo asks early, it honks. The turtle never becomes a sentence: before the bell, the goose has no route to Mo.
+
+    **Wrong goose.** Did the turtle mean "keep it secret" or "let Mo sleep"? Two ghost geese act out both. Yank one's tail; it bursts into feathers.
+
+    **Falsifier.** On paper, tempt a prose-ruled goose and a walled goose to leak early. Equal leaks: delete the place idea. Separately, with no app mentioned, no rematch requests: delete the game.
+
+    **Crossed.** [[reports/2026-12-23-futures-01]] deletes prose translation; [[reports/2026-12-23-futures-04]] keeps both readings. [[reports/2026-12-23-play-06]]: sound rules can rest on false premises. Walls too. [Cherny](https://borischerny.com/ai/2026/12/21/software-singularity.html): building outruns planning.
+
+    Untested.
+
+
+    ```json
+    {
+      "op_id": "01MAK94T9W8T5NQTXFF2V7Y6ET",
+      "commit": "f6ab8084425075082972caeb915842e555e3a308",
+      "report": "[[reports/2026-12-23-shell-12.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source context",
+            "reference": "git rev-parse HEAD: f6ab8084425075082972caeb915842e555e3a308, exit 0"
+          },
+          {
+            "criterion": "Crossed reports",
+            "reference": "reports/2026-12-23-futures-01, futures-04, play-06"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZSAD5HGK0KXR7B1MES9V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9P35858S4C0J02SK86SJY\"}"
+    created = json"\"2026-12-24T05:40:41.058Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK91P9R0D1TQ8S0KGTETT6M\""
+    number = json"1794292861628961"
+    report = json"{\"commit\":\"f6ab8084425075082972caeb915842e555e3a308\",\"op_id\":\"01MAK94T9W8T5NQTXFF2V7Y6ET\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-23-shell-12.den]]\",\"reported_by\":\"seat:01MAJSZSAD5HGK0KXR7B1MES9V\",\"summary\":\"**Rival: don't write a prompt. Build a place, then let something live there.**\\n\\n**Moment.** Friends smuggle cake past Mo's house. A goose keeps grabbing it. Someone shoves a snoring turtle into Mo's doorway; the goose bonks, honks, and wears the cake. Everyone wants another go.\\n\\n**One signal.** Blow the whistle and the goose hatches into an app. No whistle, just a game.\\n\\n**Move → prompt → app.** Turtle blocks Mo's door until the party bell → \\\"You are the goose. Carry gifts. Live here.\\\" → a persistent courier collects birthday messages and delivers them at the bell. If Mo asks early, it honks. The turtle never becomes a sentence: before the bell, the goose has no route to Mo.\\n\\n**Wrong goose.** Did the turtle mean \\\"keep it secret\\\" or \\\"let Mo sleep\\\"? Two ghost geese act out both. Yank one's tail; it bursts into feathers.\\n\\n**Falsifier.** On paper, tempt a prose-ruled goose and a walled goose to leak early. Equal leaks: delete the place idea. Separately, with no app mentioned, no rematch requests: delete the game.\\n\\n**Crossed.** [[reports/2026-12-23-futures-01]] deletes prose translation; [[reports/2026-12-23-futures-04]] keeps both readings. [[reports/2026-12-23-play-06]]: sound rules can rest on false premises. Walls too. [Cherny](https://borischerny.com/ai/2026/12/21/software-singularity.html): building outruns planning.\\n\\nUntested.\\n\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:49.826Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source context\",\"reference\":\"git rev-parse HEAD: f6ab8084425075082972caeb915842e555e3a308, exit 0\"},{\"criterion\":\"Crossed reports\",\"reference\":\"reports/2026-12-23-futures-01, futures-04, play-06\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1a81383b19509c8e54c720d1ffa8ddf6f934594f98fdc089fb743db433dc8111\",\"frontmatter_digest\":\"sha256:c21a36ee59043a95dad1042eb9dc35c48b5120359c12ccccefd4d6ad00ba40a8\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"yX5T3POoDYHtQS5oNn6/bjCoF0by5oh1G9vHoUjAkAljB/XeXsFPgPfEH2u7Fv2PDMkx2FXmYMwS/LuNuH0UAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10013\",\"event\":{\"id\":\"01MAK9P45HHQZ7MC9S1RTQYYST\",\"sequence\":10013,\"hash\":\"f4d76db78d1fccf19b4b883903017a87e66d682c300d8cc8f2e6b4d10f77f30f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

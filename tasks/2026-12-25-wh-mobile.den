@@ -1,0 +1,85 @@
+module tasks.`2026-12-25-wh-mobile`
+
+task WhMobile {
+  title "Wormhole mobile — Implement actual mobile mirror v1 in mobile repo"
+  verify $ git diff --check HEAD^ HEAD
+  brief """
+    ROLE: EXECUTOR
+    ## Outcome
+    Implement actual mobile mirror v1 in mobile repo. Own mobile src/ and tests under crates/bboxy450-term-mobile only. Coordinate wire immediately directly with Sage Dawn via bboxy message thread. Node-aware paging, host identity, stale/reconnect and explicit selection, outbound follow only, answer, maintain local behavior. Existing pairing pins, no redirected writes. Include tests and signed commit only.
+    Shared boundary v1. JSON lines one request to one reply, compact UTF8 <=64KiB incl newline. Local desktop endpoint <run>/wormhole/hosts/<machine>.sock private per link. bbt_mux::wormhole::call(run:&std::path::Path, machine:&str, request:serde_json::Value)->Result<serde_json::Value,String> synchronous for background callers (I implement). Request {method, id:ULID, node:<verified key string, optional for summary>, seat:ULID,generation:u64,swarm:ULID,item:ULID,op_id:ULID,cursor:string,revision:ULID,...} omit unused. Success object direct, failure {error:string}. Methods summary => {node,epoch,cursor,next:string|null,seats:[{id,generation,name,swarm,swarm_name,role,harness,rich,activity,title,detail,tasks}],swarms:[{id,name,cwd}]}; questions => {node,questions:[existing InboxQuestion JSON],next}; follow => {node,seat,generation,lines:[string],cursor,reset:bool}; answer {reply:existing JSON,op_id} => {op_id,result}; status {op_id}; take/release {revision} => {revision}; input {revision,bytes:[u8],op_id}; resize {revision,cols,rows,op_id}. Follow returns revision too. Scoped forwarding via mirror endpoint run/wormhole/phones/<machine>.sock, same schema plus slot:string, slot_epoch:string and required swarm. Per machine named by existing Settings id, safe basename. All remote methods require explicit node except initial summary. Paths for additional features owned by parent. No large builds, use targeted checks and coordinate changes with me.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper25-mobile. Own only the specified paths. Make signed commits on your private branch, no push, no make land, no dependency change without coordination. I integrate. Keep changes minimal and compatible. Report exact SHA for cherry-pick. Use targeted checks. Disk scarce: no whole workspace builds, only your focused checks. No other seats.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git diff --check HEAD^ HEAD`
+
+    ## Report from seat:01MAQ90TWFK38YB5K0B9JJKRKP
+
+    Mobile mirror v1 passed 26 focused tests and git diff --check HEAD^ HEAD exited 0. Pinned admission, explicit host selection, bounded pages, read-only follow and original-node status queries replace duplicate admission, reconnect write replay and optimistic answer confirmation. Signed mobile commit 394a8a838a60098cb32c3f392eeeef5d086245bd is ready to cherry-pick. Headless checks excluded device builds and four rendering/composer cases.
+
+    ```json
+    {
+      "op_id": "01MAQ9T154FR3P6Y2QY8WW5YCF",
+      "commit": "394a8a838a60098cb32c3f392eeeef5d086245bd",
+      "report": "[[reports/2026-12-25-wh-mobile.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Scoped signed commit, exact verification and targeted mirror checks",
+            "reference": "[[reports/2026-12-25-wh-mobile]]"
+          }
+        ]
+      }
+    }
+    ```
+
+    ## Amendment
+    Vendor now initialized per git submodule status. Run canonical make test including UI and formal in your worktree, use isolated local fixture for ios-smoke if disk allows, no publishing, no operator interaction. Fix any failures within mobile tree including required model and broken control for connection state. Save exact output paths and exit codes for me.
+
+    ## Report from seat:01MAQ90TWFK38YB5K0B9JJKRKP
+
+    Mobile mirror passed make test (41 passed, one generated-kit skip), isolated make ios-smoke, and git diff --check HEAD^ HEAD, each exit 0. Yarn and TLC agreed on 24 graphs including the replay failure. Signed follow-up 245dca1cd1fd933b6582d0cb961a0f0d93c9c3da adds bounded error detail and heartbeat status checks at 2–30 seconds, removing reconnect-only recovery. Reclaimed 4.4 GiB of idle build intermediates. Logs and receipts are under file:///Users/feral/mydev/vesper25-mobile/target/ in the linked report.
+
+    ```json
+    {
+      "op_id": "01MAQA8427VRQQA5KZX2P1TDEG",
+      "commit": "245dca1cd1fd933b6582d0cb961a0f0d93c9c3da",
+      "report": "[[reports/2026-12-25-wh-mobile-verification.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Amended mobile gate, UI, isolated smoke, formal model and negative control, heartbeat retry",
+            "reference": "[[reports/2026-12-25-wh-mobile-verification]]"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ90TWFK38YB5K0B9JJKRKP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQA9DJHPYGF1Q2NV3SCKJ3R\"}"
+    created = json"\"2026-12-25T18:57:09.817Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ90SXTEV0HTNC49DFNCQBW\""
+    number = json"1794292861629048"
+    report = json"{\"commit\":\"245dca1cd1fd933b6582d0cb961a0f0d93c9c3da\",\"op_id\":\"01MAQA8427VRQQA5KZX2P1TDEG\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-25-wh-mobile-verification.den]]\",\"reported_by\":\"seat:01MAQ90TWFK38YB5K0B9JJKRKP\",\"summary\":\"Mobile mirror passed make test (41 passed, one generated-kit skip), isolated make ios-smoke, and git diff --check HEAD^ HEAD, each exit 0. Yarn and TLC agreed on 24 graphs including the replay failure. Signed follow-up 245dca1cd1fd933b6582d0cb961a0f0d93c9c3da adds bounded error detail and heartbeat status checks at 2–30 seconds, removing reconnect-only recovery. Reclaimed 4.4 GiB of idle build intermediates. Logs and receipts are under file:///Users/feral/mydev/vesper25-mobile/target/ in the linked report.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T19:19:20.917Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[{\"criterion\":\"Amended mobile gate, UI, isolated smoke, formal model and negative control, heartbeat retry\",\"reference\":\"[[reports/2026-12-25-wh-mobile-verification]]\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f624e95b3136fb4ddcb92f83602a0472e8001affc59355f1aba9c94758d456e2\",\"frontmatter_digest\":\"sha256:94b343300718f3936674bb56e71a636bcc2014756e968e6c4376c8d38e3a9553\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"31aqaXea8zR0w45/W0twYlQVTSC/v+xbGsYIYksqojvRkXtADSy0/surBiPVqBJDRxx3xI6wWSAwb3WWtq0JCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10676\",\"event\":{\"id\":\"01MAQA9EPFNJ7E4MDKA6Q892XM\",\"sequence\":10676,\"hash\":\"fc86e16bc6bb1036f541fa691c4e13064fdcf1633ab3487ffc59827b5db95155\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

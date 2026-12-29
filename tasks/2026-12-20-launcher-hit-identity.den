@@ -1,0 +1,30 @@
+module tasks.`2026-12-20-launcher-hit-identity`
+
+task LauncherHitIdentity {
+  title "Check launcher hit identity across width and row order"
+  verify $ cargo nextest run --locked -p bboxy450-term --bin bboxy450-singularity -E 'test(launcher_hit)'
+  paths "crates/bboxy450-term/src/scene.rs"
+  brief """
+    ## Outcome
+    Extend the existing retained launcher hit test with a headless launcher_hit regression. See [[reports/2026-12-20-proposal-watch-34.den]]. No new framework.
+    ## Acceptance
+    Keep a command ID fixed across wide and narrow layouts crossed with original and swapped visible rows. Confirm widths and target indices actually differ. Use the target's painted label bounds independently of row_at, hit its center and resolve through the existing controller without executing the action. Assert the same ID in each named case. A stale original position must fail on swapped rows. Preserve existing assertions.
+    Cover boundary ownership from [[reports/2026-12-21-proposal-watch-35.den]] using the existing half-open contains and row_at. For a two-by-two fixture of touching rectangles require exactly the right-hand ID at a vertical seam, the lower-right ID at the shared corner and no ID inside a one-unit gap. Check all matching rectangles as well as the selected ID so first-match lookup cannot mask overlap. No changes to runtime geometry or external scoring.
+    ## Verify
+    cargo nextest run --locked -p bboxy450-term --bin bboxy450-singularity -E 'test(launcher_hit)'
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-21T07:46:39.768Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABS2766XH4V586EDMGH7260\""
+    number = json"1794292861628553"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T08:16:11.597Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:36078c1171fcf2d46587c3f0c523acf74198b38303388516b059b5910d60a0ec\",\"frontmatter_digest\":\"sha256:1dbf236dd2672c1381fb56126fb7e06c7507721d74585100923e64156f7baed8\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"sBH13mGdlbkejkTxkqQz4VISkwSvhyz1d/DQQFbjI3n6kTFsSzml475QY73qFBA6hoos2e/Tr0bKsSNTWhcKDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7617\",\"event\":{\"id\":\"01MABTR9XJHSV95SPFAYNH5F9G\",\"sequence\":7617,\"hash\":\"9fc2fec7cef83a38d650e78e4b857fa338136419ef80a6d147fdad7dc53a9a01\"}}"
+  }
+}

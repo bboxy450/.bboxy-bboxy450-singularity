@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-40`
+
+task ProposalWatch40 {
+  title "Review Singularity proposal UID 40"
+  verify $ python_execute: verify UID 40 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 40 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 40 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep token counts and discard a separate serving benchmark importer
+
+    ```json
+    {
+      "op_id": "01MAC3B3WQT87XBB98P5DB5BPG",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-40.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 40 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep token counts and discard a separate serving benchmark importer",
+            "reference": "reports/2026-12-21-proposal-watch-40.den — Reviewed singularity UID 40 through matching UID 39. History from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-39.den]]. Repeats UID 15 on first-token timing and UID 39 on serving"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAC3B673TCKFD9DHZY1Q066Y\"}"
+    created = json"\"2026-12-21T10:45:18.460Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAC39ASSA4WQ9ZXFNVZECPTQ\""
+    number = json"1794292861628565"
+    report = json"{\"commit\":null,\"op_id\":\"01MAC3B3WQT87XBB98P5DB5BPG\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-40.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep token counts and discard a separate serving benchmark importer\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T10:46:19.793Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 40 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep token counts and discard a separate serving benchmark importer\",\"reference\":\"reports/2026-12-21-proposal-watch-40.den — Reviewed singularity UID 40 through matching UID 39. History from [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-39.den]]. Repeats UID 15 on first-token timing and UID 39 on serving\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:67ea9188665354b39338a7e3afd0670044f0643fb0a6296a816b10904e59efb5\",\"frontmatter_digest\":\"sha256:2bac9eb0e3887c38550d8b6a99db9b632c13c8580ed232427e07a9640c5acee0\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"wUiXf9rcYRTQVoED/Xzv+fnIY1iHaLwd2ijNFy0b32bys6GYOk+hUCJ39RnwUXX2W/372HYUQQSTCZKnPb97Ag==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7685\",\"event\":{\"id\":\"01MAC3B6ZNKMCY59JAYMHEWFEQ\",\"sequence\":7685,\"hash\":\"ea3851a60d7dd7a3dd005e4e209cad95dc9473561356cc24006718089e062748\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

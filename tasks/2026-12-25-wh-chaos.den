@@ -1,0 +1,63 @@
+module tasks.`2026-12-25-wh-chaos`
+
+task WhChaos {
+  title "Wormhole chaos — Conflict round 2"
+  verify $ git show 11c931884:.bboxy/specs/wormhole-ready.den
+  brief """
+    ROLE: CREATIVITY
+    ## Outcome
+    Conflict round 2. Which convincing green test could hide a broken connected fleet? Same evidence: specs/wormhole-ready, 9b99a07a, 4226f7b4 scripts. Invent a reproducible split-brain user simulation that an engineer would miss. Focus on stale A-B-A and dropped receipts.
+    ## Scope
+    Parent [[tasks/2026-12-25-wormhole-ship]]. Contract [[specs/wormhole-ready]], [[specs/wormhole-clients]]. Linux headless only. Worktree /Users/feral/mydev/vesper-wh-checks. Read-only. Inspect code, run cheap isolated checks, no repo edits, builds, deployments or other seats. Return claim, strongest observation, falsifier and actionable checks. Remain available for review. No external messages.
+    ## Acceptance
+    Ground result in actual files and executable evidence. No user interaction. No operator secrets. Use bboxy tools. Report in KB and task_report.
+    ## Verify
+    `git show 11c931884:.bboxy/specs/wormhole-ready.den`
+
+    ## Report from seat:01MAQ9B3W0EFPBD3AP64EMDQRY
+
+    Read-only divergence, grounded at 507f188c1 (the worktree advanced from 9b99a07ab mid-task). Claim: the PTY writer fence is sound; the broken fleet hides in the answer/receipt lane and the Fly fixture, because the spec's passing value is `unknown`. Strongest observation: the desktop's lost-receipt lookup strips `reply` (app_inbox/wormhole.rs:48-51) while the node refuses a status without the matching reply (wormhole/projection.rs:380), so the lookup returns `answer operation conflict` or `unknown`, never an outcome; a healthy node, a wiped receipt book and a wrong-node query all read `Outcome unknown` and pass a spec-shaped assert. Simulation: a phone answer slower than the bridge's 5 s wait drops the shared link, replaces the attachment, discards the receipt and clears the desktop's writer, with every A-B-A check still green. Also observed: the Fly fixture stages `identity` as a file and refuses a directory while the node only starts an endpoint for a directory (20 machines, 0 endpoints, test OK); a cloned identity is accepted and deduped to 1 host; `static ANSWERS`/`EPOCH` make in-process multi-node tests pass wrong-node lookups; one fast-clock client can poison the 1024-entry receipt floor. Falsifier and six actionable checks are in the report. Commands: verify exit 0; shipped fly test exit 0; probe.py exit 0; sim.py exit 0. No commit, worktree clean, nothing built.
+
+    ```json
+    {
+      "op_id": "01MAQ9MATG9WZZBH2F4TGMWV20",
+      "commit": null,
+      "report": "[[reports/2026-12-25-wh-chaos.den]]",
+      "verify_result": {
+        "command": "git show 11c931884:.bboxy/specs/wormhole-ready.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Grounded in actual files",
+            "reference": "reports/2026-12-25-wh-chaos.den: file:line citations at 507f188c1"
+          },
+          {
+            "criterion": "Executable evidence",
+            "reference": "probe.py and sim.py, both exit 0, outputs quoted in the report"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAQ9B3W0EFPBD3AP64EMDQRY\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"icC0k437WH/AFOtYeqi1Xt/eRrxqpVplx1q3S4LofTc=\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\"}"
+    closed = json"{\"by\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"op_id\":\"01MAQDEYTBVMARXZ3NG6C1XHVG\"}"
+    created = json"\"2026-12-25T19:02:45.763Z\""
+    created_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    delegated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    id = json"\"01MAQ9B2A9TZ4WX9HY4STQ8CR6\""
+    number = json"1794292861629072"
+    report = json"{\"commit\":null,\"op_id\":\"01MAQ9MATG9WZZBH2F4TGMWV20\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-25-wh-chaos.den]]\",\"reported_by\":\"seat:01MAQ9B3W0EFPBD3AP64EMDQRY\",\"summary\":\"Read-only divergence, grounded at 507f188c1 (the worktree advanced from 9b99a07ab mid-task). Claim: the PTY writer fence is sound; the broken fleet hides in the answer/receipt lane and the Fly fixture, because the spec's passing value is `unknown`. Strongest observation: the desktop's lost-receipt lookup strips `reply` (app_inbox/wormhole.rs:48-51) while the node refuses a status without the matching reply (wormhole/projection.rs:380), so the lookup returns `answer operation conflict` or `unknown`, never an outcome; a healthy node, a wiped receipt book and a wrong-node query all read `Outcome unknown` and pass a spec-shaped assert. Simulation: a phone answer slower than the bridge's 5 s wait drops the shared link, replaces the attachment, discards the receipt and clears the desktop's writer, with every A-B-A check still green. Also observed: the Fly fixture stages `identity` as a file and refuses a directory while the node only starts an endpoint for a directory (20 machines, 0 endpoints, test OK); a cloned identity is accepted and deduped to 1 host; `static ANSWERS`/`EPOCH` make in-process multi-node tests pass wrong-node lookups; one fast-clock client can poison the 1024-entry receipt floor. Falsifier and six actionable checks are in the report. Commands: verify exit 0; shipped fly test exit 0; probe.py exit 0; sim.py exit 0. No commit, worktree clean, nothing built.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-25T20:14:48.065Z\""
+    updated_by = json"\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\""
+    verify_result = json"{\"command\":\"git show 11c931884:.bboxy/specs/wormhole-ready.den\",\"evidence\":[{\"criterion\":\"Grounded in actual files\",\"reference\":\"reports/2026-12-25-wh-chaos.den: file:line citations at 507f188c1\"},{\"criterion\":\"Executable evidence\",\"reference\":\"probe.py and sim.py, both exit 0, outputs quoted in the report\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:13712fac5110f4cdce75d95790c530b62d7fde4052e64e2c7ac5ac85cb497953\",\"frontmatter_digest\":\"sha256:99134c6833637b012c05e747de8ed9cc5e33aa174d7034b42e7b9a2dd8dfe702\",\"signer\":\"seat:01MAHYNBT9CPD4HGQF7ZHPDCBD\",\"sig\":\"6zj0oRmIlOiDoriYaT8847ajHCapCBH7rQReaJ9+KZ9g5r6R6s56FOwOD1ymFU4Lxyel/UUKMD4yuBUuBRF3Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10722\",\"event\":{\"id\":\"01MAQDEZVHTF9461MRQCZE9WDX\",\"sequence\":10722,\"hash\":\"b253be95fa8f9201a26b758f8244a51afd5cd670911e6cd59aa674c285cd6f54\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

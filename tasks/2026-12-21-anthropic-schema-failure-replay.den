@@ -1,0 +1,28 @@
+module tasks.`2026-12-21-anthropic-schema-failure-replay`
+
+task AnthropicSchemaFailureReplay {
+  title "Verify failed Anthropic streams cannot dispatch earlier calls or enter history"
+  verify $ cargo nextest run --test anthropic_provider
+  brief """
+    ## Outcome
+    Add one offline regression using the existing harness Anthropic test driver. Origin [[reports/2026-12-21-proposal-watch-67.den]]. Limit changes to tests/anthropic_provider.rs and tests/fixtures/sse/anthropic/ in bboxy450-harness. No live provider, retries, publishing or runtime edits.
+    ## Acceptance
+    Replay a completed client tool followed by an incomplete second block and schema_enforcement_failed in message_delta. Require zero ready calls, zero fake client executions and no assistant content from the failed response in the next request. Reuse the parallel success fixture and require both calls exactly once in source order. Confirm the negative assertion catches premature dispatch. Report any runtime failure separately.
+    ## Verify
+    Run cargo nextest run --test anthropic_provider in the harness checkout with local fixtures and capture results.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T00:16:23.903Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MADHPFJ1Y9T2DQH85ZAF0DPZ\""
+    number = json"1794292861628689"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T00:16:23.903Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:fe0026dd9b974860310f26b81babbc0bbed3a0a8a2594b810695881c4696d344\",\"frontmatter_digest\":\"sha256:f2e36366600025119906db63511a1902b366768d381ec58ec7ed34b6eaa9e3b6\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"N8vnZ+JB2QJ/7x6OKwhWswuLGJTvnlWQfaRnZj9/CE6oR0G+1ze+se1TxWV9Lmk1eAbE7rtckInR1fGFWGI/CQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8347\",\"event\":{\"id\":\"01MADHPFYSCZB3RDK0X1AEEVGD\",\"sequence\":8347,\"hash\":\"88d0ae1e78127f2b3a4ad956f982c77e773eb5b75efdb181f43594305a4ff19c\"}}"
+  }
+}

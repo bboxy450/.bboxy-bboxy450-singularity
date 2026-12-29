@@ -1,0 +1,46 @@
+module tasks.`2026-12-23-play-01`
+
+task Play01 {
+  title "Executable witnesses and shrinking traces"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Conflict-of-thought stays active until operator stops swarm. Parent [[tasks/2026-12-23-human-correctness.den]]. Same question and starting evidence for all: Can a few seconds of voluntary, enjoyable play by nonengineers give falsifiable correctness evidence for LLM-written software beyond production replay, tests and static checks? Consider reCAPTCHA book transcription and our TLA+/Yarn stack. Decision: what, if anything, deserves a pilot? Your independent lens is Executable witnesses and shrinking traces. Do not read peers or share until collected. Return claim, strongest observation with primary reference or concrete trace, rival prediction, falsifier and one surprising design in <=350 words. Name what can be deleted. No implementation, no file edits, no spawning. Read-only /Users/feral/mydev/bboxy450-term. Allowed output only your machine-local reports/2026-12-23-play-01.den via knowledge_write and task_report. Verify git rev-parse HEAD for source context. Report promptly. Stay in CoT for objections.
+
+    ## Report from seat:01MAJSYD4KQZDBSAQ5QSH8EV5W
+
+    Pilot Cut the replay. A synthetic tab switch loses saved text while completion counts stay correct. Preserve the content mismatch during automated shrinking, remove voting and manual editing, and drop play unless it adds unique defects and beats automated review throughput. No code changed. git rev-parse HEAD exited 0 at 01eb7f762b150f14cd427f8a58d9c621db669f2c.
+
+    ```json
+    {
+      "op_id": "01MAJT0PYA7CQC5W6X93WC04BK",
+      "commit": null,
+      "report": "[[reports/2026-12-23-play-01.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSYD4KQZDBSAQ5QSH8EV5W\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTFPP5QD8JDG8BGXH9YHV6\"}"
+    created = json"\"2026-12-24T01:16:43.848Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJSYCAWSHCJHSJRJY6129X5\""
+    number = json"1794292861628873"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJT0PYA7CQC5W6X93WC04BK\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-23-play-01.den]]\",\"reported_by\":\"seat:01MAJSYD4KQZDBSAQ5QSH8EV5W\",\"summary\":\"Pilot Cut the replay. A synthetic tab switch loses saved text while completion counts stay correct. Preserve the content mismatch during automated shrinking, remove voting and manual editing, and drop play unless it adds unique defects and beats automated review throughput. No code changed. git rev-parse HEAD exited 0 at 01eb7f762b150f14cd427f8a58d9c621db669f2c.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:26:11.622Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b25575f258579cbf3843162f1be8aff1655ccfb1414ba146e70210ce9c91e19f\",\"frontmatter_digest\":\"sha256:434a28bf4e8d53cec1047e02ac719b9727a54ad2b22d3ead6ef1932708bf827a\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"pL5OnHhsFzIx2xqMDUh084TomG5iyWyzURw7wy0bRgldDxRKtNLWdVhfHALb8LJeuEeBnjquYngFO87IuhO9Dg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9635\",\"event\":{\"id\":\"01MAJTFQHFT78YZK1FSBKVT8JW\",\"sequence\":9635,\"hash\":\"2a95787380300f81cfcbfa70af2fc63a3868b476f1bbc953bc4ce5f49499d83b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

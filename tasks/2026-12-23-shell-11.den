@@ -1,0 +1,55 @@
+module tasks.`2026-12-23-shell-11`
+
+task Shell11 {
+  title "Turtle play • something alien and joyful from outside software"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Under [[tasks/2026-12-23-brain-crossread]] and [[tasks/2026-12-23-turtle-prompts]]. Continue CoT until operator stops swarm. Read [[research/velvet-crossread.md]] first for the complete shared catalogue. Use all prior project research in this pass. Earlier isolation instructions ended. Browse all listed task and report pairs, read the synthesis and your peers' material. No unrelated workspace data. Cross at least two other seats’ reports. If a record is inaccessible use the shared research digests, say exactly what you read. The supplied frame shows camera charts and a speckled visualization, no established human acuity. Neuralink has investigational cursor and speech control. US Blindsight trials are described as future. Cherny's essay https://borischerny.com/ai/2026/12/21/software-singularity.html asks what happens when building outruns planning. We have an original turtle game to imagine. The player came to PLAY and laugh with friends. Moving blocks composes an invisible prompt to build a real persistent agent app. No dashboard, no chatbot, no pretending just coloring a workflow makes it fun. What if one deliberate signal is enough? No neural mind-reading. Show your wildest moment, literal move → generated prompt → app behavior, rival interpretation, cheap falsifier. Keep joy independent of utility. No implementation, no product changes or publication. Lens — something alien and joyful from outside software. Your only output is a compact 200-word KB report at reports/2026-12-23-shell-11.den and task_report with citations to your crossed reports. Read-only /Users/feral/mydev/bboxy450-term. Verify git rev-parse HEAD. Do not spawn. No need to wait for other answers.
+
+    ## Report from seat:01MAJSZN7BT7DC74WZ9H0FXHEM
+
+    [[Brainstorm]] Turtle charades. Friends stack blocks on a turtle; before leaving it mimes what it understood and friends shout guesses; a knock on the shell commits and flipping it rejects. Example: rain, Grandma's window, bell becomes the hidden prompt 'each morning, if rain is forecast where Grandma lives, ring my bell', and the turtle returns next morning with an umbrella and rings. Rival reading (the bell makes rain) is exposed by the mime before anything is built. Crossed reports: brain-software (surprise is never authorization), futures-07 (guess before caption), play-05 (flip as TILT), futures-03 (flip as undo). Falsifier: paper run with a sealed prompt, ten stacks, two planted misreadings; kill if guesses match under seven or a planted misreading is knocked through. Read velvet-crossread plus nine linked records (turtle-prompts and brain-crossread tasks; brain-software, velvet-glitch, open-futures, play-worlds, futures-03, futures-07, futures-09, play-05 reports, first 1700 characters each). Nothing run, no files edited.
+
+    ```json
+    {
+      "op_id": "01MAK93DXJRHW0C356RJDD7Q18",
+      "commit": null,
+      "report": "[[reports/2026-12-23-shell-11.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "source context",
+            "reference": "git rev-parse HEAD -> f6ab8084425075082972caeb915842e555e3a308 (exit 0)"
+          },
+          {
+            "criterion": "crossed at least two other seats' reports",
+            "reference": "reports/2026-12-23-brain-software, futures-07, play-05, futures-03 cited in the report body"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJSZN7BT7DC74WZ9H0FXHEM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAK9NZ5TWNJJY24D8FPEHEQK\"}"
+    created = json"\"2026-12-24T05:40:38.832Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK91M8JN5KVZENSD49302V4\""
+    number = json"1794292861628960"
+    report = json"{\"commit\":null,\"op_id\":\"01MAK93DXJRHW0C356RJDD7Q18\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-23-shell-11.den]]\",\"reported_by\":\"seat:01MAJSZN7BT7DC74WZ9H0FXHEM\",\"summary\":\"[[Brainstorm]] Turtle charades. Friends stack blocks on a turtle; before leaving it mimes what it understood and friends shout guesses; a knock on the shell commits and flipping it rejects. Example: rain, Grandma's window, bell becomes the hidden prompt 'each morning, if rain is forecast where Grandma lives, ring my bell', and the turtle returns next morning with an umbrella and rings. Rival reading (the bell makes rain) is exposed by the mime before anything is built. Crossed reports: brain-software (surprise is never authorization), futures-07 (guess before caption), play-05 (flip as TILT), futures-03 (flip as undo). Falsifier: paper run with a sealed prompt, ten stacks, two planted misreadings; kill if guesses match under seven or a planted misreading is knocked through. Read velvet-crossread plus nine linked records (turtle-prompts and brain-crossread tasks; brain-software, velvet-glitch, open-futures, play-worlds, futures-03, futures-07, futures-09, play-05 reports, first 1700 characters each). Nothing run, no files edited.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T05:51:45.606Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"source context\",\"reference\":\"git rev-parse HEAD -> f6ab8084425075082972caeb915842e555e3a308 (exit 0)\"},{\"criterion\":\"crossed at least two other seats' reports\",\"reference\":\"reports/2026-12-23-brain-software, futures-07, play-05, futures-03 cited in the report body\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2356f03dcdb10c632104ac7fb7f8259c1071ad85e4e6463d7ca04ace4322543e\",\"frontmatter_digest\":\"sha256:d01d2af9cf00e9203053ec6b756ccc4e85b8e95e2efc7e8a92549189c917bc45\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"KVmVkI0eYgUoW3rHiv7TcRgoP/js1TtSyEAc27V9qMu+4pHdlOSj+mfbD6QMEPlhLDkt9xenXlWbS183v0+jDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10009\",\"event\":{\"id\":\"01MAK9P01RYMTG90JG9YJKS6CD\",\"sequence\":10009,\"hash\":\"e3983404b6c046fcb72a22eabcfb9eb1d637d973635ba20247e012a1a35b7ca9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

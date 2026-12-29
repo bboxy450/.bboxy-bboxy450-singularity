@@ -1,0 +1,30 @@
+module tasks.`2026-12-22-inbox-replay-order`
+
+task InboxReplayOrder {
+  title "Check first open question identity after GUI inbox replay"
+  verify $ cargo nextest run -p bboxy450-term-mux --test it -E 'test(gui_inbox)'
+  paths "crates/bbt-mux/tests/gui_endpoint.rs"
+  brief """
+    ## Outcome
+    Cover first question identity after replay in the existing unattended GUI endpoint suite. See [[reports/2026-12-22-proposal-watch-104.den]].
+    ## Acceptance
+    Reuse the scripted socket fixture for a gui_inbox test. Replay three distinct open items in reverse timestamp order across ready seats, wait for Ready, reconnect and query the first page. Assert the complete ordered identities before and after reconnect. Close the oldest, replay the surviving state and require the second original item first with no closed item. Include equal timestamps ordered by QuestionCursor. An insertion-order control must fail. Use deterministic events, no sleeps or operator input. Tests only. No schema or runtime change.
+    ## Verify
+    cargo nextest run -p bboxy450-term-mux --test it -E 'test(gui_inbox)'
+    Confirm the named case ran and passed alongside the current race test.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    created = json"\"2026-12-22T18:46:20.323Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAFH6V26RKPBWVGMQ6PQ5XXY\""
+    number = json"1794292861628800"
+    status = Open
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T18:46:20.323Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    provenance = json"{\"digest\":\"sha256:83f6ea64bb1bc8f594a077fdc211475954ecedd6eecfa7be8ff5be81bfab0073\",\"frontmatter_digest\":\"sha256:9882feb30dd1b8d0b64ab0993807fc61436f31590c62727be16e1404adb5ff70\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"x8yPkDpaoNifTPTZEaW+ABrJC2BKWH0opYvCTzbapW/cc/jthn6tVGvA0GAbRlDIPf09gBLN30d/zpThA6ddDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8977\",\"event\":{\"id\":\"01MAFH6VGAS387ANPW3JY4SXRR\",\"sequence\":8977,\"hash\":\"10119568f0e4cd66977b326b5114786d1a3d6e679c25ad8e48374e8d1db2cf1a\"}}"
+  }
+}

@@ -1,0 +1,53 @@
+module tasks.`2026-12-21-unrefuse-swot-plugin`
+
+task UnrefuseSwotPlugin {
+  title "SWOT day50-dev/unrefuse and bring its idea to the bboxy harness as a first plugin"
+  verify $ test -s /Users/feral/mydev/bboxy450-term/.bboxy/research/unrefuse-swot.md
+  brief """
+    ## Outcome
+    A SWOT of https://github.com/day50-dev/unrefuse grounded in its source, compared with what bboxy450-harness already has (plugin or hook points). Then an implementation that fits the harness: the smallest plugin mechanism that already-existing primitives cannot cover, with unrefuse-style behaviour as its first plugin.
+
+    ## Acceptance
+    - research/unrefuse-swot.md: what unrefuse does (file:line), SWOT, fit with the harness, and the chosen design.
+    - Implementation landed in the harness with targeted tests, or the decision for the operator named if the design forks.
+
+    Asked: operator 2026-12-21
+
+    ## Report from seat:01MADQ5Z4V3BCE1D7DY02GJHBS
+
+    SWOT in research/unrefuse-swot.md. The bboxy harness gains a WASM plugin system (one non-drawing cartridge port, bounded by epoch, memory and exchange count; retries only to grant-listed untried fallbacks), with unrefuse translated from day50-dev (MIT) as the first bundled plugin. Harness 18f55b5 and term e6e7edb (pin plus two gate/clippy fixes) are landed via make land exit 0. Formal check is 550 models with HarnessPluginRerun and its broken control. Gaps: ACP seats not covered; no live run against a real refusing provider.
+
+    ```json
+    {
+      "op_id": "01MAEQW2CZW6FQ2AV995BV3YDE",
+      "commit": "e6e7edba9f10d5e2194597af4b2f6f4504bcf5af",
+      "report": "[[reports/2026-12-21-unrefuse-swot-plugin.den]]",
+      "verify_result": {
+        "command": "test -s /Users/feral/mydev/bboxy450-term/.bboxy/research/unrefuse-swot.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"EgWr71VNSMP3GsdrGiRPeCvGv3zHBran+PvELBRgtEk=\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\"}"
+    closed = json"{\"by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"op_id\":\"01MAEQW84480P1KZ3RF2W1RB59\"}"
+    created = json"\"2026-12-22T06:48:41.805Z\""
+    created_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    delegated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    id = json"\"01MAE84SQWM973F7E9RJFCCQ3S\""
+    number = json"1794292861628723"
+    report = json"{\"commit\":\"e6e7edba9f10d5e2194597af4b2f6f4504bcf5af\",\"op_id\":\"01MAEQW2CZW6FQ2AV995BV3YDE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-unrefuse-swot-plugin.den]]\",\"reported_by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"summary\":\"SWOT in research/unrefuse-swot.md. The bboxy harness gains a WASM plugin system (one non-drawing cartridge port, bounded by epoch, memory and exchange count; retries only to grant-listed untried fallbacks), with unrefuse translated from day50-dev (MIT) as the first bundled plugin. Harness 18f55b5 and term e6e7edb (pin plus two gate/clippy fixes) are landed via make land exit 0. Formal check is 550 models with HarnessPluginRerun and its broken control. Gaps: ACP seats not covered; no live run against a real refusing provider.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T11:23:39.748Z\""
+    updated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    verify_result = json"{\"command\":\"test -s /Users/feral/mydev/bboxy450-term/.bboxy/research/unrefuse-swot.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8d6fdb2b169524d088639728a3e2f54c4a318a1bb9f9cd0111d946ab412c81d1\",\"frontmatter_digest\":\"sha256:af663572ecfa53d67684e40ae9aec9c8fb54ecb73f89029869415ecca4f6e254\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"sig\":\"zSe9dNux/95QWdWdB6PerLPeVvBQPF6CkJj4PGwmwbKWIYWBpeM+5ivp3GN7TWTG/5mAnBfKz5FQ8b+JtK20AA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8669\",\"event\":{\"id\":\"01MAEQW9FA9W9E806J3ED9NJW4\",\"sequence\":8669,\"hash\":\"f6421685b4147175ecfa2e5d299aad432c049db6d5c4138056f399432b9a4aa3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

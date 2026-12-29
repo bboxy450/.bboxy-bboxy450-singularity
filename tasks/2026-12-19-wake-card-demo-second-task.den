@@ -1,0 +1,50 @@
+module tasks.`2026-12-19-wake-card-demo-second-task`
+
+task WakeCardDemoSecondTask {
+  title "Wake card demo: second task for the 0.3.16 card"
+  verify $ true
+  brief """
+    ## Outcome
+    A second live task so one wake shows two tasks on the new card. Closed after the operator has seen it.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Second live task for the 0.3.16 card demo; it appeared as the due entry in one three-part wake. No code.
+
+    ```json
+    {
+      "op_id": "01MA8BPVMKN0QE1J6FN109BTDM",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"7\",\"public_key\":\"RcRj2xcaqNNSCV0ypPUQFOXHGF7h6u6D+f5DWVFvXpE=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA8BPXC9Z5YKHHB79YH98006\"}"
+    created = json"\"2026-12-19T22:33:51.017Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA8718YGDWS0Y58D02GY9TSV\""
+    number = json"1794292861628447"
+    report = json"{\"commit\":null,\"op_id\":\"01MA8BPVMKN0QE1J6FN109BTDM\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Second live task for the 0.3.16 card demo; it appeared as the due entry in one three-part wake. No code.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T23:55:34.874Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1183de47f9d350a79676de53062d9dba5076acb232057ea1b440a716b821ce9a\",\"frontmatter_digest\":\"sha256:fc0792b1061a83e2fe770f37e545146d3676e96c85f52b3f0a09b8586bff5eaa\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"6JHnvtNAyOpOrFD8jsmPJs2y4/32gvseY95yZJlUxi+zpHQxv2t1mApEtkMd1Sduxo1cw0Ot0YVbLTD/SKJmAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6980\",\"event\":{\"id\":\"01MA8BPY72X625YEQW8X8Q913H\",\"sequence\":6980,\"hash\":\"6c5bdad4e51d5282b10de0dc31d2a98dc06e8418c944f3559acff2aae344f5d7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

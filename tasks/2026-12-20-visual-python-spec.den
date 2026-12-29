@@ -1,0 +1,57 @@
+module tasks.`2026-12-20-visual-python-spec`
+
+task VisualPythonSpec {
+  title "Specify living Python results in Singularity"
+  verify $ git diff --check HEAD -- .bboxy/specs/visual-python.den && test -s .bboxy/specs/visual-python.den
+  brief """
+    ## Outcome
+    Preserve the complete Tern SWOT, reasoning and proposals in specs/visual-python.den and specify the changes.
+    ## Acceptance
+    All six phases, visual inventory, reuse, boundaries, first interfaces, lifecycle, tests and evidence. Spec only.
+    ## Verify
+    git diff --check HEAD -- .bboxy/specs/visual-python.den && test -s .bboxy/specs/visual-python.den
+    Den check and read back persisted content.
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Save the visual Python notebook design
+
+    ```json
+    {
+      "op_id": "01MAA5WGXPY586ZQWFTD30NGGX",
+      "commit": "fb1860e601b9b86c3a575ffacb28fde1d6b1ef4d",
+      "report": "[[reports/2026-12-20-visual-python-spec.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD -- .bboxy/specs/visual-python.den && test -s .bboxy/specs/visual-python.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Save the visual Python notebook design",
+            "reference": "reports/2026-12-20-visual-python-spec.den — [[specs/visual-python]] includes the Tern SWOT, reuse rationale, six stages and execution-scoped artifact contract. Den checked sound with zero diagnostics. Read back 109"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAA5WKSGN1QCFDP2CCFM972E\"}"
+    created = json"\"2026-12-20T16:45:11.670Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAA5FJVRSPP3ZERB238YWX5C\""
+    number = json"1794292861628461"
+    report = json"{\"commit\":\"fb1860e601b9b86c3a575ffacb28fde1d6b1ef4d\",\"op_id\":\"01MAA5WGXPY586ZQWFTD30NGGX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-visual-python-spec.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Save the visual Python notebook design\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T16:52:19.210Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"git diff --check HEAD -- .bboxy/specs/visual-python.den && test -s .bboxy/specs/visual-python.den\",\"evidence\":[{\"criterion\":\"Save the visual Python notebook design\",\"reference\":\"reports/2026-12-20-visual-python-spec.den — [[specs/visual-python]] includes the Tern SWOT, reuse rationale, six stages and execution-scoped artifact contract. Den checked sound with zero diagnostics. Read back 109\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f4ae8a692a6fb73668b21d05432bf623cfe35513451888f5cfdd68af932ae3d9\",\"frontmatter_digest\":\"sha256:1b1236ee07a498b5d0bb800be31132b0f7cd4b364cfae80a20a2732f6bf71e93\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"icEZbWneFxCrPLFd5ixiVBIfYAzFx8bSpxGUWh2cocxrY6Cmhl4M/BkavvlCM8tk6My7+owcVPrH0gfqtEMfBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7099\",\"event\":{\"id\":\"01MAA5WMRBTHMATVE3Q7AJSR8N\",\"sequence\":7099,\"hash\":\"415c5b98d8210cc072b9254c4e8fe414c31b94281048857e148b9105097114dd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

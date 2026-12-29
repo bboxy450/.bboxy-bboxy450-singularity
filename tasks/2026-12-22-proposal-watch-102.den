@@ -1,0 +1,56 @@
+module tasks.`2026-12-22-proposal-watch-102`
+
+task ProposalWatch102 {
+  title "Review Singularity proposal UID 102"
+  verify $ python_execute: verify UID 102 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 102 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 102 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep Dream’s fixed counts and decline a separate application weighting report
+
+    ```json
+    {
+      "op_id": "01MAFDR7G0RAAKXQ3KK7F4GJDA",
+      "commit": null,
+      "report": "[[reports/2026-12-22-proposal-watch-102.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 102 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep Dream’s fixed counts and decline a separate application weighting report",
+            "reference": "reports/2026-12-22-proposal-watch-102.den — Reviewed singularity UID 102 through matching UID 101. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-101.den]]. Repeats UID 37 on ranking sensitivity and UID 63 on group "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAFDR9V6GM50ZYHD0AFW8DD8\"}"
+    created = json"\"2026-12-22T17:45:21.681Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAFDQ67G2ZVDD53MKY8TCKGQ\""
+    number = json"1794292861628795"
+    report = json"{\"commit\":null,\"op_id\":\"01MAFDR7G0RAAKXQ3KK7F4GJDA\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-proposal-watch-102.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep Dream’s fixed counts and decline a separate application weighting report\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T17:45:58.566Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 102 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep Dream’s fixed counts and decline a separate application weighting report\",\"reference\":\"reports/2026-12-22-proposal-watch-102.den — Reviewed singularity UID 102 through matching UID 101. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-22-proposal-watch-101.den]]. Repeats UID 37 on ranking sensitivity and UID 63 on group \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:4967d638613556bb010fae8c2daf9977557582dfdb7dc15ab5dba6f66a21a2d6\",\"frontmatter_digest\":\"sha256:77807d34686e18e2ad658feda126ce442bbe1ebf20fdb338854a677faf40f8e3\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"OE8JRAhfH6wa9iGFQe12nL8TrLJJJ7xsy8xqlfTcP3N+DT5VOAPJTuJH5FB9Pxz/CIXt/3o0Fypp1MdEB24fDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8959\",\"event\":{\"id\":\"01MAFDRAMAMED5C426AG4251PR\",\"sequence\":8959,\"hash\":\"4986819d969a718cb4a7413f6dfd9854842bba217d50252b612d13124c0f7a0e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

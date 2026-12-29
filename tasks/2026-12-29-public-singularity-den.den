@@ -1,0 +1,25 @@
+module tasks.`2026-12-29-public-singularity-den`
+
+task PublicSingularityDen {
+  title "Move Singularity Den to a standalone public .bboxy-bboxy450-singularity repo"
+  verify $ git -C .bboxy ls-remote origin refs/heads/main
+  brief """
+    Use .bboxy-<code repo> naming, dot fallback if needed. Preserve local state and separate source tracking. Verify public tree, fresh checkout and main. Exclude private state and history.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4av7PPjbLTkB20ZK6xe5U5ca6+5xGXvHCnU3I5gU82E=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    created = json"\"2026-12-29T18:19:00.539Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB1GDTKJ1F16ZNE1M4TEQKXN\""
+    number = json"1794292861629260"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-29T18:19:02.630Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    provenance = json"{\"digest\":\"sha256:29e808f13bc670afcb9191dd35f240a296a2cb0b7a9b0f3c4aaa30a7ea9e47b2\",\"frontmatter_digest\":\"sha256:ea9c9dd8fce7a10987cc3e2d0a3e567ccf24fc88324f5d83eb23d6f410060722\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"DqkMwv8RFHX/sPHM/DPH27PPVeGmJsV9S2hfhvcaV3PZ+u/TI21oL5yKz8jUfLFlfoyQ3FJHnCItsXkhEOtGDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11606\",\"event\":{\"id\":\"01MB1GDXAZ04R2B9EN2SEFCBDV\",\"sequence\":11606,\"hash\":\"b05ede882a76a50b55e870ac2cf90b00d398804c8460de5c4c19d07f249e71a6\"}}"
+  }
+}

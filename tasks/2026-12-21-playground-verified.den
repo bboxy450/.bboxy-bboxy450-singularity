@@ -1,0 +1,52 @@
+module tasks.`2026-12-21-playground-verified`
+
+task PlaygroundVerified {
+  title "Build and formally verify shared attention for Neverending Playground"
+  verify $ make test-playground
+  paths "docs/", "Makefile", "verification/", "crates/", "scripts/", "ATTRIBUTION.md", "plugins/gitkb/ATTRIBUTION.md"
+  brief """
+    Outcome — Build usable Listen, Speak, Show interaction pieces on main. Acceptance — Exercise delayed interruption, corrections and independent controls, document limits, verify via TLC and Yarn with broken controls and implementation tests, signed direct push after targeted verification. Operator requests skipping full make land. Verify with make test-playground.
+
+    ## Report from seat:01MACW21Y738Y07H7QKATXAF6Q
+
+    Neverending Playground shared attention — [Signed commit](https://github.com/bboxy450/bboxy450-singularity/commit/eb8bd89849aa58462417720cb7c15d99f9a292b8) on verified origin/main. Standalone local Python SDK and formal verification for two presented pictures.
+
+    ```json
+    {
+      "op_id": "01MAD4KK9PCGRP1SJ4E8H96ZDS",
+      "commit": "eb8bd89849aa58462417720cb7c15d99f9a292b8",
+      "report": "[[reports/2026-12-21-playground-verified.den]]",
+      "verify_result": {
+        "command": "make test-playground",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Neverending Playground shared attention",
+            "reference": "reports/2026-12-21-playground-verified.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"h6thtyFI2oy0jaQKLhso40G98PsfwYocs46WaDCvaBc=\",\"signer\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\"}"
+    closed = json"{\"by\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"op_id\":\"01MAD4KPS42X34V9H9F0KFVTN4\"}"
+    created = json"\"2026-12-21T20:21:17.863Z\""
+    created_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    delegated_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    id = json"\"01MAD48010AGDB4M4PA7CAW2EP\""
+    number = json"1794292861628646"
+    report = json"{\"commit\":\"eb8bd89849aa58462417720cb7c15d99f9a292b8\",\"op_id\":\"01MAD4KK9PCGRP1SJ4E8H96ZDS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-playground-verified.den]]\",\"reported_by\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"summary\":\"Neverending Playground shared attention — [Signed commit](https://github.com/bboxy450/bboxy450-singularity/commit/eb8bd89849aa58462417720cb7c15d99f9a292b8) on verified origin/main. Standalone local Python SDK and formal verification for two presented pictures.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T20:27:41.855Z\""
+    updated_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    verify_result = json"{\"command\":\"make test-playground\",\"evidence\":[{\"criterion\":\"Neverending Playground shared attention\",\"reference\":\"reports/2026-12-21-playground-verified.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e0b01ee4cf6ddf4b98ecfba3471c29c2009716e557ca4aa9b38119c5b2d5dc3c\",\"frontmatter_digest\":\"sha256:7f38682009d9d1b136c839fb6d9b2d0972cf8302f81aa91cdf6fd45c15a1163d\",\"signer\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"sig\":\"/rKJO5vcvY8uF9iE1qh2ffxNJlTliRaAF8g1SShY303NeocFOWSr/QCpoD2wbJyDQJ7pFHYcq2ysKkg4fDkeDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8189\",\"event\":{\"id\":\"01MAD4KQHBNARA066ZR52AGJ3Y\",\"sequence\":8189,\"hash\":\"314e9e4ec791547625670dc563c46da111b1923fd458214c9b978f0d0cb32db3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

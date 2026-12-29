@@ -1,0 +1,47 @@
+module tasks.`2026-12-27-vesper-reactive-gaps`
+
+task VesperReactiveGaps {
+  title "Close reactive swarm gaps with Nyx"
+  verify $ make test-reactive-gaps
+  paths "crates/**", "scripts/**", "Makefile", "verification/**", "ATTRIBUTION.md", ".bboxy/specs/**", "Cargo.lock"
+  brief """
+    Close gaps from [[research/event-driven-swarm-review]] in coordination with Nyx. Own disjoint components. Preserve grants, use existing primitives, verify regressions and live behavior headlessly. Signed smart push to main, no full make land. Record exact coverage and residual gaps.
+
+    ## Report from seat:01MAWCRVWE0DJWX0CXBGBJR2JJ
+
+    Signed and pushed scoped bus reads, operator event waits, common phone threads and execution paging. 20 targeted tests, licenses and focused native/TLC parity passed. Operator waits are one-shot and plugin ingress uses existing trust.
+
+    ```json
+    {
+      "op_id": "01MAWNYKB286FK7G2ARC1HNX34",
+      "commit": "9c6a265d9720df4fb9f95c5fb9e1dc63c33f5b2c",
+      "report": "[[reports/2026-12-27-vesper-reactive-gaps.den]]",
+      "verify_result": {
+        "command": "make test-reactive-gaps",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"A6xUU0HYggfxT52/Lq/l9qeoGFE/aORMVvGBqQSFkqk=\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\"}"
+    closed = json"{\"by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"op_id\":\"01MAWNYVAYQNJ76S5NHWDDP9X0\"}"
+    created = json"\"2026-12-27T19:23:46.307Z\""
+    created_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    delegated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    id = json"\"01MAWFAZD8EBB5EM2D92CHPRTT\""
+    number = json"1794292861629199"
+    report = json"{\"commit\":\"9c6a265d9720df4fb9f95c5fb9e1dc63c33f5b2c\",\"op_id\":\"01MAWNYKB286FK7G2ARC1HNX34\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-27-vesper-reactive-gaps.den]]\",\"reported_by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"summary\":\"Signed and pushed scoped bus reads, operator event waits, common phone threads and execution paging. 20 targeted tests, licenses and focused native/TLC parity passed. Operator waits are one-shot and plugin ingress uses existing trust.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T21:19:29.301Z\""
+    updated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    verify_result = json"{\"command\":\"make test-reactive-gaps\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b0f84558dc3b9a3c340ea36dfc41b4e9bf3fb88931c2900ffda70fe0a7cc3f1f\",\"frontmatter_digest\":\"sha256:0a3d212009c8075d0eb0b0ae51ab275897aae74a3ebdb22350f30192121dd7ab\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"sig\":\"24MKZLjC/V+LFXYIq63FcYWiCScBST2zTgj6GoojmB7n3UyGkpjOP6xs4UAH8agYl8ycQkciZBQ1i0WBldSWCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11265\",\"event\":{\"id\":\"01MAWNYW40QZF1Z66FN400VDR3\",\"sequence\":11265,\"hash\":\"58b81ce73c185b0fcc3648757bef2eaff4a05a157e566e8e37a3571f9cb8ebad\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

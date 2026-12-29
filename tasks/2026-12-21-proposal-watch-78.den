@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-78`
+
+task ProposalWatch78 {
+  title "Review Singularity proposal UID 78"
+  verify $ python_execute: verify UID 78 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 78 against source and prior decisions.
+    ## Acceptance
+    Check UID and content, record evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 78 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Adopt a UTF-8 cancellation and restart check in the existing provider tests
+
+    ```json
+    {
+      "op_id": "01MAE4JG9NN5W06YGXG7CC7AGX",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-78.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 78 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Adopt a UTF-8 cancellation and restart check in the existing provider tests",
+            "reference": "reports/2026-12-21-proposal-watch-78.den — Reviewed singularity UID 78 through matching UID 77. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-77.den]]. Distinct from UID 21 tokenizer export and UID 67 schema failu"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAE4JJXFHKQ1APSHKX0VR5R2\"}"
+    created = json"\"2026-12-22T05:45:19.392Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAE4GRFBERTQJ377YYG69VQ3\""
+    number = json"1794292861628716"
+    report = json"{\"commit\":null,\"op_id\":\"01MAE4JG9NN5W06YGXG7CC7AGX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-78.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Adopt a UTF-8 cancellation and restart check in the existing provider tests\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T05:46:19.646Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 78 against review history and current source\",\"evidence\":[{\"criterion\":\"Adopt a UTF-8 cancellation and restart check in the existing provider tests\",\"reference\":\"reports/2026-12-21-proposal-watch-78.den — Reviewed singularity UID 78 through matching UID 77. Paginated [[reports/2026-12-20-proposal-watch.den]] through [[reports/2026-12-21-proposal-watch-77.den]]. Distinct from UID 21 tokenizer export and UID 67 schema failu\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f8d280950ee36414c2df5e3d31db149435ff28f0709eb455b4f14006a86a4901\",\"frontmatter_digest\":\"sha256:60133145a48c9aa71d1dbf338935cd5af994fbae9725a21cdfaa59413cbf2b4e\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"8cULtbf6ygp0XL0ytLN+cWZ0KoDKJ9br3xDJSL+TR6d7uMranUo9UbdMXuI+gB4ffJUEifZGaOdaq0qL6GrdBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8515\",\"event\":{\"id\":\"01MAE4JKQFB14A6RPJAZ6XQS88\",\"sequence\":8515,\"hash\":\"8bd5d1579244101c2798abad10408f2de5528d7463145d8fe99b9042cf418ffd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

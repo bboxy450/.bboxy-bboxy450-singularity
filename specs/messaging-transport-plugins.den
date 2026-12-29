@@ -1,0 +1,87 @@
+module specs.`messaging-transport-plugins`
+
+spec MessagingTransportPlugins {
+  title "Messaging transports as plugins: couriers, ICQ first"
+  status Draft
+  body """
+    # Messaging transports as plugins: couriers
+
+    Status: draft, 2026-12-22. Task: [[tasks/2026-12-22-messaging-transport-plugins]].
+
+    **Intent.** Every message still goes through bboxy: its identity, grants, channel tree, receipts and wake rules do not move. A **courier** plugin carries a message over another wire (ICQ, Discord, anything) and brings messages back. Swapping the wire never changes what a seat calls.
+
+    ## 1. ICQ, the first example
+
+    Read from `github.com/Gonzih/icq` (private, MIT, Rust, 0.21.0): README, `docs/protocol.md`, `Cargo.toml`, source layout.
+
+    | ICQ has | bboxy has | Mapping |
+    |---|---|---|
+    | One local daemon, one Ed25519 key per agent | One key per seat | A seat is given an ICQ key by the courier; the bboxy key stays the identity |
+    | DM to a public key; rooms named `#channel` | DM to a seat; channel paths | A channel or DM path is linked to an ICQ address |
+    | Envelope signed over uuid, author, context, reply_to, timestamp, text; 16 KiB text | Signed envelope with id, thread, reply_to | The bboxy envelope rides as the text; ICQ's signature proves the wire author |
+    | Receipt `recipient-stored`: stored, not read | storage, delivery, acknowledgement kept apart | ICQ's receipt becomes the delivery evidence of that hop, never an acknowledgement |
+    | Dedup by receiving identity plus UUID; retry with the original UUID | op_id, exactly once or unknown | Same rule; the bboxy message id is the UUID |
+    | QUIC, DHT discovery, STUN, helper relay over 443 | no cross-machine messaging of its own | This is what the courier brings |
+
+    ICQ cannot be compiled into the plugin: it needs UDP sockets, threads and a bundled SQLite, which `wasm32-wasip1` does not give. So the courier is a small WASM plugin that drives the installed `icq` program through `process.run`, declared in the module, the way the GitKB plugin drives `git-kb`. Sending is `icq dm` or `icq send` with JSON output; receiving is `icq inbox` by cursor, or its JSONL watch once plugins have a `worker` ([[code-plugin]] section 4, the same addition).
+
+    ## 2. The contract
+
+    A new contract, `courier` (the existing `transport` contract means wrapping a process, for example over ssh, and keeps that meaning).
+
+    | Method | Does |
+    |---|---|
+    | `describe` | Address kinds, text limit, whether receipts and rooms exist |
+    | `resolve(name)` | A wire address for a name, or refusal |
+    | `send(id, address, text, reply_to)` | Returns `stored`, `sent` or `unknown` with the wire's own id. Same `id` again returns the first result |
+    | `receive(cursor)` | Messages after the cursor, each with wire author, wire id and text, and the next cursor |
+    | `status` | Reachable or not, with the reason |
+
+    A destination gets a wire through a link (the channel tree already has links, `ch_link`): `#research` linked to ICQ `#research`, a DM path linked to a key. Python: `plugins.icq.status()`, `plugins.icq.sql("select * from links")`; sending stays `message_send`.
+
+    ```mermaid
+    flowchart LR
+      S[seat: message_send] --> B[bboxy: sign, grant, store, receipts, wake]
+      B -->|linked destination| C[courier plugin: icq, discord, ...]
+      C --> W[the wire]
+      W --> C
+      C -->|receive| B
+      B --> R[recipient seat, per its attention rules]
+    ```
+
+    ## 3. What a courier may never do (the hygiene)
+
+    - **It adds no authority.** Text that arrives over a wire is data from an outside author. It is stored with its wire and wire author, shown that way, and grants nothing: no task, no tool, no spending.
+    - **It does not wake by default.** An inbound wire message goes to the inbox; a link must say `wake` for it to interrupt, and the rate limits of the channel still apply.
+    - **It never sees keys or other channels.** The plugin gets the text and address of the one message, in its sandbox, with only the program it declared.
+    - **It never blocks a send.** bboxy stores and answers first; the courier works from an outbox. A wire that is down leaves the message `pending` with the reason, and local recipients already have it.
+    - **It cannot forge local mail.** A wire author is never mapped to a seat identity unless the operator binds that key to that seat.
+
+    ## 4. State to model before building
+
+    Outbox entry: pending, sent, stored, unknown. Inbound cursor per link. Properties: one bboxy message produces at most one wire message per link; an inbound wire id is stored at most once; a message that came from a wire is never sent back to the same wire (no echo between two linked swarms); cursor never moves past an unstored message. Cases: duplicate and reordered receipts, crash between send and record, wire identity A then B then A, link removed with entries pending. Broken control: drop the echo guard.
+
+    ## 5. Order
+
+    1. `courier` contract and schema, a fixture courier (a directory as the wire) and the outbox, with the model.
+    2. The ICQ courier over `process.run`, tested against two private ICQ homes on loopback (ICQ's own tests run that way; no public network, no operator).
+    3. Links in Settings and through `ch_link`.
+    4. A Discord courier as the second, to prove the contract is not ICQ-shaped.
+
+    ## 6. Relation to the wormhole
+
+    The [[wormhole]] joins your own machines and carries everything a seat does. A courier carries messages only, to machines and people you do not control. They share nothing but the exactly-once-or-unknown rule.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    created = json"\"2026-12-23T02:24:40.247Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAGBE2G05HDGTR0DD85HC41T\""
+    number = json"1794292861628845"
+    updated = json"\"2026-12-23T02:24:40.247Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    provenance = json"{\"digest\":\"sha256:cc1265c004b2d24aca3843fa799cbb53765c20318e4c5e1e9b58a99896ed4634\",\"frontmatter_digest\":\"sha256:fe369046f4b66f1e2127e177811eb756303bb94c827ee05fb950c4d5a581844f\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"6tD9iuoQhobPr/N5ICJENAuWDT1adHWBfDVfIjj4mLCsQqWpxX3o0vLb4WMWYT7xcyOkCw7C2sO+66djaxduBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9240\",\"event\":{\"id\":\"01MAGBE2X5EFF2ZWJHNX7RBWBG\",\"sequence\":9240,\"hash\":\"b78d6f91028360383509a9bdff9e75d3bbb39f9ccf8e1f642990e9c08bbd6279\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

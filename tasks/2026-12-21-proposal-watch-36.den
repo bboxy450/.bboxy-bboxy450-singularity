@@ -1,0 +1,56 @@
+module tasks.`2026-12-21-proposal-watch-36`
+
+task ProposalWatch36 {
+  title "Review Singularity proposal UID 36"
+  verify $ python_execute: verify UID 36 against review history and current source
+  brief """
+    ## Outcome
+    Evaluate UID 36 against code and earlier decisions.
+    ## Acceptance
+    Check UID and content, document evidence and decision, link any adoption to a bounded test. Preserve mailbox state.
+    ## Verify
+    python_execute: verify UID 36 against review history and current source
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep source values and discard a paper-specific compute checker
+
+    ```json
+    {
+      "op_id": "01MABWEYN5P2DZR5YB6DTP5G2B",
+      "commit": null,
+      "report": "[[reports/2026-12-21-proposal-watch-36.den]]",
+      "verify_result": {
+        "command": "python_execute: verify UID 36 against review history and current source",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep source values and discard a paper-specific compute checker",
+            "reference": "reports/2026-12-21-proposal-watch-36.den — Reviewed singularity UID 36 through the matching UID 35 checkpoint [[reports/2026-12-21-proposal-watch-35.den]]. Compared earlier reports from [[reports/2026-12-20-proposal-watch.den]]. Related to UID 24 on summary prove"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"Nn0gRiULL+p41/NFk+SWm50+5HgqIvmyQQJEs7I9MhI=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MABWF14ME1EZV1EDMQHX1EWZ\"}"
+    created = json"\"2026-12-21T08:45:20.969Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MABWDNWVS08MZWK410XAYBWB\""
+    number = json"1794292861628557"
+    report = json"{\"commit\":null,\"op_id\":\"01MABWEYN5P2DZR5YB6DTP5G2B\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-proposal-watch-36.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep source values and discard a paper-specific compute checker\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T08:46:05.635Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"python_execute: verify UID 36 against review history and current source\",\"evidence\":[{\"criterion\":\"Keep source values and discard a paper-specific compute checker\",\"reference\":\"reports/2026-12-21-proposal-watch-36.den — Reviewed singularity UID 36 through the matching UID 35 checkpoint [[reports/2026-12-21-proposal-watch-35.den]]. Compared earlier reports from [[reports/2026-12-20-proposal-watch.den]]. Related to UID 24 on summary prove\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:299eefc7756afb9ad98ea745647bbb64c1e5224dc2f729dc2e6dd668cf8b92c8\",\"frontmatter_digest\":\"sha256:a3e8877ccc1b5dad262aa579ee7efad2eed4cf0ddec029cc09153d3bab155ea6\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"6OjDV148ZBq/orUKAhqbMMawyZK1gsWO3lptQ6rOarYpBBJ8VWLjUl/YQ/9LQBypeF7eEm2/YOxKvC6mUZM7Bw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7637\",\"event\":{\"id\":\"01MABWF1X73MHP899CNJ0TS87T\",\"sequence\":7637,\"hash\":\"69ce6a9a67012eb50b50df6ab0db2eba78629b0796eba609533bca5aa757d8d8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

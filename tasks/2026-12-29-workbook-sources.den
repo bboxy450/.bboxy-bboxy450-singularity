@@ -1,0 +1,26 @@
+module tasks.`2026-12-29-workbook-sources`
+
+task WorkbookSources {
+  title "Manage public and private workbook repositories in Settings"
+  verify $ make test-workbook-sources
+  paths "crates/", "Makefile", "scripts/", "verification/"
+  brief """
+    Add user-managed sources to Settings and expose to workbook workflow. Support GitHub, private and public, S3 and local sources with Python retrieval. Verify configuration and behavior without live credentials.
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"4TRkC+MILjcbQDOoBtnez2zFm0qxRnbHWpi1xR4TBag=\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\"}"
+    created = json"\"2026-12-29T18:13:17.462Z\""
+    created_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    delegated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    id = json"\"01MB1G3BQXHAFV1FDYY2MX6T8B\""
+    number = json"1794292861629258"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-29T18:13:18.545Z\""
+    updated_by = json"\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\""
+    provenance = json"{\"digest\":\"sha256:2140f9d01deb69d808dcd17013ce803bf536d3c593583a79922403b96d580940\",\"frontmatter_digest\":\"sha256:b9ff724f77203a9855de3cf23b552d8ad552f29a07e9279c2b8fd022233dcb94\",\"signer\":\"seat:01MB1EC6E2Z1TV1NQ7QEZSAN2Q\",\"sig\":\"ehEQGwnCTUez1Jm7dqJu2Ec9hnXENW0wqxqwzVbQ8bUdwBjfcknacAhRNI7fLhoSBQ8MvkEXqsg15AUes4+HCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11596\",\"event\":{\"id\":\"01MB1G3D6AYRW6SH3V1C0560S9\",\"sequence\":11596,\"hash\":\"e0f17a1fdce8724047d7d76381ba51218a5780688f9825ca335074000a5dec23\"}}"
+  }
+}

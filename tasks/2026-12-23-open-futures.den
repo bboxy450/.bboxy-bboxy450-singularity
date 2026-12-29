@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-open-futures`
+
+task OpenFutures {
+  title "Explore many coexisting software futures without declaring a winner"
+  verify $ git rev-parse HEAD
+  brief """
+    Outcome — Extend [[tasks/2026-12-23-human-correctness]] with speculative languages, applications, ad markets and swarm interactions. Keep alternatives alive with repeatable experiments, no build or single answer. Acceptance — inspect linked atlas and each branch's countercase. Verify git rev-parse HEAD.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Twelve independent futures and countercases in [[research/human-correctness-atlas]]. Six hypothetical rules need at most three adaptive scenes or four fixed ones.
+
+    ```json
+    {
+      "op_id": "01MAJTP5N9E7FH919J918MR3NH",
+      "commit": "01193c6e5158291e546af61b7da964302ab856fa",
+      "report": "[[reports/2026-12-23-open-futures.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Linked KB research",
+            "reference": "reports/2026-12-23-open-futures.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAJTP8Z08Q2WPKJJJKE0P1SC\"}"
+    created = json"\"2026-12-24T01:24:07.317Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAJTBXNJNV8NFN7MMQ2VQ0HJ\""
+    number = json"1794292861628903"
+    report = json"{\"commit\":\"01193c6e5158291e546af61b7da964302ab856fa\",\"op_id\":\"01MAJTP5N9E7FH919J918MR3NH\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-open-futures.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Twelve independent futures and countercases in [[research/human-correctness-atlas]]. Six hypothetical rules need at most three adaptive scenes or four fixed ones.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T01:29:47.072Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Linked KB research\",\"reference\":\"reports/2026-12-23-open-futures.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6f834a60bd65b0da135a127496a62c2663fa64ef71addad4fd9086d54b7336ce\",\"frontmatter_digest\":\"sha256:17cab873bf76d054056f4efea8cad77df4a9947976e91ffd76cbb3de2f517733\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"RHWobpyi57VufKGQR+0/54JtXGFTzJ4wk0y8K+smpJtQlh7mX8JCZASNh61HLqDK0Z2Oa1ztxCEmlA+4FxzVBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9750\",\"event\":{\"id\":\"01MAJTP9XJ92NMF4S12ZEMBQ7Q\",\"sequence\":9750,\"hash\":\"d26814078b7cdc75b26ec98fb31e2bb8dcaeca8f0280e91a7fdc83e49edae703\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

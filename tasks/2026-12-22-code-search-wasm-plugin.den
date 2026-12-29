@@ -1,0 +1,57 @@
+module tasks.`2026-12-22-code-search-wasm-plugin`
+
+task CodeSearchWasmPlugin {
+  title "Code search as a WASM plugin on a WebAssembly Tree-sitter"
+  verify $ test -f .bboxy/specs/code-plugin.den
+  brief """
+    # Code search as a WASM plugin on a WebAssembly Tree-sitter
+
+    Outcome: a decision, backed by a measurement, on running the built-in code search and indexer (`bboxy_code`) as a WASM plugin that uses a WebAssembly build of Tree-sitter, and the plugin itself if the decision is yes.
+
+    Operator, 2026-12-22: "I saw WebAssembly based Tree Sitter Library. It was called wasmwasm sitter or something like that on github can you find it and see if we can integrate it inside of our bboxy singularity built-in code search mcp and just convert that entire thing into a plug-in as well that is like code plug-in that basically register web assembly based code search and indexer".
+
+    ## Acceptance
+
+    - The library is identified, with its licence and what it provides.
+    - What `bboxy_code` uses today (parsers, grammars, index, file access) is listed with what a plugin sandbox changes.
+    - A recommendation with the cut line, and the first step built if it holds.
+
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Design only (specs/code-plugin); nothing built. Closed on the operator's word 2026-12-23.
+
+    ```json
+    {
+      "op_id": "01MAJ055NQ2XK4WAKBJAE3RVAQ",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "test -f .bboxy/specs/code-plugin.den",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"XbuFQOBpKhNneG+r8sAjlsAcSoStfg64TQ1uPhTRjtw=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAJ057KXYWDD4D8XYRDGXG93\"}"
+    created = json"\"2026-12-23T02:22:10.397Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAGB9G7G3F8ZX3F5RMDXX1ZW\""
+    number = json"1794292861628842"
+    report = json"{\"commit\":null,\"op_id\":\"01MAJ055NQ2XK4WAKBJAE3RVAQ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Design only (specs/code-plugin); nothing built. Closed on the operator's word 2026-12-23.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T17:46:05.580Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f .bboxy/specs/code-plugin.den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2361aad2c4d37cfca5f0634da219b09b67de5785869cd7d20172079747be5df4\",\"frontmatter_digest\":\"sha256:be953b81fd6c2a3a0178b7e2f71ed77245dfdefeb5f114ddcef39d854806b9c8\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"NxPFGtx+BvJI6T5RcD5tdu+E6fQ+LPfSfCJL+MBP0tV5N9eklKhYsK7qIqk29FVITVbiAsFy6ppCo/Mn9yQ8DQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9316\",\"event\":{\"id\":\"01MAJ058FPSP2EZAFGNY0MZ4AH\",\"sequence\":9316,\"hash\":\"3bce47495d86f8028221b448593ac712e56f8462db83632f825d8d9a88c41969\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,58 @@
+module tasks.`2026-12-21-voice-visual`
+
+task VoiceVisual {
+  title "Voice and live visual interaction for Singularity"
+  verify $ make test-voice-visual
+  paths ".bboxy/decisions/", "docs/", "crates/", "Makefile", "scripts/", "ATTRIBUTION.md", "verification/"
+  brief """
+    Outcome — Record the voice and live visual design and build a reusable first interaction on current main. Acceptance — Reuse existing primitives, keep recognition replaceable, show a running visual driven by a transcript and test unattended. Verify with make test-voice-visual.
+    Include only Make-synchronized attribution copies in crate and plugin directories.
+
+    ## Report from seat:01MACW21Y738Y07H7QKATXAF6Q
+
+    Landed the voice and visual design and chart recipe via Smart landing. Chart and license checks passed, both chart revisions reopened. Broad make land timed out after 25 minutes.
+
+    ```json
+    {
+      "op_id": "01MACY3A1E8GB6NY9MB1ZQJDTF",
+      "commit": "de3f49720717bce39058c35f11f65c9edde94908",
+      "report": "[[reports/2026-12-21-voice-visual.den]]",
+      "verify_result": {
+        "command": "make test-voice-visual",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Chart selection and correction",
+            "reference": "docs/test_voice_visual.py:9"
+          },
+          {
+            "criterion": "Same chart updated",
+            "reference": "reports/2026-12-21-voice-visual.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"docs/voice-visual.md\",\"docs/voice_visual.py\",\"docs/test_voice_visual.py\",\"Makefile\",\"ATTRIBUTION.md\",\"crates/\",\"plugins/gitkb/ATTRIBUTION.md\"]"
+    assignee = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"h6thtyFI2oy0jaQKLhso40G98PsfwYocs46WaDCvaBc=\",\"signer\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\"}"
+    closed = json"{\"by\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"op_id\":\"01MACY3CTH5X1B1Y09MR7ZB429\"}"
+    created = json"\"2026-12-21T18:04:50.187Z\""
+    created_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    delegated_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    id = json"\"01MACWE49YPHQBQHJFF51S4ZBF\""
+    number = json"1794292861628602"
+    report = json"{\"commit\":\"de3f49720717bce39058c35f11f65c9edde94908\",\"op_id\":\"01MACY3A1E8GB6NY9MB1ZQJDTF\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-voice-visual.den]]\",\"reported_by\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"summary\":\"Landed the voice and visual design and chart recipe via Smart landing. Chart and license checks passed, both chart revisions reopened. Broad make land timed out after 25 minutes.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-21T18:33:55.955Z\""
+    updated_by = json"\"seat:01MACW21Y738Y07H7QKATXAF6Q\""
+    verify_result = json"{\"command\":\"make test-voice-visual\",\"evidence\":[{\"criterion\":\"Chart selection and correction\",\"reference\":\"docs/test_voice_visual.py:9\"},{\"criterion\":\"Same chart updated\",\"reference\":\"reports/2026-12-21-voice-visual.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ccfacef11c81df80b9f3f4e51e3a541058e848c7216b09cf90115927a2229707\",\"frontmatter_digest\":\"sha256:01bba987032613a044beaaf6b90dc330ea7be7fade38cd634eb0bce6bd4c3553\",\"signer\":\"seat:01MACW21Y738Y07H7QKATXAF6Q\",\"sig\":\"5FSqEM1FBVVpWkgiLHP9lncJO67BlFGRZG7EvJv+RjbDkGazUuYa2EecGQunzjUVe4B/UFUpwofJTc3kTlGJCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7965\",\"event\":{\"id\":\"01MACY3DK52HRSWNJXDJQG1KVK\",\"sequence\":7965,\"hash\":\"8937f4c983665ed1802ee499fbbf08ffee7d68cd45a5ce7e003b4e4ee941ebfd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

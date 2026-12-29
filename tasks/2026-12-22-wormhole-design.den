@@ -1,0 +1,58 @@
+module tasks.`2026-12-22-wormhole-design`
+
+task WormholeDesign {
+  title "Design the wormhole: Singularity to remote harness over the wire, credentials on demand"
+  verify $ test -f .bboxy/specs/wormhole.den
+  brief """
+    # Design the wormhole
+
+    Outcome: a written design (`specs/wormhole.den`) for a WASM-based wormhole between Singularity and a harness on a remote node.
+
+    Operator, 2026-12-22: "another thing we want to base on WASM - wormhole system, we already have ability to run bboxy harness on remote nodes, what we want is communication, all interactions we have from singularity into harness and back should work over the wire, then we also want wormhole to take local env, like codex claude accounts and move them to remote, different credentials should be wormhollable into remote on demand, design this system and talk to me if its unclear what i want".
+
+    ## Acceptance
+
+    - Every interaction Singularity has with a local harness is listed with how it crosses the wire.
+    - Credential transfer: what moves, on whose demand, how it is revoked, what never leaves.
+    - What is a WASM servitor and what stays in the host.
+    - Open questions put to the operator before building.
+
+
+    ## Report from seat:01MAFX8BEDSQW67BSW8E67E3XQ
+
+    Wormhole design written as specs/wormhole.den: lanes as paired WASM servitors over the existing remote link, a kit for configuration, leased sign-ins and proxied keys, with the open questions put to the operator. Nothing built.
+
+    ```json
+    {
+      "op_id": "01MAG6MQDYF7F2EWW06KQ73HVN",
+      "commit": null,
+      "report": "[[reports/2026-12-22-wormhole-design.den]]",
+      "verify_result": {
+        "command": "test -f .bboxy/specs/wormhole.den",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"wXZZtgXRNiHSU+Kh/J5SUNWQCKxMjHIY8mx5MqXpO+Y=\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\"}"
+    closed = json"{\"by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"op_id\":\"01MAG6MT0CPD1GS98617164XRK\"}"
+    created = json"\"2026-12-22T23:51:19.109Z\""
+    created_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    delegated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    id = json"\"01MAG2N93FA2PQPSG7RHS660YY\""
+    number = json"1794292861628835"
+    report = json"{\"commit\":null,\"op_id\":\"01MAG6MQDYF7F2EWW06KQ73HVN\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-22-wormhole-design.den]]\",\"reported_by\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"summary\":\"Wormhole design written as specs/wormhole.den: lanes as paired WASM servitors over the existing remote link, a kit for configuration, leased sign-ins and proxied keys, with the open questions put to the operator. Nothing built.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-23T01:00:58.530Z\""
+    updated_by = json"\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\""
+    verify_result = json"{\"command\":\"test -f .bboxy/specs/wormhole.den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:910761a8e0ab1361c0b46d83eab1e6bdf67f1bf6f513c225eeb6f82c8b6db5bc\",\"frontmatter_digest\":\"sha256:a1203003219ab470e32d8ccac53c9a22064d1d9040b21fcf57a547ba054f137d\",\"signer\":\"seat:01MAFX8BEDSQW67BSW8E67E3XQ\",\"sig\":\"kQ+Yik8B2pqZvFaHUO5jZ2+W6yXNvzgC5cfVl0u7i6bc4p/2XB4i8x1oDa+A4vd++2y289AWDP49Cq1ljmNuBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/9216\",\"event\":{\"id\":\"01MAG6MTX1GGBX4MCSTB5RW9AH\",\"sequence\":9216,\"hash\":\"cb9e1946e4f190f4e149922b65a9d72554045839dc0e4e9c3f4bcb1c038c31e0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

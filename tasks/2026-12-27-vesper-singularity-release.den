@@ -1,0 +1,47 @@
+module tasks.`2026-12-27-vesper-singularity-release`
+
+task VesperSingularityRelease {
+  title "Cut the next Singularity release"
+  verify $ make test
+  paths "Cargo.toml", "Cargo.lock", "crates/**", "scripts/**", "verification/**", "Makefile", "CHANGELOG.md", "release/**", "releases/**", "docs/**", ".bboxy/**", "site/**"
+  brief """
+    Cut and publish the next desktop Singularity release including the reactive swarm changes. Inspect release history and use canonical Make workflows. Verify source gates, identity, signed tag, notarized app archive and detached signature, and published assets. Preserve live work. No separate crate publishing.
+
+    ## Report from seat:01MAWCRVWE0DJWX0CXBGBJR2JJ
+
+    Released signed and notarized Singularity 0.3.21. Full normal CI passed, tag and all three public asset hashes verified.
+
+    ```json
+    {
+      "op_id": "01MAXF81YHPEXG8AF87E25MHP4",
+      "commit": "bde9710f45c82f480baab6a6993fe0c96358b395",
+      "report": "[[reports/2026-12-27-vesper-singularity-release.den]]",
+      "verify_result": {
+        "command": "make test",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"A6xUU0HYggfxT52/Lq/l9qeoGFE/aORMVvGBqQSFkqk=\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\"}"
+    closed = json"{\"by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"op_id\":\"01MAXF84F2HPQ27BGQ48EYDQKN\"}"
+    created = json"\"2026-12-27T22:47:37.464Z\""
+    created_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    delegated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    id = json"\"01MAWV080QRQV5Q7YA47XKBBZ5\""
+    number = json"1794292861629204"
+    report = json"{\"commit\":\"bde9710f45c82f480baab6a6993fe0c96358b395\",\"op_id\":\"01MAXF81YHPEXG8AF87E25MHP4\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-27-vesper-singularity-release.den]]\",\"reported_by\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"summary\":\"Released signed and notarized Singularity 0.3.21. Full normal CI passed, tag and all three public asset hashes verified.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-28T04:41:27.947Z\""
+    updated_by = json"\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\""
+    verify_result = json"{\"command\":\"make test\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:ded0f853e21f40784b4230830039bac8daed1d518e8b1fe6a91db5b006b9141d\",\"frontmatter_digest\":\"sha256:2fecfd89504a756966fe5e2c1b356dd6c3dc366dd74d5a58bc79997cf8a5185d\",\"signer\":\"seat:01MAWCRVWE0DJWX0CXBGBJR2JJ\",\"sig\":\"No0iExh917gtMfe2Xdq8805JqFOF7i6D7WXwdK2E4z/XN+TJ7EbDv+gFU6NcMF6wXtE9tfWPIy/ryTmSUn+EAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11283\",\"event\":{\"id\":\"01MAXF857PXZG0YQH0NXJK12MZ\",\"sequence\":11283,\"hash\":\"cfea3db3f5fe2674d7e798befc2a54caa158dd2082785229cc733abe55dbc19e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

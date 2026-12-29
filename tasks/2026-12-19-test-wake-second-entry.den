@@ -1,0 +1,50 @@
+module tasks.`2026-12-19-test-wake-second-entry`
+
+task TestWakeSecondEntry {
+  title "Second attention entry for the wake test"
+  verify $ true
+  brief """
+    ## Outcome
+    A second live task so a wake can show a due entry beside the focused one. Closed with the test.
+
+    Asked: operator 2026-12-19
+
+
+    ## Report from seat:01MA38ERATEFYGZMAP3SDN63H8
+
+    Second live task for the wake test; appeared as a due entry in tests 4 and 6. No code.
+
+    ```json
+    {
+      "op_id": "01MA7MVQR3AA77PRVPHAGBBW5S",
+      "commit": null,
+      "report": "[[reports/2026-12-19-test-wake-second-entry.den]]",
+      "verify_result": {
+        "command": "true",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"5\",\"public_key\":\"Em39z767fc9HEa0ps57aQJ9/IhdOWFhowUEyQxwIJ8A=\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\"}"
+    closed = json"{\"by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"op_id\":\"01MA7MVT19C83R14PZ8XBH2B86\"}"
+    created = json"\"2026-12-19T17:01:46.996Z\""
+    created_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    delegated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    id = json"\"01MA7M17KY2ZEP0Q5BKP3A7WMZ\""
+    number = json"1794292861628427"
+    report = json"{\"commit\":null,\"op_id\":\"01MA7MVQR3AA77PRVPHAGBBW5S\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-19-test-wake-second-entry.den]]\",\"reported_by\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"summary\":\"Second live task for the wake test; appeared as a due entry in tests 4 and 6. No code.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-19T17:16:17.988Z\""
+    updated_by = json"\"seat:01MA38ERATEFYGZMAP3SDN63H8\""
+    verify_result = json"{\"command\":\"true\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:89dd7170c10bef5528accc85817a365186c96b833283e54fc8fbf408622d7b79\",\"frontmatter_digest\":\"sha256:b76d6c8c2011d0751bb5b47ef70409384258db5d8ad6cd4ca56522fad255e919\",\"signer\":\"seat:01MA38ERATEFYGZMAP3SDN63H8\",\"sig\":\"U3EqGaty4HRqsOxu4TddX7V4zV02t5sNExtRDmrqIs9XmauhskTfXW6MZIIQ0rX0aua1WVBEeqa63POmYXUHCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/6866\",\"event\":{\"id\":\"01MA7MVTSKYAHA7FDX1KWSZ4PB\",\"sequence\":6866,\"hash\":\"ef486f3c0e016452b34d0913081bbb7c519e88affd2bbcfd893885fb6af12161\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

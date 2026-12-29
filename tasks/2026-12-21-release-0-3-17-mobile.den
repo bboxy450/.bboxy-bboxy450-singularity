@@ -1,0 +1,55 @@
+module tasks.`2026-12-21-release-0-3-17-mobile`
+
+task Release0317Mobile {
+  title "Release Singularity 0.3.17 with proper release notes and push mobile to TestFlight"
+  verify $ gh release view singularity-v0.3.17 --repo bboxy450/releases
+  brief """
+    ## Outcome
+    Singularity 0.3.17 released from origin/main with real release notes (changes since v0.3.16), notarized, signed tag, GitHub release, cask and site bumped; the mobile app uploaded to TestFlight. Disk cleaned first (7.6 GiB free at start).
+
+    ## Acceptance
+    - Disk above the release gate before building; only idle build dirs removed.
+    - GitHub release singularity-v0.3.17 with zip, .sha256, .asc and written release notes.
+    - Cask and site at 0.3.17.
+    - Mobile build uploaded to TestFlight.
+
+    Asked: operator 2026-12-21
+
+    ## Report from seat:01MADQ5Z4V3BCE1D7DY02GJHBS
+
+    Singularity 0.3.17 released (notarized, signed tag v0.3.17 on 6cf922fa0, GitHub release with written notes, cask f584ed1, site c491d9009 deployed); mobile 0.3.17 build 63 uploaded to TestFlight (mobile 28f33c6). Disk 7.6 → 25 GiB free.
+
+    ```json
+    {
+      "op_id": "01MADXNNCHWMCKW3FMSDGGMHR3",
+      "commit": "6cf922fa0580f70fc54ae7366a111ebc48755dff",
+      "report": "[[reports/2026-12-21-release-0-3-17-mobile.den]]",
+      "verify_result": {
+        "command": "gh release view singularity-v0.3.17 --repo bboxy450/releases",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"EgWr71VNSMP3GsdrGiRPeCvGv3zHBran+PvELBRgtEk=\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\"}"
+    closed = json"{\"by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"op_id\":\"01MADXNR8E668X15RY485CFSB8\"}"
+    created = json"\"2026-12-22T01:53:01.585Z\""
+    created_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    delegated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    id = json"\"01MADQ7D9J2P02B586TXC0ECKJ\""
+    number = json"1794292861628699"
+    report = json"{\"commit\":\"6cf922fa0580f70fc54ae7366a111ebc48755dff\",\"op_id\":\"01MADXNNCHWMCKW3FMSDGGMHR3\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-21-release-0-3-17-mobile.den]]\",\"reported_by\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"summary\":\"Singularity 0.3.17 released (notarized, signed tag v0.3.17 on 6cf922fa0, GitHub release with written notes, cask f584ed1, site c491d9009 deployed); mobile 0.3.17 build 63 uploaded to TestFlight (mobile 28f33c6). Disk 7.6 → 25 GiB free.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-22T03:45:43.521Z\""
+    updated_by = json"\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\""
+    verify_result = json"{\"command\":\"gh release view singularity-v0.3.17 --repo bboxy450/releases\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0c0490f59301fa9e4b2148a101ffa55ccb0124ae419e0cafdec18193b86db145\",\"frontmatter_digest\":\"sha256:24e404f392a3d10ff01616034345b5e33b7d5ab8ecd869ed23dcdd4619934ed7\",\"signer\":\"seat:01MADQ5Z4V3BCE1D7DY02GJHBS\",\"sig\":\"VF/iiznyMHZnfDem9yV7w52H+eCAU/qi38HzNBQyKJqkc2zuPVuhBFObPAvl2Ny2A6/V8HlPHDFCjyVQE6geBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/8457\",\"event\":{\"id\":\"01MADXNS6NFQ0G03SEMYR9TSRE\",\"sequence\":8457,\"hash\":\"e32d9f8d6203624279c435a0d5207d7c661f739880461f73645047767ce243e3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

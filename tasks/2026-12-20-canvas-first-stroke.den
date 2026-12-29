@@ -1,0 +1,56 @@
+module tasks.`2026-12-20-canvas-first-stroke`
+
+task CanvasFirstStroke {
+  title "Reuse Singularity canvas for a disposable first stroke"
+  verify $ make test-first-stroke
+  brief """
+    ## Outcome
+    Use and improve existing canvas capabilities for the optional onboarding sample in tasks/2026-12-20-first-session.den.
+    ## Acceptance
+    Change a brush, draw, reset, keep private. Reuse canvas and WASM where supported. Test unattended. Scope canvas, sample, onboarding integration, attribution and checks.
+    ## Verify
+    make test-first-stroke
+
+    ## Report from seat:01MAA5499KP52GFG5TR7VPJF0V
+
+    Keep First Stroke private and preserve editable Canvas paths
+
+    ```json
+    {
+      "op_id": "01MAACC98WJM93MHXEBYX4R0R7",
+      "commit": "04fc69daecf026ee8349892ae0372aa7d47c99ed",
+      "report": "[[reports/2026-12-20-canvas-first-stroke.den]]",
+      "verify_result": {
+        "command": "make test-first-stroke",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Keep First Stroke private and preserve editable Canvas paths",
+            "reference": "reports/2026-12-20-canvas-first-stroke.den — make test-first-stroke exited 0 for WASM, Canvas import and ink preview. Negative controls reject lost strokes and unchanged brushes. Chromium at 375 px showed 8→10→10→9→"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"ba7+nzvHhzbkq9sxgK+U0wtadPy1lIl9tuBc/BfqIg0=\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\"}"
+    closed = json"{\"by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"op_id\":\"01MAACCCA2E983R8PV6RK5SVGH\"}"
+    created = json"\"2026-12-20T17:21:06.152Z\""
+    created_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    delegated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    id = json"\"01MAA7HABMSS2A87PFG4E6GS9B\""
+    number = json"1794292861628473"
+    report = json"{\"commit\":\"04fc69daecf026ee8349892ae0372aa7d47c99ed\",\"op_id\":\"01MAACC98WJM93MHXEBYX4R0R7\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-20-canvas-first-stroke.den]]\",\"reported_by\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"summary\":\"Keep First Stroke private and preserve editable Canvas paths\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-20T18:45:47.196Z\""
+    updated_by = json"\"seat:01MAA5499KP52GFG5TR7VPJF0V\""
+    verify_result = json"{\"command\":\"make test-first-stroke\",\"evidence\":[{\"criterion\":\"Keep First Stroke private and preserve editable Canvas paths\",\"reference\":\"reports/2026-12-20-canvas-first-stroke.den — make test-first-stroke exited 0 for WASM, Canvas import and ink preview. Negative controls reject lost strokes and unchanged brushes. Chromium at 375 px showed 8→10→10→9→\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:07e8888c9ba7c1e663c7189c7b008047a93731b9bc189dc9f04e9afe92afe704\",\"frontmatter_digest\":\"sha256:7a2d0d58f8b15cbba898079a52faef118fcba939d30ac50c4e46fca7a1d2e009\",\"signer\":\"seat:01MAA5499KP52GFG5TR7VPJF0V\",\"sig\":\"Oz832NcPAxoMOmhCIWtlXUC/2faxwcdD0opH121ntIiE3O62gsvP7udKfYs1s4Rvv7fo7MHFvgnq6d+yNyPSCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/7209\",\"event\":{\"id\":\"01MAACCD5P14JEENCR507XRYK8\",\"sequence\":7209,\"hash\":\"122ece5011a51b590e8c2939980a79b25911a58b9f8830792576bec87f4a9106\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

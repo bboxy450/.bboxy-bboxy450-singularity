@@ -1,0 +1,51 @@
+module tasks.`2026-12-23-velvet-lantern`
+
+task VelvetLantern {
+  title "Rebuild Velvet Glitch as a wordless Lanternkit 3D world"
+  verify $ make -C /Users/feral/mydev/bboxy450-velvet-glitch verify
+  brief """
+    Outcome — replace reading-first public demo with an intuitive 3D gameplay experience using Lanternkit. Acceptance — movement, visual mechanics, mobile, no reading needed, verify live deployment at the existing public Pages site. Scope separate Velvet Glitch repo. Verify make -C /Users/feral/mydev/bboxy450-velvet-glitch verify.
+
+    ## Report from seat:01MAJS9P2JKHPQMGPAJXTTXGP3
+
+    Wordless Velvet Glitch live and verified
+
+    ```json
+    {
+      "op_id": "01MAKAW5JPZ30MND727MRT4RJF",
+      "commit": null,
+      "report": "[[reports/2026-12-23-velvet-lantern.den]]",
+      "verify_result": {
+        "command": "make -C /Users/feral/mydev/bboxy450-velvet-glitch verify",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Wordless Velvet Glitch live and verified",
+            "reference": "reports/2026-12-23-velvet-lantern.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"jj23WYYKWdZPDwogvHpQRzQdHPUMxCy3ETsSjM6dYi4=\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\"}"
+    closed = json"{\"by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"op_id\":\"01MAKAW86VFKSXPBKM34VSFVAE\"}"
+    created = json"\"2026-12-24T05:47:16.574Z\""
+    created_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    delegated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    id = json"\"01MAK9DRFYPHXBXS2J9E0JRTA3\""
+    number = json"1794292861628977"
+    report = json"{\"commit\":null,\"op_id\":\"01MAKAW5JPZ30MND727MRT4RJF\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-23-velvet-lantern.den]]\",\"reported_by\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"summary\":\"Wordless Velvet Glitch live and verified\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MAJS9013TMQ2A3CG3WE7C2G2\""
+    updated = json"\"2026-12-24T06:12:39.928Z\""
+    updated_by = json"\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\""
+    verify_result = json"{\"command\":\"make -C /Users/feral/mydev/bboxy450-velvet-glitch verify\",\"evidence\":[{\"criterion\":\"Wordless Velvet Glitch live and verified\",\"reference\":\"reports/2026-12-23-velvet-lantern.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:20b9a29f979bcac8e8808600e9c061a89c317265acc951b001a7a3e7e646d452\",\"frontmatter_digest\":\"sha256:43a7a0e16dfed66b39f916d36674038043e45a922821ea450a7934e17cba6876\",\"signer\":\"seat:01MAJS9P2JKHPQMGPAJXTTXGP3\",\"sig\":\"5u5xVR1wFXsTK92W/WJrWHuCFethcDDPd13EVrllwlgyxBwRqOCllVQ2zhc/TjW8A2YnCTJ9Zv8g5MUOnX2KDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10117\",\"event\":{\"id\":\"01MAKAW8ZCFTB6RZA5D8W6JWF7\",\"sequence\":10117,\"hash\":\"9a2c4d1d481acc55aacdf5124f7d04282c7594e8cc9f43a61a3a79bbf63ac5b1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

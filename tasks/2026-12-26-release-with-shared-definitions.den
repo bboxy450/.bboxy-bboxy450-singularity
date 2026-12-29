@@ -1,0 +1,74 @@
+module tasks.`2026-12-26-release-with-shared-definitions`
+
+task ReleaseWithSharedDefinitions {
+  title "Release Singularity with shared Python definitions, then brew upgrade and restart with seats restored"
+  verify $ brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c "import json,sys; print(json.load(sys.stdin)['casks'][0]['installed'])"
+  paths "Cargo.toml", "Cargo.lock", "crates/", "Makefile", "scripts/", "site/", ".bboxy/"
+  brief """
+    ## Outcome
+    Operator, 2026-12-26: after [[tasks/2026-12-26-python-shared-definitions]] lands, cut a new minor release that contains it. Then tell the Codex session running in iTerm to upgrade the package with Homebrew, restart Singularity, restore all sessions, and notify each restored session that it was restarted.
+
+    ## Acceptance
+    - The release is signed, notarized, on GitHub, and the cask points at it.
+    - The installed cask version equals the new release after the upgrade.
+    - Singularity is running the new build with the seats that were open before the restart.
+    - Each restored seat received a message saying it was restarted.
+
+    ## Boundary
+    The restart is done by the iTerm Codex session, never by this seat on itself and never through launchctl. Starts only after the feature task's commit is on main.
+
+    ## Report from seat:01MAV42CSXPZMRZ0E0EJ62CAZQ
+
+    Singularity 0.3.20 (with @shared Python definitions) released signed and notarized, cask bumped, site deployed; brew upgraded to 0.3.20; keep-seats restart done by the iTerm Codex session, seats restored and notified. After restart: installed version 0.3.20, @shared defined in one run and called in the next.
+
+    ```json
+    {
+      "op_id": "01MAV91J5GTZBCHW0SY4TH6J5C",
+      "commit": "9ff17393af1e79b402c9b69b93c8c13f6c696741",
+      "report": "[[reports/2026-12-27-release-0-3-20.den]]",
+      "verify_result": {
+        "command": "brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c \"import json,sys; print(json.load(sys.stdin)['casks'][0]['installed'])\"",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "The release is signed, notarized, on GitHub, and the cask points at it.",
+            "reference": "https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.20 ; cask https://github.com/bboxy450/homebrew-tap/commit/5aa170f9841defb1c202053ec2ca09b968a6ae67 ; reports/2026-12-27-release-0-3-20.den"
+          },
+          {
+            "criterion": "The installed cask version equals the new release after the upgrade.",
+            "reference": "verify prints 0.3.20; Info.plist CFBundleShortVersionString 0.3.20"
+          },
+          {
+            "criterion": "Singularity is running the new build with the seats that were open before the restart.",
+            "reference": "pid 45979 ~/Applications/Singularity.app --recover-seats started 00:13:08; this seat restored under 01MAV42CSXPZMRZ0E0EJ62CAZQ generation 2; iTerm Codex: 4 of 4 seats back under original IDs"
+          },
+          {
+            "criterion": "Each restored seat received a message saying it was restarted.",
+            "reference": "message 01MAV8ZRNDMAHYPCG78NMSHR7A in this inbox, seq 1797 to seat 01MASVSV22MYRN5HFXHD412X3F; iTerm Codex reports ctl accepted a notice for each of the 4"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"z04Q8WfFtFKd6PiHS9a8SvTnaZql+lo5tW1xcY6bdgo=\",\"signer\":\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\"}"
+    closed = json"{\"by\":\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\",\"op_id\":\"01MAV91TADYAEKTHRYYWA3WZTE\"}"
+    created = json"\"2026-12-27T06:49:50.309Z\""
+    created_by = json"\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\""
+    delegated_by = json"\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\""
+    id = json"\"01MAV46FQ6851R0DJZGEDTJC2E\""
+    number = json"1794292861629177"
+    report = json"{\"commit\":\"9ff17393af1e79b402c9b69b93c8c13f6c696741\",\"op_id\":\"01MAV91J5GTZBCHW0SY4TH6J5C\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-27-release-0-3-20.den]]\",\"reported_by\":\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\",\"summary\":\"Singularity 0.3.20 (with @shared Python definitions) released signed and notarized, cask bumped, site deployed; brew upgraded to 0.3.20; keep-seats restart done by the iTerm Codex session, seats restored and notified. After restart: installed version 0.3.20, @shared defined in one run and called in the next.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-27T08:14:42.781Z\""
+    updated_by = json"\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\""
+    verify_result = json"{\"command\":\"brew info --cask --json=v2 bboxy450/tap/singularity | python3 -c \\\"import json,sys; print(json.load(sys.stdin)['casks'][0]['installed'])\\\"\",\"evidence\":[{\"criterion\":\"The release is signed, notarized, on GitHub, and the cask points at it.\",\"reference\":\"https://github.com/bboxy450/releases/releases/tag/singularity-v0.3.20 ; cask https://github.com/bboxy450/homebrew-tap/commit/5aa170f9841defb1c202053ec2ca09b968a6ae67 ; reports/2026-12-27-release-0-3-20.den\"},{\"criterion\":\"The installed cask version equals the new release after the upgrade.\",\"reference\":\"verify prints 0.3.20; Info.plist CFBundleShortVersionString 0.3.20\"},{\"criterion\":\"Singularity is running the new build with the seats that were open before the restart.\",\"reference\":\"pid 45979 ~/Applications/Singularity.app --recover-seats started 00:13:08; this seat restored under 01MAV42CSXPZMRZ0E0EJ62CAZQ generation 2; iTerm Codex: 4 of 4 seats back under original IDs\"},{\"criterion\":\"Each restored seat received a message saying it was restarted.\",\"reference\":\"message 01MAV8ZRNDMAHYPCG78NMSHR7A in this inbox, seq 1797 to seat 01MASVSV22MYRN5HFXHD412X3F; iTerm Codex reports ctl accepted a notice for each of the 4\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:923cde63ca00622b62b8e463fe68cdb1b4ad101cd78cf7dfcf763811beebe127\",\"frontmatter_digest\":\"sha256:7597bc4369c9b378a14e5341744a43c77e5c56cc87beaf1482f2734140cd7826\",\"signer\":\"seat:01MAV42CSXPZMRZ0E0EJ62CAZQ\",\"sig\":\"FBwwEiR/bGKU2XEpQaAjLTevGDPbeYcJYlXDKrlrFxU6YnUeXRizoDBCwBk270Onay3G2VzlviiV33P6s4qEBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11158\",\"event\":{\"id\":\"01MAV91X72ZSPTHQ6ZQ1QMW3DP\",\"sequence\":11158,\"hash\":\"c6373ef86528ec87254563b8587118c3e1bce9bd02a4ddca61b959992073a670\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
