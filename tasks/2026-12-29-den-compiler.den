@@ -38,14 +38,15 @@ task Work {
     delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
     id = json"\"01MB1J7X4QAV1FXRH8NNJXB7M3\""
     number = json"1794292861629306"
+    rejection = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"reason\":\"Acceptance cannot resolve the reported Singularity commit in the running host. git fetch origin main and git merge-base --is-ancestor verified both signed commits on origin/main. Retain the original code SHAs. Re-submit after host supports linked checkout verification (feef3a56b). No deployment or code change required.\"}"
     report = json"{\"commit\":\"35ff02c6906ad1f8d92386286a7931028d6ec283\",\"op_id\":\"01MB1JP77YCJZ4B86N2ZKT4EFS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-den-compiler.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. Removed duplicate semanti\",\"verify_revision\":0}"
     role = json"\"oracle\""
-    status = Reported
+    status = Rejected
     swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
-    updated = json"\"2026-12-29T18:58:33.516Z\""
+    updated = json"\"2026-12-29T19:00:23.752Z\""
     updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
     verify_result = json"{\"command\":\"cargo nextest run -p bboxy450-den --lib\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. \"}],\"exit_code\":0}"
-    provenance = json"{\"digest\":\"sha256:c7053e9c8a52aa3aa04533336fa7fa9a90a508a315a7f82f8d4874202c5b8c94\",\"frontmatter_digest\":\"sha256:5cce91ce00cfaa1fa3c673ac432bc5ad4ec2dc5d8b34501176d8718a67b02460\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"mrJalIrj9RvBbSrGkB8HIvdGWjHsQOSZwpDGUOH4NuixfFPAZCLWEMBTC9GmKPC6DUNbTW89vc/oeHZxwx+ICA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11927\",\"event\":{\"id\":\"01MB1JP8H2E3PCKNVJWSFRDWPJ\",\"sequence\":11927,\"hash\":\"5e354125b6051c86b6ad9d8fa76b24ca8dd0c51bb9372b1ec8d022f5c23d859a\"}}"
+    provenance = json"{\"digest\":\"sha256:c7053e9c8a52aa3aa04533336fa7fa9a90a508a315a7f82f8d4874202c5b8c94\",\"frontmatter_digest\":\"sha256:95d0a851c0f99c7624da120f2704c4bed3b2e93957fa053b54f3a067ae7a97df\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"U5Y0BT5HdloaJlozaP9H0vwpHi9i/20sKy3qmTH4ApV8Mt2T5vlll3ULMZoxYfWvohH8SIYuywd7UanRkcv9AA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11948\",\"event\":{\"id\":\"01MB1JSM6408TAHJFDT44TRQ79\",\"sequence\":11948,\"hash\":\"6de832bfca0aa5e5f9a53f68e693624ff2251be2adfebc89af1d6282f14684de\"}}"
     body_tail = json"\"\\n\""
   }
 }
