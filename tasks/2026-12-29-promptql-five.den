@@ -1,0 +1,55 @@
+module tasks.`2026-12-29-promptql-five`
+
+task PromptqlFive {
+  title "Five small PromptQL improvements for Singularity and harness"
+  verify $ make test-promptql
+  paths "crates/", "scripts/", "Makefile", "prompts/", "harness/", "ATTRIBUTION.md"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Use braindrain on PromptQL to implement five minimal improvements to SQL discovery, prompts and synchronization in Singularity and harness. Keep grants intact. No full make land. Acceptance: exercise all five through targeted unattended checks including real SQL, inspect prompt output and reject stale or unauthorized results. Verify using harness SQL tests and check the launch skill and orientation against live data.
+
+    ## Report from seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+
+    Three read-only coordination views, filtered sql.tables and shorter SQL guidance landed in both signed main branches. Two targeted tests and live query checks passed.
+
+    ```json
+    {
+      "op_id": "01MB1PPJ30B9GGR5SQE6W6S683",
+      "commit": "61f288700484ac427462ba3e82fbcea3ec0d831c",
+      "report": "[[reports/2026-12-29-promptql-five.den]]",
+      "verify_result": {
+        "command": "cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \"test(python_execute::tests::sql_)\"",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Five coordination improvements",
+            "reference": "Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352, 2/2 passed. Live SQL matched 56/56 deliveries and 430 MCP calls. reports/2026-12-29-promptql-five.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"crates/bboxy450-harness\",\"crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md\"]"
+    assignee = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    created = json"\"2026-12-29T20:02:58.388Z\""
+    created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    id = json"\"01MB1PC6CVVKKNEMDVYQTZHRQD\""
+    number = json"1794292861629338"
+    report = json"{\"commit\":\"61f288700484ac427462ba3e82fbcea3ec0d831c\",\"op_id\":\"01MB1PPJ30B9GGR5SQE6W6S683\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-promptql-five.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Three read-only coordination views, filtered sql.tables and shorter SQL guidance landed in both signed main branches. Two targeted tests and live query checks passed.\",\"verify_revision\":1}"
+    role = json"\"solo\""
+    status = Reported
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T20:08:38.479Z\""
+    updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    verify = json"\"cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \\\"test(python_execute::tests::sql_)\\\"\""
+    verify_result = json"{\"command\":\"cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \\\"test(python_execute::tests::sql_)\\\"\",\"evidence\":[{\"criterion\":\"Five coordination improvements\",\"reference\":\"Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352, 2/2 passed. Live SQL matched 56/56 deliveries and 430 MCP calls. reports/2026-12-29-promptql-five.den\"}],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:d97d2f020bdb330ddfe35e1c6c966779f85b1af96b22e86705e3977de9d88a3f\",\"frontmatter_digest\":\"sha256:495e4c6c06f24d757df21e899315be10839b01e81cc0f70b2fd3972477599705\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"Fhp6wvrhUfCP7KcSdEMR1OSe/SihebSBkwf+uJDkojye5WnHzJ7evktGdVFENBNZXsflgbOl+0+K82Bs2CfNCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12055\",\"event\":{\"id\":\"01MB1PPJXXXB7VH31WANKXSKMG\",\"sequence\":12055,\"hash\":\"5ade6618c1d18b7bcfa8048766ad2dd1cee390df6f3bcb705ff15409fc3449b6\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
