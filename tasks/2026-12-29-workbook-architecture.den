@@ -1,0 +1,57 @@
+module tasks.`2026-12-29-workbook-architecture`
+
+task WorkbookArchitecture {
+  title "Architectural tidy-up — compose agents and workbooks as verifiable Den steps"
+  verify $ make test-workbook-graph
+  paths "crates/bboxy450-den/", "crates/bbt-mux/", "crates/bboxy450-harness/", "crates/bbt-ui/", "docs/den/", "verification/", "Makefile"
+  brief """
+    ROLE: ARCHITECT
+    ## Outcome
+
+    Make a workbook one executable Den step at any scale. Replace the prose that connects separate tools with checked dependencies, without losing the freedom to change the tools. Start from [[tasks/2026-12-29-den-workbook-steps]] and [[specs/philosophy]].
+
+    ## Problem and boundary
+
+    At bboxy450-workbooks revision 0b11ad362c2729be503f9346caba0e4c92fa0976, workbooks/3d-vibe-manufacturing/3d-vibe-manufacturing.den tells the reader which modeling and printing steps to run. The real safety check lives in workbooks/3d-printing/printing.py:16–35. Preserve the byte check, the distinction between digital and physical evidence and the ability to run each workbook alone.
+
+    Own the design, contracts and migration. Split implementation into independently verifiable changes in the owning repositories. No release, physical actuation, credential changes or live infrastructure operations in this task.
+
+    ## Contract
+
+    1. A step declares intent, named inputs, outputs, acceptance checks and evidence. A function, an agent, a WASM servitor and a child workbook can implement the same interface. Give each instance a stable identity and each attempt a distinct run ID.
+    2. Compile input references into dependency edges. Allow parallel branches, joins, optional inputs and explicit ordering for effects. Reject unknown ports, incompatible types and unbounded cycles with source locations. Model genuine feedback as an explicit bounded iteration with a stop condition and an owner.
+    3. Pass immutable references across edges. Bind output identity, digest, schema, producer, input revisions, check and evidence. Keep large bytes in their source store. Resolve with the reader’s grants. Pin inferred choices for replay. A changed or unavailable source must be visible to the consumer.
+    4. Keep communication independent of scheduling. Participants can ask questions or exchange feedback at any point within their grants. Messages carry run, step and artifact references. Events announce observations. Only a verified output satisfies a required input. A delivered message, a wake or a claim of success cannot complete a step.
+    5. Reuse Den for intent, IR for observations, existing messaging for conversation, existing artifact storage for bytes and SQL for inspection. Identify the owner of every mutable fact. Preserve durable delivery, authority and receipt semantics. Remove redundant prompt assembly, manual handoffs and duplicate state wherever the shared contract replaces them.
+    6. A changed input invalidates only downstream results that used it. Preserve unrelated branches. Handle cancellation, duplicate and late completion, A → B → A and restart. Reconcile an uncertain external effect before retrying. Replaying history must never repeat a physical action.
+
+    ## First vertical slice
+
+    Model and select a printer profile independently. Inspect the mesh. Slice only when the reviewed mesh and profile are both available. Return a checked toolpath and leave physical manufacture separate. Then substitute video editing to test generality. Two edits share a catalog, receive timed feedback independently and preserve the accepted revision of each cut.
+
+    ## Acceptance and migration
+
+    - Publish a versioned Den example, input and output contract, event vocabulary and source-to-evidence query. Trace one output back to the exact attempt and forward to all consumers. Show the same state through Python, SQL and the workbook UI. Teach it through workbooks_orient.
+    - Run an old guide and its migrated equivalent on the same fixture. A one-byte mesh change prevents slicing. A changed profile recomputes the toolpath without rebuilding the mesh. A duplicate completion, out-of-order feedback or disconnected peer cannot silently advance the graph. A nested workbook and a single function can substitute for each other under the same checks.
+    - Exercise an interrupted run and restart with a fake external effect. Assert one effect, no lost evidence and no global barrier for unrelated branches. Model stateful contracts in Yarn and TLC with broken controls, explicit bounds and fairness. Include real API witnesses and unattended end-to-end checks.
+    - Keep legacy workbooks readable during migration. Inventory what can be deleted, measure repeated reads and prompt bytes, and document the rollback. Stop adding abstractions if the second workflow requires a second scheduler.
+
+    ## Verification
+
+    Add make test-workbook-graph to Singularity as the acceptance command. It must run the graph, negative controls, provider failures, replay and both workflow fixtures without credentials, printers or operator interaction. Existing workbook tests remain a baseline. Report the exact commands, revisions, artifact hashes, counters and remaining unmodeled behavior.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    created = json"\"2026-12-29T21:44:14.185Z\""
+    created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    id = json"\"01MB1W5KPH5G9VK7WR4X35GVJS\""
+    number = json"1794292861629409"
+    status = Open
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T21:44:14.185Z\""
+    updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    provenance = json"{\"digest\":\"sha256:29d4a852ff650def4207e9a8c030d4aadf1093fdd125b494c153e39472c92df0\",\"frontmatter_digest\":\"sha256:3e5002579a3368d039e37b1cf1d14fd3a479a74c0abb48b05716c2aa33fd6aa6\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"X1lAWCGEbDgxbV0EDAbNsOCFahyG2CiHBlqGBK+NErjX6FdePqOEVFREkJGnh/nAI9d4MSHnWCskkKFvYoWACg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12437\",\"event\":{\"id\":\"01MB1W5M747P6S8Q2ZSFTFHCCX\",\"sequence\":12437,\"hash\":\"431480103e1c9e7cbb72bc46bc4d395fdbdf3156ad3b176c1d58a3edcc575987\"}}"
+  }
+}
