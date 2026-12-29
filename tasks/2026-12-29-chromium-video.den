@@ -27,24 +27,52 @@ task ChromiumVideo {
       }
     }
     ```
+
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Signed Den checkpoint contains the playback result and source commit 9c7cb222da5e1d4acd9a3d78660524df36a6f360. Verified the source signature and ancestry on Singularity origin/main separately because this host checks only Den origin/main.
+
+    ```json
+    {
+      "op_id": "01MB1KMW1BR21V4ZEWCPF5CXH0",
+      "commit": "6e290243ef145f76621930def406626a3b2a0893",
+      "report": "[[reports/2026-12-29-chromium-video.den]]",
+      "verify_result": {
+        "command": "python3 scripts/test-browser-video.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Enable feed video in built-in Chromium",
+            "reference": "python3 scripts/test-browser-video.py exited 0 with H264 + AAC playback 0.511364 14 300. The private host decoded generated MP4, responded to scrolling and capture and delivered ticketed frames. make test-licenses, git diff --cached --check and git verify-commit exited 0. packaging/macos/browser-video.m and scripts/bundle-browser.sh provide the private media transport. session.rs selects it at initial open. Updated Makefile, CEF README, BrowserHost formal contract and implementation test. No external window, personal profile or voice changes. Removed the temporary test log. Actual X post and release bundle not tested yet. Full CI underway on b03e7b971bfc891950b03b1e5fd735d8589916a3."
+          },
+          {
+            "criterion": "Signed code and Den histories",
+            "reference": "Signed Den checkpoint contains the playback result and source commit 9c7cb222da5e1d4acd9a3d78660524df36a6f360. Verified the source signature and ancestry on Singularity origin/main separately because this host checks only Den origin/main."
+          }
+        ]
+      }
+    }
+    ```
     """
 
   managed {
     assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4av7PPjbLTkB20ZK6xe5U5ca6+5xGXvHCnU3I5gU82E=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB1KN0KP4MVQVXAAPFT4QWAX\"}"
     created = json"\"2026-12-29T19:03:10.793Z\""
     created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     id = json"\"01MB1JYPX28ZM9NXQGR2Y97N3N\""
     number = json"1794292861629326"
-    report = json"{\"commit\":\"9c7cb222da5e1d4acd9a3d78660524df36a6f360\",\"op_id\":\"01MB1KKA9DBDFED5T92ZMDRDKZ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-chromium-video.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"In-pane feed video landed for fresh X and Twitter browsers with installed Chrome.\",\"verify_revision\":0}"
+    report = json"{\"commit\":\"6e290243ef145f76621930def406626a3b2a0893\",\"op_id\":\"01MB1KMW1BR21V4ZEWCPF5CXH0\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-chromium-video.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Signed Den checkpoint contains the playback result and source commit 9c7cb222da5e1d4acd9a3d78660524df36a6f360. Verified the source signature and ancestry on Singularity origin/main separately because this host checks only Den origin/main.\",\"verify_revision\":0}"
     role = json"\"solo\""
-    status = Reported
+    status = Done
     swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
-    updated = json"\"2026-12-29T19:14:26.407Z\""
+    updated = json"\"2026-12-29T19:15:22.629Z\""
     updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
-    verify_result = json"{\"command\":\"python3 scripts/test-browser-video.py\",\"evidence\":[{\"criterion\":\"Enable feed video in built-in Chromium\",\"reference\":\"python3 scripts/test-browser-video.py exited 0 with H264 + AAC playback 0.511364 14 300. The private host decoded generated MP4, responded to scrolling and capture and delivered ticketed frames. make test-licenses, git diff --cached --check and git verify-commit exited 0. packaging/macos/browser-video.m and scripts/bundle-browser.sh provide the private media transport. session.rs selects it at initial open. Updated Makefile, CEF README, BrowserHost formal contract and implementation test. No external window, personal profile or voice changes. Removed the temporary test log. Actual X post and release bundle not tested yet. Full CI underway on b03e7b971bfc891950b03b1e5fd735d8589916a3.\"}],\"exit_code\":0}"
-    provenance = json"{\"digest\":\"sha256:5b4a11285b18cf2c8592d17ad519c03e1395b6ac3f55abf9e09fc7ffcdce25bb\",\"frontmatter_digest\":\"sha256:292166929aa5cb94a1a90dc55ffd58eb80bcc09ae412d4ed7d18f760493fc6ef\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"opqSbonzAXj7FOFen+PH99DPl6GhCTy9vigszggBrMizheSmZrsusQAS5QWNlPN0oRHPSrYybnpdJ/jYriANAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12011\",\"event\":{\"id\":\"01MB1KKB2R16G0H9W7NQEM7XRR\",\"sequence\":12011,\"hash\":\"3321fa460c603b5b5b7f1a0716983e41220a46a9655f9e9d3c42cd6ef1ea6593\"}}"
+    verify_result = json"{\"command\":\"python3 scripts/test-browser-video.py\",\"evidence\":[{\"criterion\":\"Enable feed video in built-in Chromium\",\"reference\":\"python3 scripts/test-browser-video.py exited 0 with H264 + AAC playback 0.511364 14 300. The private host decoded generated MP4, responded to scrolling and capture and delivered ticketed frames. make test-licenses, git diff --cached --check and git verify-commit exited 0. packaging/macos/browser-video.m and scripts/bundle-browser.sh provide the private media transport. session.rs selects it at initial open. Updated Makefile, CEF README, BrowserHost formal contract and implementation test. No external window, personal profile or voice changes. Removed the temporary test log. Actual X post and release bundle not tested yet. Full CI underway on b03e7b971bfc891950b03b1e5fd735d8589916a3.\"},{\"criterion\":\"Signed code and Den histories\",\"reference\":\"Signed Den checkpoint contains the playback result and source commit 9c7cb222da5e1d4acd9a3d78660524df36a6f360. Verified the source signature and ancestry on Singularity origin/main separately because this host checks only Den origin/main.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7eaf28ff176bdce35fdcedd6c7dfaa0710ebf640309d35b555a0880aab6569d0\",\"frontmatter_digest\":\"sha256:94c6844d1970dec1f6c6336ae0211c9312e7063b49f95560fdcc6514cf991295\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"xKDZOSb+9xROavMmrIXCoXexH+s6cwnccL/h5+oDo1UcwJZ/IZvaoezV2og7BhoQmZiehfnrhCFvslMqcAAMCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12020\",\"event\":{\"id\":\"01MB1KN23YVTZ21BZ1F2H49BJE\",\"sequence\":12020,\"hash\":\"065f3de4d327d43ee9a6d14a077daa54df4ab51442862348cb49af8e5a6eb9dc\"}}"
     body_tail = json"\"\\n\""
   }
 }
