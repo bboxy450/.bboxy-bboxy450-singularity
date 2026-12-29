@@ -5,6 +5,28 @@ task PublicSingularityDen {
   verify $ git -C .bboxy ls-remote origin refs/heads/main
   brief """
     Use .bboxy-<code repo> naming, dot fallback if needed. Preserve local state and separate source tracking. Verify public tree, fresh checkout and main. Exclude private state and history.
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Moved Singularity records into a separate public Den. Code pins the signed snapshot for builds.
+
+    ```json
+    {
+      "op_id": "01MB1H171KG8ESXZYEKJMJV7N9",
+      "commit": "feef3a56b10669a446ca1b5998cd2a5698006d39",
+      "report": "[[reports/2026-12-29-public-singularity-den.den]]",
+      "verify_result": {
+        "command": "git -C .bboxy ls-remote origin refs/heads/main",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Move Singularity Den to a standalone public .bboxy-bboxy450-singularity repo",
+            "reference": "GitHub PUBLIC. git -C .bboxy ls-remote origin refs/heads/main exited 0 at 075dcad38b766b08b69bfa9a8f3bbdf61e8f8aae. Removed 922 code paths, added one gitlink. Signed fresh clone contained 1318 files. No local reports or private history. Verified all 1317 pre-migration live hashes, preserved concurrent edits. Git signature checks, git diff --check, independent signed commit in a scratch clone, sh -n scripts/records-push.sh, python3 scripts/test-shared-den.py and 11 harness-submodule tests exited 0. Added separate code and Den ancestry checks after the previous binary refused a landed code SHA. Rust verification pending release CI."
+          }
+        ]
+      }
+    }
+    ```
     """
 
   managed {
@@ -15,11 +37,14 @@ task PublicSingularityDen {
     delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     id = json"\"01MB1GDTKJ1F16ZNE1M4TEQKXN\""
     number = json"1794292861629260"
+    report = json"{\"commit\":\"feef3a56b10669a446ca1b5998cd2a5698006d39\",\"op_id\":\"01MB1H171KG8ESXZYEKJMJV7N9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-public-singularity-den.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Moved Singularity records into a separate public Den. Code pins the signed snapshot for builds.\",\"verify_revision\":0}"
     role = json"\"solo\""
-    status = Claimed
+    status = Reported
     swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
-    updated = json"\"2026-12-29T18:19:02.630Z\""
+    updated = json"\"2026-12-29T18:29:36.564Z\""
     updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
-    provenance = json"{\"digest\":\"sha256:29e808f13bc670afcb9191dd35f240a296a2cb0b7a9b0f3c4aaa30a7ea9e47b2\",\"frontmatter_digest\":\"sha256:ea9c9dd8fce7a10987cc3e2d0a3e567ccf24fc88324f5d83eb23d6f410060722\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"DqkMwv8RFHX/sPHM/DPH27PPVeGmJsV9S2hfhvcaV3PZ+u/TI21oL5yKz8jUfLFlfoyQ3FJHnCItsXkhEOtGDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11606\",\"event\":{\"id\":\"01MB1GDXAZ04R2B9EN2SEFCBDV\",\"sequence\":11606,\"hash\":\"b05ede882a76a50b55e870ac2cf90b00d398804c8460de5c4c19d07f249e71a6\"}}"
+    verify_result = json"{\"command\":\"git -C .bboxy ls-remote origin refs/heads/main\",\"evidence\":[{\"criterion\":\"Move Singularity Den to a standalone public .bboxy-bboxy450-singularity repo\",\"reference\":\"GitHub PUBLIC. git -C .bboxy ls-remote origin refs/heads/main exited 0 at 075dcad38b766b08b69bfa9a8f3bbdf61e8f8aae. Removed 922 code paths, added one gitlink. Signed fresh clone contained 1318 files. No local reports or private history. Verified all 1317 pre-migration live hashes, preserved concurrent edits. Git signature checks, git diff --check, independent signed commit in a scratch clone, sh -n scripts/records-push.sh, python3 scripts/test-shared-den.py and 11 harness-submodule tests exited 0. Added separate code and Den ancestry checks after the previous binary refused a landed code SHA. Rust verification pending release CI.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9d28ecbcfa8e396679a67a3943de4618bea22509b1a42ddfe28876d5132b4b56\",\"frontmatter_digest\":\"sha256:20388e8062ec473d8f58829b188bfc6bdf34380550518ef87337f9a6aaba070e\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"zp4D5T7Mhu3q9l2Nq3VxdXZ0yhD6nSbX80cARAQ2J0eIMsxkeMb4foGkbYDJWwuNEVdeZe+j5NfyoyYxnoYlAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11682\",\"event\":{\"id\":\"01MB1H18B854453FV18B7PQRM3\",\"sequence\":11682,\"hash\":\"01c3789bf331cfa36454e079af0f447d55a5cd9cbf7a6c98416ac4af05fbea2b\"}}"
+    body_tail = json"\"\\n\""
   }
 }
