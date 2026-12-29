@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-den-closeout`
+
+task Work {
+  title "Accept and close all Den session tasks"
+  verify $ assert all(bboxy.task_status(task_path=t)["metadata"]["status"] == "done" for t in store["den_tasks"])
+  paths "tasks/2026-12-29-conflict-round.den", "tasks/2026-12-29-den-standard.den", "tasks/2026-12-29-den-paper.den", "tasks/2026-12-29-den-compiler.den", "tasks/2026-12-29-den-review-types.den", "tasks/2026-12-29-den-review-notation.den", "tasks/2026-12-29-den-review-lineage.den", "tasks/2026-12-29-den-review-attestations.den", "tasks/2026-12-29-den-review-temporal.den", "tasks/2026-12-29-den-review-proof.den", "tasks/2026-12-29-den-review-schemas.den", "tasks/2026-12-29-den-review-agents.den", "tasks/2026-12-29-den-review-interoperability.den", "tasks/2026-12-29-den-review-conformance.den"
+  brief """
+    Verify all fourteen session task records and complete acceptance and closure using signed evidence. No code or deployment changes.
+
+    ## Report from seat:01MB1J05KC5BME9HBF3B8HGJGP
+
+    All fourteen prior tasks read back done. Compiler 35/35, website byte comparison exit 0. Both signed code SHAs checked on main. Den checkpoint 7285603042fee0fbb1e0d40e95ca71d703aea89f links each original code SHA to its task report. No code
+
+    ```json
+    {
+      "op_id": "01MB1JY8QXBZGEPS3JPJVEZVGY",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-closeout.den]]",
+      "verify_result": {
+        "command": "assert all(bboxy.task_status(task_path=t)[\"metadata\"][\"status\"] == \"done\" for t in store[\"den_tasks\"])",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Observed result",
+            "reference": "All fourteen prior tasks read back done. Compiler 35/35, website byte comparison exit 0. Both signed code SHAs checked on main. Den checkpoint 7285603042fee0fbb1e0d40e95ca71d703aea89f links each original code SHA to"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JYBTQWDSA4W545ZZEVSHC\"}"
+    created = json"\"2026-12-29T19:01:15.163Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1JV607QMP59MH884T300DN\""
+    number = json"1794292861629323"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1JY8QXBZGEPS3JPJVEZVGY\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-den-closeout.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"All fourteen prior tasks read back done. Compiler 35/35, website byte comparison exit 0. Both signed code SHAs checked on main. Den checkpoint 7285603042fee0fbb1e0d40e95ca71d703aea89f links each original code SHA to its task report. No code\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T19:03:00.055Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"assert all(bboxy.task_status(task_path=t)[\\\"metadata\\\"][\\\"status\\\"] == \\\"done\\\" for t in store[\\\"den_tasks\\\"])\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"All fourteen prior tasks read back done. Compiler 35/35, website byte comparison exit 0. Both signed code SHAs checked on main. Den checkpoint 7285603042fee0fbb1e0d40e95ca71d703aea89f links each original code SHA to\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b201c7ebba8a797eec3cfe81138639dee3d74e4b96dd0cb0a8913a881920a4b1\",\"frontmatter_digest\":\"sha256:6ae3545bf235164ba1af46e4cdfa0b7a336e6f85d9e22b2eb079014d6ae0017c\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"5Q5iOqt/xJxMHQMod9rZ+0dHJa9gVbgQbkxQ2zTQTqpoUEZ5p0Zqv3esiK39lBIZcPf5dTD3rCwWBDQeGRdbBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11979\",\"event\":{\"id\":\"01MB1JYCTS49MB9CEQ13TWS09H\",\"sequence\":11979,\"hash\":\"c2f3191988938a2a779473a5029fb5f14fcbe60682a59532c929b7474830e2d5\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
