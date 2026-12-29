@@ -2,8 +2,8 @@
 authorship:
   kind: seat
   process_generation: '1'
-  public_key: NtU7TJo6+ftH2dlZDcKOveOqNkCKRMOla8bY1wthwGw=
-  signer: seat:01MASQ1ZC5X9J8X1KWRB6SNABF
+  public_key: Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=
+  signer: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
 created: 2026-11-09T20:28:39Z
 created_by: seat:01M79HGAW321GYNK8468FYN4K9
 id: 01M70ZZ9RB43H8ABQCN1Q530YJ
@@ -17,18 +17,18 @@ number: 93377961366305
 status: decided
 title: 'philosophy — our stand: against bloat and die, stop building piano tops, DOS not Linux, recreational programming first'
 type: spec
-updated: 2026-12-26T18:12:02.763Z
-updated_by: seat:01MASQ1ZC5X9J8X1KWRB6SNABF
+updated: 2026-12-29T20:58:38.608Z
+updated_by: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
 provenance:
-  digest: sha256:1345579b3f87ac4e550dd965083df041543f40a37f872770cb1a28c7b961f212
-  frontmatter_digest: sha256:2a152cf55f9788a0fe825440aa93c1aad2e3d3243c97ca4b9f3486958ac6bff2
-  signer: seat:01MASQ1ZC5X9J8X1KWRB6SNABF
-  sig: cfp+vbED4d0bwuLWmIwIXFvobxvZ10MQhjmEAlwv2sJA2ZPzBAodjzT8mjp+ZRVr6w42BrwYUR1VQbxkGjybDA==
-  log: bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10943
+  digest: sha256:73b09d24d5454468308383126d89e821c1b190fa8f3565bdd23f85729503e17a
+  frontmatter_digest: sha256:aef8393755babc9e5f75cbf5d3db6077b7232eff9a3378f7e86a34138f93228f
+  signer: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+  sig: 3ix8+MlwHdZDmfJdLfDARifsALgW+j2TqCJAQgeC7O5C9E4E3S/fvFaIJUDIATklDr22/YbyioypCqlefiF5Dg==
+  log: bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12224
   event:
-    id: 01MASRTY5QEH3C2C7NE833M80H
-    sequence: 10943
-    hash: 4cbbd3ddf55207a6c991465e223b383210d48c760b78ea1fcc3ef29a9855902e
+    id: 01MB1SJ4T0WZJA155M4M60CTDB
+    sequence: 12224
+    hash: 966e4f5b2ab144ea70e8d0290a2fb6ed8f564ee9b1df24403033460006197f56
 ---
 # Philosophy: our stand
 
@@ -37,6 +37,20 @@ provenance:
 Every project has constraints and a philosophy. The constraints are physical: one machine, scarce CPU, one operator's attention. The philosophy explains what we do inside them. For bboxy this record states both. Every brief, prompt, tool description and spec answers to it. When a rule elsewhere conflicts with it, the rule is drift. Fix the rule.
 
 Operator, 2026-11-09: "build agentic software like DOS, not Linux. Linux is layers and layers of abstractions that create problems and address those problems, over and over and over. We want DOS: everything is accessible to the developer to modify, recreational programming first."
+
+## Den is our programming language
+
+Singularity revolves around Den. A person can start with a question, a sketch of a role or a single example of a failure. Write that much. Give the idea a name and a place in the graph. Leave the parts nobody understands yet open to invention.
+
+Human creativity is precious. Human working memory makes a poor limit on what a program can connect. Let people imagine possibilities, choose directions and notice what a test forgot. Let the machine follow links, remember revisions, compile context and check consequences. A prompt is one rendering of the program. Markdown is another way to read it.
+
+An agent is a Den record in a living graph. Its name, role, goals, concerns, constraints and direction connect to tasks, observations, decisions and evidence. A harness is one way to run that agent. At orientation, compile the relevant graph for the seat. A change in the work should change what the agent sees without somebody rewriting a prompt by hand.
+
+Keep the language permissive and evolving. Preserve unfamiliar fields. Encourage several approaches and make guidance easy to inspect, question and change. Let seats choose their methods. Distinguish advice from a checked invariant and both from the authority the host grants. A model can suggest an input. The reader determines whether it can be read.
+
+Make every consequential claim traceable. Keep the question, the selected source, its revision or digest, the decision and the resulting evidence connected. Follow the links in either direction. When evidence changes, show which conclusions need another look. Someone should be able to reproduce the result, challenge its assumptions or fork the idea without reconstructing a conversation.
+
+Make claims verifiable and, where possible, provable. Name the assumptions and bounds. Show the counterexample a check rejects. A successful run witnesses one execution. Exhaustive exploration covers the stated model within its bounds. A proof establishes its stated theorem. Preserve those distinctions as Den grows.
 
 ## Technical divination
 
