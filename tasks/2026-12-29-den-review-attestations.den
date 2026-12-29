@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-attestations`
+
+task DenReview {
+  title "Den review — attestations in-toto SLSA"
+  paths "reports/2026-12-29-den-review-attestations.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: attestations in-toto SLSA. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J5ZGTQPFGBNE88XMPG063
+
+    Keep Den citations for drift and verify detached in-toto/SLSA attestations in tools. evidence.rs:89–98 normalizes lines and retains six digest bytes. README check exited 0. Added only the local review with a proposed newline counterexample. Nothing removed or committed.
+
+    ```json
+    {
+      "op_id": "01MB1J8K73HQ5JJ5R00R3PZCY7",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-attestations.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J5ZGTQPFGBNE88XMPG063\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JDS5Y6WVMZE17MXS1CD29\"}"
+    created = json"\"2026-12-29T18:49:39.434Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J5Y13Q2EX3XQG0S1T1X97\""
+    number = json"1794292861629299"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J8K73HQ5JJ5R00R3PZCY7\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-attestations.den]]\",\"reported_by\":\"seat:01MB1J5ZGTQPFGBNE88XMPG063\",\"summary\":\"Keep Den citations for drift and verify detached in-toto/SLSA attestations in tools. evidence.rs:89–98 normalizes lines and retains six digest bytes. README check exited 0. Added only the local review with a proposed newline counterexample. Nothing removed or committed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:53:56.937Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a4fdbfd3b114af2351fefdeda75558f272145f06df1175986cd938730981824f\",\"frontmatter_digest\":\"sha256:7a3628c8e6476981081af30d4148e7079e01592507a5651edae8fb508c0eb988\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"10+JiJBeEz7LXJGQrjGHdhLEOoplZ4dmxpyqsjMBufxEXQp/51VHEoSjTQi90B64hCYpAH/2q4SwcsZjZOWaCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11891\",\"event\":{\"id\":\"01MB1JDTG7Z9R2D7WYS787GSR3\",\"sequence\":11891,\"hash\":\"7dc0f8e899dbefe33f046c2ef62fce3a6a298a00e31ffb6ebb54876b64488faa\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

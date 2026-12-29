@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-temporal`
+
+task DenReview {
+  title "Den review — temporal TLA+ TLC"
+  paths "reports/2026-12-29-den-review-temporal.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: temporal TLA+ TLC. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J697BDXF5T2XS6FW7J9P6
+
+    Specify fairness per case in Den and leave TLC translation to tools. lower.rs:279–280 groups all arguments by handler and case. Added a two-bit starvation test proposal to the report. No code changed or removed. README check exited 0. TLC comparison unrun.
+
+    ```json
+    {
+      "op_id": "01MB1J96X0SSXF937X659F1S5W",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-temporal.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J697BDXF5T2XS6FW7J9P6\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JDY37AZ2W8K99KGYV0SEP\"}"
+    created = json"\"2026-12-29T18:49:49.415Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J67GGDBNTBG02A7N2Z6QE\""
+    number = json"1794292861629300"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J96X0SSXF937X659F1S5W\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-temporal.den]]\",\"reported_by\":\"seat:01MB1J697BDXF5T2XS6FW7J9P6\",\"summary\":\"Specify fairness per case in Den and leave TLC translation to tools. lower.rs:279–280 groups all arguments by handler and case. Added a two-bit starvation test proposal to the report. No code changed or removed. README check exited 0. TLC comparison unrun.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:02.132Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:0672e882f0f69cbdb428a98d9c17225aa3478a862b66096ed16e4201efd5bc15\",\"frontmatter_digest\":\"sha256:f3fdc97a43214f378887f7c9bdc0e4bb595b60f290a71b8ead0c3ff3e826ea6d\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"MYAcEWdf+NkeTwxlfen4RauxCln5/EoXPZjq/6pnsZs/lXyNAYpXtqI9gcEk+3zCqOgksq8BIatwpEIRhSZPDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11895\",\"event\":{\"id\":\"01MB1JDZJEA5SVYZJHWD23Y83J\",\"sequence\":11895,\"hash\":\"a0c0f3d0c43597a831f8bedccc450ae7b15baab4d7ba6583719df0e0f929797a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

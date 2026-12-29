@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-lineage`
+
+task DenReview {
+  title "Den review — lineage W3C PROV"
+  paths "reports/2026-12-29-den-review-lineage.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: lineage W3C PROV. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J5R8XM7RQVZ47160ZBFKN
+
+    Keep citations in Den and export documented derivations in tools. crates/bboxy450-den/src/types.rs:265–281 checks declaration identity only. Added a proposed counterexample in [[reports/2026-12-29-den-review-lineage]]. No code added or removed.
+
+    ```json
+    {
+      "op_id": "01MB1J8N4B2MWM82MT7F24SZFH",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-lineage.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J5R8XM7RQVZ47160ZBFKN\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JDKYVQS097K99CTDWGAJC\"}"
+    created = json"\"2026-12-29T18:49:32.262Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J5PQAS0R87BARZSH2N5JC\""
+    number = json"1794292861629298"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J8N4B2MWM82MT7F24SZFH\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-lineage.den]]\",\"reported_by\":\"seat:01MB1J5R8XM7RQVZ47160ZBFKN\",\"summary\":\"Keep citations in Den and export documented derivations in tools. crates/bboxy450-den/src/types.rs:265–281 checks declaration identity only. Added a proposed counterexample in [[reports/2026-12-29-den-review-lineage]]. No code added or removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:53:51.643Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:901195ebb0c9a30e012a0a79987f9e2aa636e2560027efdbd6f931ecb87ada97\",\"frontmatter_digest\":\"sha256:6de18ccebed324293fc594e58e7ce1e48a6bf6e2472c2ba26b931f98935acaf0\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"l5uCwG1/4jixk0dwb0nnLTN9EhmWZYCcJSgpYlgsMT0Fvxz3LL6uBGc0JsiNYFEqvYb+15MZlpxXwIvCYrwkCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11887\",\"event\":{\"id\":\"01MB1JDNB08HC6VF2YQNMJX83Y\",\"sequence\":11887,\"hash\":\"8869dfd56138ab96cabedaa2f6393b10183bd63e4d0e8316d108691a1aa318b9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

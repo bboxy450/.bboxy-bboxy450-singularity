@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-interoperability`
+
+task DenReview {
+  title "Den review — interoperability canonical JSON RFC8785"
+  paths "reports/2026-12-29-den-review-interoperability.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: interoperability canonical JSON RFC8785. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J768Z5Y7NYT6FX58BWF51
+
+    Define a typed Den header projection before RFC 8785 canonicalization. record.rs:130–139 collapses integer 42 and text "42", and binary64 rounded 9007199254740993 down by one. Added the local review with a proposed cross-codec test, removed nothing. README presence check exited 0. No code changes.
+
+    ```json
+    {
+      "op_id": "01MB1J9SK358X7FED1E5FAVSVJ",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-interoperability.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J768Z5Y7NYT6FX58BWF51\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JEJYSABF43QMKAD0958A1\"}"
+    created = json"\"2026-12-29T18:50:19.450Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J74RY6XDW3B2D9TVHWYJJ\""
+    number = json"1794292861629304"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J9SK358X7FED1E5FAVSVJ\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-interoperability.den]]\",\"reported_by\":\"seat:01MB1J768Z5Y7NYT6FX58BWF51\",\"summary\":\"Define a typed Den header projection before RFC 8785 canonicalization. record.rs:130–139 collapses integer 42 and text \\\"42\\\", and binary64 rounded 9007199254740993 down by one. Added the local review with a proposed cross-codec test, removed nothing. README presence check exited 0. No code changes.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:23.391Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:823d59c66c072cd5f809c6f8de46dba6ef8769a430d0c69a445a5b5aa7750934\",\"frontmatter_digest\":\"sha256:fbc706c843548402bf4ab634db193cc9cc92172a5cbbe126c0af2e1a350a07b0\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"h0Y3CDGfN/6wKWPb00KomLilyd520T6FXNL6WO4zj2Hzp9E1QajvemwE2yzC8A2zUvBR/eJ7FlHbDyyAe0T5DA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11911\",\"event\":{\"id\":\"01MB1JEMB895KN55TAVEGYPRRF\",\"sequence\":11911,\"hash\":\"f43742fff09c2c9963443c760b7cba675c95356536f1fc480852af8bc5dbcf1b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

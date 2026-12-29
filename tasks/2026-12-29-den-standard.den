@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-den-standard`
+
+task Work {
+  title "Refine Den as an open standard"
+  verify $ make test-den
+  paths "crates/bboxy450-den", "docs/den", "verification", "Makefile", "ATTRIBUTION.md"
+  brief """
+    Review existing Den with ten independent agents. Research public precedents. Deliver a typed standard, notation, provenance and formal evidence with executable checks. Keep publication separate from drafting.
+
+    ## Report from seat:01MB1J05KC5BME9HBF3B8HGJGP
+
+    Ten independent reports evaluated. make test-den exit 0, 2 states 4 transitions. make den-paper exit 0 on five vectors including X601. Six sound fixtures, 108 states and 856 steps, Lean Outbox passed two theorems. Research and synthesis onl
+
+    ```json
+    {
+      "op_id": "01MB1JQQ8YJZWEY2RW5HCWT64R",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-standard.den]]",
+      "verify_result": {
+        "command": "make test-den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Observed result",
+            "reference": "Ten independent reports evaluated. make test-den exit 0, 2 states 4 transitions. make den-paper exit 0 on five vectors including X601. Six sound fixtures, 108 states and 856 steps, Lean Outbox passed two theorems. R"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JQTB8XPVM4PX2551N1057\"}"
+    created = json"\"2026-12-29T18:48:26.300Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J3PNMYQ3GFTERE9D4XZDR\""
+    number = json"1794292861629294"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1JQQ8YJZWEY2RW5HCWT64R\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-den-standard.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"Ten independent reports evaluated. make test-den exit 0, 2 states 4 transitions. make den-paper exit 0 on five vectors including X601. Six sound fixtures, 108 states and 856 steps, Lean Outbox passed two theorems. Research and synthesis onl\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:59:25.720Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"make test-den\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"Ten independent reports evaluated. make test-den exit 0, 2 states 4 transitions. make den-paper exit 0 on five vectors including X601. Six sound fixtures, 108 states and 856 steps, Lean Outbox passed two theorems. R\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:993e8ef7432370a13a776d108ccaa849943d2928e1007c0699a63725a967d54e\",\"frontmatter_digest\":\"sha256:2598b136461ee66fd31e7b6c2d6b4b560f6b87bc183100f5e4af54c56e24eb2c\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"EUniM4ZBreTdU+0/3rRfejaPfg04Q+qnTmH2y6QR6D8P830kFNyuQTKbDl2joZwF+8GJKER/KwV4YJ0Yj325DQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11941\",\"event\":{\"id\":\"01MB1JQVGQC93J7SR4YSZA1H9A\",\"sequence\":11941,\"hash\":\"3b2b77af375d16d9bcd3e3266e372b2fb52a4b6758df82c79e683f555bfddcdd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

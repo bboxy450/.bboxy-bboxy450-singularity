@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-conflict-round`
+
+task Work {
+  title "Open conflict of thought"
+  verify $ assert "Conflict of thought" in str(focus.get())
+  paths "tasks/2026-12-29-conflict-round.den"
+  brief """
+    Open one bounded round and verify focus and participants. Preserve sessions.
+
+    ## Report from seat:01MB1J05KC5BME9HBF3B8HGJGP
+
+    Verified Oracle focus and ten independent reports in tasks/2026-12-29-den-review-*.den. Scope disagreement resolved by checking the same four transitions with surface and expanded types. Detached provenance remains a proposal. All ten revie
+
+    ```json
+    {
+      "op_id": "01MB1JNTX8T6PRSCG3KYE0Y9FS",
+      "commit": null,
+      "report": "[[reports/2026-12-29-conflict-round.den]]",
+      "verify_result": {
+        "command": "assert \"Conflict of thought\" in str(focus.get())",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Observed result",
+            "reference": "Verified Oracle focus and ten independent reports in tasks/2026-12-29-den-review-*.den. Scope disagreement resolved by checking the same four transitions with surface and expanded types. Detached provenance remains "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JNXFBVK019C7157ZSKP7R\"}"
+    created = json"\"2026-12-29T18:48:19.673Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J3GHZYTENPTQ2KXTHZX6Q\""
+    number = json"1794292861629293"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1JNTX8T6PRSCG3KYE0Y9FS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-conflict-round.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"Verified Oracle focus and ten independent reports in tasks/2026-12-29-den-review-*.den. Scope disagreement resolved by checking the same four transitions with surface and expanded types. Detached provenance remains a proposal. All ten revie\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:58:23.106Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"assert \\\"Conflict of thought\\\" in str(focus.get())\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"Verified Oracle focus and ten independent reports in tasks/2026-12-29-den-review-*.den. Scope disagreement resolved by checking the same four transitions with surface and expanded types. Detached provenance remains \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:99ae3252d4f4c1cb4d1c27002435ddb10139eaed83fc54006778a47bdb14ba38\",\"frontmatter_digest\":\"sha256:6f4326da4e039eb35d4e95ed68030a059d9e88fa6cb00b631b732287dc20667d\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"3L7BRHfhWju/mE4hrxTwXbqF8J6ebK5NtB9Jf4+DTf3qfGWN1ALxRIHT7CdWCSj/0GAHppCQ4mE1TmHV/yDmDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11923\",\"event\":{\"id\":\"01MB1JNYC2XGDJVBPSGF8G2C3B\",\"sequence\":11923,\"hash\":\"e837c5ce1e9251dabc8f3eacb7e031fc103266be9f331fd4d58799a6d460ef3b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

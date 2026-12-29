@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-agents`
+
+task DenReview {
+  title "Den review — agents FIPA and A2A"
+  paths "reports/2026-12-29-den-review-agents.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: agents FIPA and A2A. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J71FZDANYV4GB1G70Q6YA
+
+    Keep reply correlation in ordinary Den specs and wire decoding in adapters. checker.rs:118–143 reuses scenario checks for replay. The report adds a two-request counterexample showing what conversation-only traces lose. No code added or removed. `test -s crates/bboxy450-den/README.md` exited 0. Proposed replay was not run.
+
+    ```json
+    {
+      "op_id": "01MB1J9HXKS9XK24N6X17Z5MT1",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-agents.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J71FZDANYV4GB1G70Q6YA\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JEDE5G3B4301AJBVJCDBZ\"}"
+    created = json"\"2026-12-29T18:50:14.495Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J70DTEDXCEMSNCS7TZ3HE\""
+    number = json"1794292861629303"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J9HXKS9XK24N6X17Z5MT1\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-agents.den]]\",\"reported_by\":\"seat:01MB1J71FZDANYV4GB1G70Q6YA\",\"summary\":\"Keep reply correlation in ordinary Den specs and wire decoding in adapters. checker.rs:118–143 reuses scenario checks for replay. The report adds a two-request counterexample showing what conversation-only traces lose. No code added or removed. `test -s crates/bboxy450-den/README.md` exited 0. Proposed replay was not run.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:17.919Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5694f9ccf21fdd28e954e3b9c566f66533082f2aeec41e895d177ced3d37ee63\",\"frontmatter_digest\":\"sha256:422b3a615751f7abe5ab8b607dd1f1e64ba3ee94386f97944414336445dd2bbc\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"yJKM0qsX5sIBB539PuDYZ40RFeWs63Ifx9zHGE2nyKprs2LRwhadGohvHtRokTJHzvd6dvT89qnC2J1Xe3PFDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11907\",\"event\":{\"id\":\"01MB1JEEZSZ7WCDJX0DWYV2F72\",\"sequence\":11907,\"hash\":\"e9cbdc534e880dddd2f25545e37406ad058abd2c109fdceecc89e9faea198caf\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

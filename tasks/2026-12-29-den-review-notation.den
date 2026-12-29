@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-notation`
+
+task DenReview {
+  title "Den review — notation CommonMark and AsciiDoc"
+  paths "reports/2026-12-29-den-review-notation.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: notation CommonMark and AsciiDoc. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J5E4KJ6Q5T8M1RS2CCY22
+
+    Keep rendering and includes in tools. Den strips spaces that mark CommonMark hard breaks at record.rs:642–664. Added a local review with a proposed two-input check. Removed nothing. README presence check exited 0. No code changes.
+
+    ```json
+    {
+      "op_id": "01MB1J8VT74QH160RHDJTFNXKB",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-notation.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J5E4KJ6Q5T8M1RS2CCY22\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JDEPS7NP3EFQZYKS707AP\"}"
+    created = json"\"2026-12-29T18:49:21.549Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J5CDYH4FAY3ZNF0PQ6TRV\""
+    number = json"1794292861629297"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J8VT74QH160RHDJTFNXKB\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-notation.den]]\",\"reported_by\":\"seat:01MB1J5E4KJ6Q5T8M1RS2CCY22\",\"summary\":\"Keep rendering and includes in tools. Den strips spaces that mark CommonMark hard breaks at record.rs:642–664. Added a local review with a proposed two-input check. Removed nothing. README presence check exited 0. No code changes.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:53:46.287Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:819c721406784908e0e46d62c36264002ae43f7b77e6dddab48b4027672a7903\",\"frontmatter_digest\":\"sha256:0f976458e2c91f46899b471a2abbc793ddee152274b7b44183f095c72d36c4f0\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"PhGv+7M6rmZDsGzfnF6JIy9WsUxN9rjSBKoTtwMOshNveuewxvv1Jz/Y3I6OluIWb/yPvv7xZwxf82dCDhxQAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11883\",\"event\":{\"id\":\"01MB1JDG3P0RX4SQZF1FCSS8XN\",\"sequence\":11883,\"hash\":\"f2ea85a6f6f9b1008226ec4baef9a89886ca3f019d4e280ca6e49e79becaea3d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

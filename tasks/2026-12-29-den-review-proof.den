@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-den-review-proof`
+
+task DenReview {
+  title "Den review — proof Lean 4"
+  paths "reports/2026-12-29-den-review-proof.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: proof Lean 4. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J6JMKTREB6791P64C06M3
+
+    Den should define theorem scope and leave proof checking to tools. crates/bboxy450-den/src/lean.rs:196–212 collects named members across all theorems, so another claim can narrow a domain. Added only [[reports/2026-12-29-den-review-proof]], removed nothing. README check exited 0. Proposed export comparison remains unrun.
+
+    ```json
+    {
+      "op_id": "01MB1J9FNDG7YC3KNN8EDQF1ND",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-proof.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Lean 4 review",
+            "reference": "reports/2026-12-29-den-review-proof.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J6JMKTREB6791P64C06M3\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JE3E2HXHFJAD75DKXHXD4\"}"
+    created = json"\"2026-12-29T18:49:59.294Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J6GKMBJTAQ1T05N92EJPW\""
+    number = json"1794292861629301"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J9FNDG7YC3KNN8EDQF1ND\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-proof.den]]\",\"reported_by\":\"seat:01MB1J6JMKTREB6791P64C06M3\",\"summary\":\"Den should define theorem scope and leave proof checking to tools. crates/bboxy450-den/src/lean.rs:196–212 collects named members across all theorems, so another claim can narrow a domain. Added only [[reports/2026-12-29-den-review-proof]], removed nothing. README check exited 0. Proposed export comparison remains unrun.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:07.457Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[{\"criterion\":\"Lean 4 review\",\"reference\":\"reports/2026-12-29-den-review-proof.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5741cac7aa86570c848ea6125b5f4e5242f25cbaa8232d44b19684ee74074b4c\",\"frontmatter_digest\":\"sha256:0d00813e3f0a5abaa64d18eaefca682f26d3ce2071bcf58bf9529d1956ff8c09\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"ZlOdcAAM0EFcc2UsZ6sLRqwFlIr0ZQ6PqR5wqvA0eOftMBcUVLUlN7MYt0MKCqLW2pE0CJS7tbCwRZeXGIo+BQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11899\",\"event\":{\"id\":\"01MB1JE4T1S9NT2X9CVV3YGRFE\",\"sequence\":11899,\"hash\":\"726a8a4a123d7f5875b79b3b62c9a177cca939d958a6f08887955fbd214fdd65\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-types`
+
+task DenReview {
+  title "Den review — types CUE and Dhall"
+  paths "reports/2026-12-29-den-review-types.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: types CUE and Dhall. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J4QZEYJGNSXEA9FK1B4G1
+
+    Check Den field types before rendering. record.rs:132–136 projects dates and plain strings to identical text. Keep constraint composition in tools. README size check exited 0. Added only the local review with a proposed disproof test. No removals or commits.
+
+    ```json
+    {
+      "op_id": "01MB1J8M6WDHS62NKR926XEF6X",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-types.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J4QZEYJGNSXEA9FK1B4G1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JD9YS6CWPSQ9Q8TQYQWV3\"}"
+    created = json"\"2026-12-29T18:48:58.961Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J4PP4TXPAD86QVVEGRSSR\""
+    number = json"1794292861629295"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J8M6WDHS62NKR926XEF6X\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-types.den]]\",\"reported_by\":\"seat:01MB1J4QZEYJGNSXEA9FK1B4G1\",\"summary\":\"Check Den field types before rendering. record.rs:132–136 projects dates and plain strings to identical text. Keep constraint composition in tools. README size check exited 0. Added only the local review with a proposed disproof test. No removals or commits.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:53:41.144Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:afea81ea49326f83764d2af7be67c82db74e6f78513b1a277077ddfdfcd29045\",\"frontmatter_digest\":\"sha256:5b9f3161888d5a8607ce44b0819b03e6dc22f8164f5b9730fd965717de9ab10b\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"4oX3Jt5jH+XKs5ptj1WFoZbRRkt9z0UwNoezeDNws7QpKnbGrDvSoAlO8dTOr3kXV5RFJc2+FdjfWAEGGR0tCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11879\",\"event\":{\"id\":\"01MB1JDB12P5N7K7GPY3RKFJXV\",\"sequence\":11879,\"hash\":\"f690eeb229427883041f474b69fa6fa89ed664bdc38fca06e539d9b8b66cbf6f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

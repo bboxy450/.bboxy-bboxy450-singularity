@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-schemas`
+
+task DenReview {
+  title "Den review — schemas JSON Schema and CDDL"
+  paths "reports/2026-12-29-den-review-schemas.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: schemas JSON Schema and CDDL. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J6VYNX84RWBVM89MVX80S
+
+    Keep cardinality in Den and generate interchange schemas in tools. record.rs:44,852–857 allows repeated evidence omitted from README.md:205. The README check exited 0. Added the local review only, with no code changes or removals.
+
+    ```json
+    {
+      "op_id": "01MB1J9N6V1N070W07ZARHK983",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-schemas.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J6VYNX84RWBVM89MVX80S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JE8V7N0E3ATDASPMZP01Y\"}"
+    created = json"\"2026-12-29T18:50:08.078Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J6SHPC3QYKDBTJ5VZ8XFW\""
+    number = json"1794292861629302"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J9N6V1N070W07ZARHK983\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-schemas.den]]\",\"reported_by\":\"seat:01MB1J6VYNX84RWBVM89MVX80S\",\"summary\":\"Keep cardinality in Den and generate interchange schemas in tools. record.rs:44,852–857 allows repeated evidence omitted from README.md:205. The README check exited 0. Added the local review only, with no code changes or removals.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:12.861Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:846d27e06b6feac2f0ae96fca53923d9bf6446d76b7c12863c6270c157d657ab\",\"frontmatter_digest\":\"sha256:357cd36e04c1d956d40a66810accd5018a67b994ffef7c8d3351aabd4be541be\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"B8nziddwvYq/fmf7wrhcHdK1tvAV3pJWtq3/sIOlvXvuXTB2opvOPnvP8WCyNt5Natr1PhPcftLp+zZIdxYXDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11903\",\"event\":{\"id\":\"01MB1JEA1S8JVEF3GNAGG8Y1H6\",\"sequence\":11903,\"hash\":\"654f70562d979f674819b7891ba75d69d2e303102151e79975a653820fd3d375\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

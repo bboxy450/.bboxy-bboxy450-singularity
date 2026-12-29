@@ -1,0 +1,47 @@
+module tasks.`2026-12-29-den-review-conformance`
+
+task DenReview {
+  title "Den review — conformance W3C test suites"
+  paths "reports/2026-12-29-den-review-conformance.den"
+  verify $ test -s crates/bboxy450-den/README.md
+  brief """
+    ROLE: EXECUTOR. Independent read-only review for [[tasks/2026-12-29-den-standard]]. What belongs in Den versus its tools for a formally verifiable open document standard? Start with crates/bboxy450-den README and source. Lens: conformance W3C test suites. Consult primary public references where possible. Report one recommendation, strongest file:line observation, contrary prediction, disproof test, concrete syntax and reference URLs. Max 250 words. Shared cwd read-only, no edits, builds, spawn or git mutations. Only own local report and task_report. No code commit. Finish promptly.
+
+    ## Report from seat:01MB1J7HJBTJSZC6HEZWNNY757
+
+    Separate syntax, header support and machine verdicts in a versioned manifest. record.rs:945–969 returns X190 for parsed machine specs in the header loader. Added a proposed Toggle disproof test to the report. No code added or removed. README presence check exited 0. Test cases remain proposals.
+
+    ```json
+    {
+      "op_id": "01MB1J9R0JGJ97GNKQ5WWQ3J8G",
+      "commit": null,
+      "report": "[[reports/2026-12-29-den-review-conformance.den]]",
+      "verify_result": {
+        "command": "test -s crates/bboxy450-den/README.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J7HJBTJSZC6HEZWNNY757\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1JER88Y4TF4X2HNPYPAAA6\"}"
+    created = json"\"2026-12-29T18:50:29.398Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J7C62EH0PDEBHV9RECEJA\""
+    number = json"1794292861629305"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1J9R0JGJ97GNKQ5WWQ3J8G\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-29-den-review-conformance.den]]\",\"reported_by\":\"seat:01MB1J7HJBTJSZC6HEZWNNY757\",\"summary\":\"Separate syntax, header support and machine verdicts in a versioned manifest. record.rs:945–969 returns X190 for parsed machine specs in the header loader. Added a proposed Toggle disproof test to the report. No code added or removed. README presence check exited 0. Test cases remain proposals.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:54:28.813Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"test -s crates/bboxy450-den/README.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b5990b489ddea24299b651938bcde97908d23f83838d636b11e306584d754926\",\"frontmatter_digest\":\"sha256:0e66192f58f0ae7d53256226e2fe0e20e7d35112036447523b83c3b231a02096\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"MRHrTQItjQOUPmCtuaeK6tcvXNVgG+ImAsrmlEobD/BLO2yQBcAS9QHcJ7ZH+MQqcPbQVZ8rVZ6zVktz+1IDAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11915\",\"event\":{\"id\":\"01MB1JESMM8R03KNJM48NA58BP\",\"sequence\":11915,\"hash\":\"a11011f13b88d80ab4293d977cbc39822a36cfa835fd20f56b1dc869f6c888c8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,51 @@
+module tasks.`2026-12-29-den-compiler`
+
+task Work {
+  title "Ship Den compiler improvements"
+  verify $ cargo nextest run -p bboxy450-den --lib
+  paths "crates/bboxy450-den", "ATTRIBUTION.md"
+  brief """
+    Extend Singularity Den notation and types with backwards compatible tests. Quick checks and signed push to main. No make land.
+
+    ## Report from seat:01MB1J05KC5BME9HBF3B8HGJGP
+
+    cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. Removed duplicate semanti
+
+    ```json
+    {
+      "op_id": "01MB1JP77YCJZ4B86N2ZKT4EFS",
+      "commit": "35ff02c6906ad1f8d92386286a7931028d6ec283",
+      "report": "[[reports/2026-12-29-den-compiler.den]]",
+      "verify_result": {
+        "command": "cargo nextest run -p bboxy450-den --lib",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Observed result",
+            "reference": "cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. "
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    created = json"\"2026-12-29T18:50:43.734Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1J7X4QAV1FXRH8NNJXB7M3\""
+    number = json"1794292861629306"
+    report = json"{\"commit\":\"35ff02c6906ad1f8d92386286a7931028d6ec283\",\"op_id\":\"01MB1JP77YCJZ4B86N2ZKT4EFS\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-den-compiler.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. Removed duplicate semanti\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Reported
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T18:58:33.516Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"cargo nextest run -p bboxy450-den --lib\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"cargo nextest run -p bboxy450-den --lib exited 0, 35 passed. parser.rs lowers Fin and Nat and seven operators. tests.rs covers invalid bounds. Original CLI exited 1 on ≤. Fixed missing binding and no-op in fixture. \"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c7053e9c8a52aa3aa04533336fa7fa9a90a508a315a7f82f8d4874202c5b8c94\",\"frontmatter_digest\":\"sha256:5cce91ce00cfaa1fa3c673ac432bc5ad4ec2dc5d8b34501176d8718a67b02460\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"mrJalIrj9RvBbSrGkB8HIvdGWjHsQOSZwpDGUOH4NuixfFPAZCLWEMBTC9GmKPC6DUNbTW89vc/oeHZxwx+ICA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11927\",\"event\":{\"id\":\"01MB1JP8H2E3PCKNVJWSFRDWPJ\",\"sequence\":11927,\"hash\":\"5e354125b6051c86b6ad9d8fa76b24ca8dd0c51bb9372b1ec8d022f5c23d859a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
