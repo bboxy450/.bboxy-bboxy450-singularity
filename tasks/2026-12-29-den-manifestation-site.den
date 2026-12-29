@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-den-manifestation-site`
+
+task DenManifestationSite {
+  title "Publish Den as a language for turning intentions into reality"
+  verify $ make den-paper
+  paths "docs/den/"
+  brief """
+    Outcome: tighten and publish den.bboxy450.lol around everything expressible in Den, inference to reality, agents, cloud, fabrication, legal, creative and enterprise examples. Acceptance: working downloadable manifest, accurate capability boundaries, inspect deployed site and verify examples. Direct signed push. Use the name manifestation language with a light occult vocabulary tied to observable behavior.
+
+    ## Report from seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+
+    Ripple site deployed at https://den.bboxy450.lol/. docs/den paper, template, build and four example inputs. CI=1 make deploy-den-paper exit 0. 11 files byte-identical after propagation. Browser 390 and 1366 px, STL 34848 triangles and paired edges, diameter 90 mm. No physical print.
+
+    ```json
+    {
+      "op_id": "01MB1TABXEG4A12EET46ZEBY87",
+      "commit": "110bc4df97e052185649a2f84b95b966c29a0ab7",
+      "report": "[[reports/2026-12-29-den-manifestation-site-release.den]]",
+      "verify_result": {
+        "command": "make den-paper",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ripple site deployed at https://den.bboxy450.lol/.",
+            "reference": "docs/den paper, template, build and four example inputs. CI=1 make deploy-den-paper exit 0. 11 files byte-identical after propagation. Browser 390 and 1366 px, STL 34848 triangles and paired edges, diameter 90 mm. No physical print. 9f9467173d2709c4981d91488a0e4552a70018d5"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    closed = json"{\"by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"op_id\":\"01MB1TAENBDY89RBXJHX20A2R4\"}"
+    created = json"\"2026-12-29T21:02:11.297Z\""
+    created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    id = json"\"01MB1SRM12STDMTWX3NY5MP6T4\""
+    number = json"1794292861629374"
+    report = json"{\"commit\":\"110bc4df97e052185649a2f84b95b966c29a0ab7\",\"op_id\":\"01MB1TABXEG4A12EET46ZEBY87\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-den-manifestation-site-release.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Ripple site deployed at https://den.bboxy450.lol/. docs/den paper, template, build and four example inputs. CI=1 make deploy-den-paper exit 0. 11 files byte-identical after propagation. Browser 390 and 1366 px, STL 34848 triangles and paired edges, diameter 90 mm. No physical print.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T21:11:56.042Z\""
+    updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    verify_result = json"{\"command\":\"make den-paper\",\"evidence\":[{\"criterion\":\"Ripple site deployed at https://den.bboxy450.lol/.\",\"reference\":\"docs/den paper, template, build and four example inputs. CI=1 make deploy-den-paper exit 0. 11 files byte-identical after propagation. Browser 390 and 1366 px, STL 34848 triangles and paired edges, diameter 90 mm. No physical print. 9f9467173d2709c4981d91488a0e4552a70018d5\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:d2005b080656226ea72db7bd03eab89c995f59727a24686919264b7d6b121130\",\"frontmatter_digest\":\"sha256:66bc85543498fd98913389d3ff1111d4e88b72fdd438b6e367ebdfb4d778a625\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"L9SyZwL2v+xV2A76mjAbSG3bl27nPlUaGb78+V72ccIS5c6DkZibxmNDwRLQT5U614cDK3++3kjpr5t5ScDbCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12359\",\"event\":{\"id\":\"01MB1TAFG27X6607JEYG2TT9RC\",\"sequence\":12359,\"hash\":\"246752121cd93cf81d34dafb08ecfb8854bc9a1434ea4a376bd2f5cc20fba2d2\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

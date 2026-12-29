@@ -28,27 +28,51 @@ task DenPaperPhilosophy {
       }
     }
     ```
+
+
+    ## Report from seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+
+    Compiled paper and examples published. docs/den/build.py and paper.md. 2 states and 4 edges. 3 broken variants refused. All four original assets matched.
+
+    ```json
+    {
+      "op_id": "01MB1T91JCC2VVF48JSDXMRK3J",
+      "commit": "110bc4df97e052185649a2f84b95b966c29a0ab7",
+      "report": "[[reports/2026-12-29-den-paper-philosophy-release.den]]",
+      "verify_result": {
+        "command": "make den-paper",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Compiled paper and examples published.",
+            "reference": "docs/den/build.py and paper.md. 2 states and 4 edges. 3 broken variants refused. All four original assets matched. 9da124e7541a668c8efc129b62d2d37f40cd981e"
+          }
+        ]
+      }
+    }
+    ```
     """
 
   managed {
     allowed_paths = json"[\"docs/den/\"]"
     assignee = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    closed = json"{\"by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"op_id\":\"01MB1T95Z7730G9M15ZACVK0CZ\"}"
     created = json"\"2026-12-29T20:28:10.419Z\""
     created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     id = json"\"01MB1QTAZE0W0CDXY8DBAQXXZR\""
     number = json"1794292861629351"
-    report = json"{\"commit\":\"9da124e7541a668c8efc129b62d2d37f40cd981e\",\"op_id\":\"01MB1R7M90RRM45Q1PQ8B5QFQD\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-den-paper-philosophy.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Published Den draft 0.3 with a compiled recipe and the argument for human creativity and agent programming.\",\"verify_revision\":1}"
+    report = json"{\"commit\":\"110bc4df97e052185649a2f84b95b966c29a0ab7\",\"op_id\":\"01MB1T91JCC2VVF48JSDXMRK3J\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-den-paper-philosophy-release.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Compiled paper and examples published. docs/den/build.py and paper.md. 2 states and 4 edges. 3 broken variants refused. All four original assets matched.\",\"verify_revision\":1}"
     role = json"\"solo\""
-    status = Reported
+    status = Done
     swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
-    updated = json"\"2026-12-29T20:35:26.250Z\""
+    updated = json"\"2026-12-29T21:11:15.439Z\""
     updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     verify = json"\"make den-paper\""
-    verify_result = json"{\"command\":\"make den-paper\",\"evidence\":[{\"criterion\":\"Published Den draft 0.3 with a compiled recipe and the argument for human creativity and agent programming.\",\"reference\":\"reports/2026-12-29-den-paper-philosophy.den Nextest c4f4d788-768d-4209-a543-c0d5adf91c17 and https://den.bboxy450.lol/\"}],\"exit_code\":0}"
+    verify_result = json"{\"command\":\"make den-paper\",\"evidence\":[{\"criterion\":\"Compiled paper and examples published.\",\"reference\":\"docs/den/build.py and paper.md. 2 states and 4 edges. 3 broken variants refused. All four original assets matched. 9da124e7541a668c8efc129b62d2d37f40cd981e\"}],\"exit_code\":0}"
     verify_revision = json"1"
-    provenance = json"{\"digest\":\"sha256:f5d7d7aed012eedc95c97770e447f329c6e7b7418bb2675db4f6b1cc74bc3ffe\",\"frontmatter_digest\":\"sha256:273dbdccddb676e75e695b42f25ac3ece1aa143116a2e2ada37cbc66c454e2cf\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"7QNFPL/DjuZ/dGz6E9/8UFmCvjKJLgJDO67+hit0HkxG8EbE8BeuLjaMcyFEZTexbwAA3bMb46hbhefxXZVUAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12167\",\"event\":{\"id\":\"01MB1R7N0N6FV4Y88H6XZWQ5QW\",\"sequence\":12167,\"hash\":\"762bbe548c804b88130616c3033df28e183ebe27801cd35ba751f3445ae4a0cd\"}}"
+    provenance = json"{\"digest\":\"sha256:d7980d48aa1466cc5e2cb4e946a799f13fc45e3a8fee39caded4523663996063\",\"frontmatter_digest\":\"sha256:22547da2db725a64edbcb9a8426b4f271473772dc45c7dc46563a459c30a974f\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"ar+putNMn875o/g2b8qpjq9OoaTeW8Y842iZifVSwR+mE143mHGzcUcXlV2iKnaxV2Rvpe+7yIc/uGTkea0eCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12298\",\"event\":{\"id\":\"01MB1T97VDFT50E0A3X5FHN069\",\"sequence\":12298,\"hash\":\"bc228a32052231cf856d5d929181e323ce70db30534ef64dbca6ac5533948e82\"}}"
     body_tail = json"\"\\n\""
   }
 }

@@ -29,27 +29,52 @@ task PromptqlFive {
       }
     }
     ```
+
+
+    ## Report from seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+
+    Three SQL views, filtered catalog and shorter orientation. python_execute/worker.py, mod.rs, tests.rs and seat skill. Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352 passed 2/2. Live join matched 56/56, 430 calls, writes refused.
+
+    ```json
+    {
+      "op_id": "01MB1T8F6QW11XKAD0QNG6848V",
+      "commit": "110bc4df97e052185649a2f84b95b966c29a0ab7",
+      "report": "[[reports/2026-12-29-promptql-five-release.den]]",
+      "verify_result": {
+        "command": "cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \"test(python_execute::tests::sql_)\"",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Three SQL views, filtered catalog and shorter orientation.",
+            "reference": "python_execute/worker.py, mod.rs, tests.rs and seat skill. Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352 passed 2/2. Live join matched 56/56, 430 calls, writes refused. 61f288700484ac427462ba3e82fbcea3ec0d831c, 20b59ed56a51f6044a60775efff3356ac67fd6c4"
+          }
+        ]
+      }
+    }
+    ```
     """
 
   managed {
     allowed_paths = json"[\"crates/bboxy450-harness\",\"crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md\"]"
     assignee = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    closed = json"{\"by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"op_id\":\"01MB1T8HY8Z8DY02QZAEJZC4YH\"}"
     created = json"\"2026-12-29T20:02:58.388Z\""
     created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     id = json"\"01MB1PC6CVVKKNEMDVYQTZHRQD\""
     number = json"1794292861629338"
-    report = json"{\"commit\":\"61f288700484ac427462ba3e82fbcea3ec0d831c\",\"op_id\":\"01MB1PPJ30B9GGR5SQE6W6S683\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-promptql-five.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Three read-only coordination views, filtered sql.tables and shorter SQL guidance landed in both signed main branches. Two targeted tests and live query checks passed.\",\"verify_revision\":1}"
+    rejection = json"{\"by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"reason\":\"Acceptance cannot resolve the signed Singularity commit 61f288700484ac427462ba3e82fbcea3ec0d831c in the running service. Rejecting the handoff only. Git merge-base --is-ancestor against origin/main exited 0 and both retained test receipts exited 0. Preserve landed code and evidence. Resume acceptance when service resolves the project checkout.\"}"
+    report = json"{\"commit\":\"110bc4df97e052185649a2f84b95b966c29a0ab7\",\"op_id\":\"01MB1T8F6QW11XKAD0QNG6848V\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-promptql-five-release.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Three SQL views, filtered catalog and shorter orientation. python_execute/worker.py, mod.rs, tests.rs and seat skill. Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352 passed 2/2. Live join matched 56/56, 430 calls, writes refused.\",\"verify_revision\":1}"
     role = json"\"solo\""
-    status = Reported
+    status = Done
     swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
-    updated = json"\"2026-12-29T20:08:38.479Z\""
+    updated = json"\"2026-12-29T21:10:53.857Z\""
     updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
     verify = json"\"cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \\\"test(python_execute::tests::sql_)\\\"\""
-    verify_result = json"{\"command\":\"cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \\\"test(python_execute::tests::sql_)\\\"\",\"evidence\":[{\"criterion\":\"Five coordination improvements\",\"reference\":\"Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352, 2/2 passed. Live SQL matched 56/56 deliveries and 430 MCP calls. reports/2026-12-29-promptql-five.den\"}],\"exit_code\":0}"
+    verify_result = json"{\"command\":\"cd crates/bboxy450-harness && cargo nextest run -p bboxy450-harness -E \\\"test(python_execute::tests::sql_)\\\"\",\"evidence\":[{\"criterion\":\"Three SQL views, filtered catalog and shorter orientation.\",\"reference\":\"python_execute/worker.py, mod.rs, tests.rs and seat skill. Nextest 7ea466e5-5c80-4c2a-b850-310a6e6e7352 passed 2/2. Live join matched 56/56, 430 calls, writes refused. 61f288700484ac427462ba3e82fbcea3ec0d831c, 20b59ed56a51f6044a60775efff3356ac67fd6c4\"}],\"exit_code\":0}"
     verify_revision = json"1"
-    provenance = json"{\"digest\":\"sha256:d97d2f020bdb330ddfe35e1c6c966779f85b1af96b22e86705e3977de9d88a3f\",\"frontmatter_digest\":\"sha256:495e4c6c06f24d757df21e899315be10839b01e81cc0f70b2fd3972477599705\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"Fhp6wvrhUfCP7KcSdEMR1OSe/SihebSBkwf+uJDkojye5WnHzJ7evktGdVFENBNZXsflgbOl+0+K82Bs2CfNCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12055\",\"event\":{\"id\":\"01MB1PPJXXXB7VH31WANKXSKMG\",\"sequence\":12055,\"hash\":\"5ade6618c1d18b7bcfa8048766ad2dd1cee390df6f3bcb705ff15409fc3449b6\"}}"
+    provenance = json"{\"digest\":\"sha256:02987085a67ea05b3b329c5d9b7477572e9dfb16315db1378e3d19be632ea942\",\"frontmatter_digest\":\"sha256:f3a0545a69676aa501d3847f8cc5bc9c4e0ac3c6516abc609273fd249dea9643\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"wAfgi7byv4RFEFJbgqUQd2VmTwHtSnvoG1tlywNEpVeYrJO1CTBkXsOd86ICU8JWKZHWicgVsFdEvoRhwKBGDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12270\",\"event\":{\"id\":\"01MB1T8JRV82RVMCJ1A3K7ZQ8F\",\"sequence\":12270,\"hash\":\"5b674a050e790d23bd4f34679438280cd8b94bad83008d3a1463aaf92092e1ce\"}}"
     body_tail = json"\"\\n\""
   }
 }

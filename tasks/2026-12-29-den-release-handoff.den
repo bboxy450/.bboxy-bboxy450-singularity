@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-den-release-handoff`
+
+task DenReleaseHandoff {
+  title "Verify latest harness and prepare release tag after closeout"
+  verify $ git diff --check
+  paths "crates/bboxy450-harness", "Cargo.lock"
+  brief """
+    Outcome: verify all landed changes and harness pin, accept and close tasks before signing the next Singularity release tag. Verify CI trigger and signing identity. Push the tag as the last write, then inspect CI.
+
+    ## Report from seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+
+    Release candidate verified for signed tag v0.3.23. App version 0.3.23. Harness gitlink equals upstream main. All 11 signed implementation commits verified on their integration refs. Signed tag push follows task closure, CI result not yet known.
+
+    ```json
+    {
+      "op_id": "01MB1TAH4G0R5X713SSJ6JNEEZ",
+      "commit": "110bc4df97e052185649a2f84b95b966c29a0ab7",
+      "report": "[[reports/2026-12-29-den-release-handoff-release.den]]",
+      "verify_result": {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Release candidate verified for signed tag v0.3.23.",
+            "reference": "App version 0.3.23. Harness gitlink equals upstream main. All 11 signed implementation commits verified on their integration refs. Signed tag push follows task closure, CI result not yet known. 9f9467173d2709c4981d91488a0e4552a70018d5, 24134446f1f8b70819c84093b4309bfdc83b55aa"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\"}"
+    closed = json"{\"by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"op_id\":\"01MB1TAM6HYBDKAC2TSFGS1QAX\"}"
+    created = json"\"2026-12-29T21:05:24.118Z\""
+    created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    delegated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    id = json"\"01MB1SYG9730MT84SH0PCS4A6G\""
+    number = json"1794292861629379"
+    report = json"{\"commit\":\"110bc4df97e052185649a2f84b95b966c29a0ab7\",\"op_id\":\"01MB1TAH4G0R5X713SSJ6JNEEZ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-den-release-handoff-release.den]]\",\"reported_by\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"summary\":\"Release candidate verified for signed tag v0.3.23. App version 0.3.23. Harness gitlink equals upstream main. All 11 signed implementation commits verified on their integration refs. Signed tag push follows task closure, CI result not yet known.\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T21:12:01.879Z\""
+    updated_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    verify_result = json"{\"command\":\"git diff --check\",\"evidence\":[{\"criterion\":\"Release candidate verified for signed tag v0.3.23.\",\"reference\":\"App version 0.3.23. Harness gitlink equals upstream main. All 11 signed implementation commits verified on their integration refs. Signed tag push follows task closure, CI result not yet known. 9f9467173d2709c4981d91488a0e4552a70018d5, 24134446f1f8b70819c84093b4309bfdc83b55aa\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:3513f8130fd0814d14dbdccd5e546ea5e025450a89975344f255fcf7c323e793\",\"frontmatter_digest\":\"sha256:c0319223a9f2a86aff8134f272aa7fe6f12eb2748063153bfee543051799abb8\",\"signer\":\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\",\"sig\":\"Io1LkwDbEd4r4uYeVw8UQXnxcvy3yta86B5u0VbE7pgLQX6U/KJrHuiHYdblBO2NbivF2ZpAJGYPg4jC5ajzCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12367\",\"event\":{\"id\":\"01MB1TAN7F4KMN5RWQ6RZEPEC3\",\"sequence\":12367,\"hash\":\"b458ab93ded3e27de1d818d0c41aa7aacf1b2b6916cdf79e04c5f9db0e361ab8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
