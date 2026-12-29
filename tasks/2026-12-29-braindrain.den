@@ -1,0 +1,28 @@
+module tasks.`2026-12-29-braindrain`
+
+task Work {
+  title "Install braindrain across shared agent homes"
+  verify $ python3 -c "from pathlib import Path; p=[Path.home()/h/'skills/braindrain/SKILL.md' for h in ('.agents','.codex','.claude')]; assert all(x.is_file() and x.samefile(p[0]) for x in p)"
+  paths "~/.agents/skills/braindrain", "~/.codex/skills/braindrain", "~/.claude/skills/braindrain"
+  brief "Inspect local patterns. Combine substrate SWOT, reverse engineering and five clean-language improvements. Verify shared installation, signed commits and pushes in dotagents, dotcodex and dotclaude.\n\n## Report from seat:01MB1J05KC5BME9HBF3B8HGJGP\n\nGlobal install check failed before and exited 0 after. quick_validate.py passed. Shared SKILL.md and agents/openai.yaml in dotagents, per-skill Codex link and existing Claude directory link verified. Both harness READMEs document same-file \n\n```json\n{\n  \"op_id\": \"01MB1NS5ACBGQN7TC3EP60M2G7\",\n  \"commit\": null,\n  \"report\": \"[[reports/2026-12-29-braindrain.den]]\",\n  \"verify_result\": {\n    \"command\": \"python3 -c \\\"from pathlib import Path; p=[Path.home()/h/'skills/braindrain/SKILL.md' for h in ('.agents','.codex','.claude')]; assert all(x.is_file() and x.samefile(p[0]) for x in p)\\\"\",\n    \"exit_code\": 0,\n    \"evidence\": [\n      {\n        \"criterion\": \"Observed result\",\n        \"reference\": \"Global install check failed before and exited 0 after. quick_validate.py passed. Shared SKILL.md and agents/openai.yaml in dotagents, per-skill Codex link and existing Claude directory link verified. Both harness RE\"\n      }\n    ]\n  }\n}\n```"
+
+  managed {
+    assignee = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"kp/gZgc8sn02ABZdrzpkypyscz3CkyuQUmLvkvolgZ8=\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\"}"
+    closed = json"{\"by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"op_id\":\"01MB1NS84N8ETR76A5D95SVF50\"}"
+    created = json"\"2026-12-29T19:50:40.390Z\""
+    created_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    delegated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    id = json"\"01MB1NNNMZT8D9DR3G0YQXY7HM\""
+    number = json"1794292861629335"
+    report = json"{\"commit\":null,\"op_id\":\"01MB1NS5ACBGQN7TC3EP60M2G7\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-29-braindrain.den]]\",\"reported_by\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"summary\":\"Global install check failed before and exited 0 after. quick_validate.py passed. Shared SKILL.md and agents/openai.yaml in dotagents, per-skill Codex link and existing Claude directory link verified. Both harness READMEs document same-file \",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-29T19:52:37.953Z\""
+    updated_by = json"\"seat:01MB1J05KC5BME9HBF3B8HGJGP\""
+    verify_result = json"{\"command\":\"python3 -c \\\"from pathlib import Path; p=[Path.home()/h/'skills/braindrain/SKILL.md' for h in ('.agents','.codex','.claude')]; assert all(x.is_file() and x.samefile(p[0]) for x in p)\\\"\",\"evidence\":[{\"criterion\":\"Observed result\",\"reference\":\"Global install check failed before and exited 0 after. quick_validate.py passed. Shared SKILL.md and agents/openai.yaml in dotagents, per-skill Codex link and existing Claude directory link verified. Both harness RE\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6e123278bd984227cc4b6105aba000a19d01de55b5ddb78baa5ee9cc38cafe58\",\"frontmatter_digest\":\"sha256:b651a051dd37852993d6a3af11c82232de0adc66f1732e393c08e506cd35b7a5\",\"signer\":\"seat:01MB1J05KC5BME9HBF3B8HGJGP\",\"sig\":\"uF/+QQqCPOKmwimijhf6pywO0pDXB7NPh1DPFmKIOzKUdifoDJUE2Lulr0IutdWOU28o+eOuc6slggIvNz9eBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12035\",\"event\":{\"id\":\"01MB1NS8XQ1QQQ3HVHEVHW53KA\",\"sequence\":12035,\"hash\":\"9a8082553c7a0aaf8fde77b4c928c47b70b99556852ede666dd24bf459f46027\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
