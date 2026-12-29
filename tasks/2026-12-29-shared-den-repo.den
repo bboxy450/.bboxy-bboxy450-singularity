@@ -27,24 +27,52 @@ task SharedDenRepo {
       }
     }
     ```
+
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Published signed Den task evidence for verified code a97c0d9346aaa65cb4a01c51de03f7a894258463. This checkpoint is in Den main. Git verified the code signature and ancestry independently in Singularity main.
+
+    ```json
+    {
+      "op_id": "01MB1H25CYT497Q1X22VK695AQ",
+      "commit": "fca8030183a434978421181314eae7ff420cae5f",
+      "report": "[[reports/2026-12-29-shared-den-repo.den]]",
+      "verify_result": {
+        "command": "python3 scripts/test-shared-den.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Share an independent .bboxy repository across code checkouts",
+            "reference": "python3 scripts/test-shared-den.py exited 0. Two code roots saw the same staged draft without code changes. Existing and tracked roots were refused. Makefile, scripts/link-den.py and scripts/test-shared-den.py expose and verify linking. Index retains custom ignore rules. Updated AGENTS.md, seat and knowledge skills and MCP wording. Removed force-add advice. git diff --check and git verify-commit HEAD exited 0. Rust tests pending release CI. Direct push per operator."
+          },
+          {
+            "criterion": "Code and Den histories",
+            "reference": "Published signed Den task evidence for verified code a97c0d9346aaa65cb4a01c51de03f7a894258463. This checkpoint is in Den main. Git verified the code signature and ancestry independently in Singularity main."
+          }
+        ]
+      }
+    }
+    ```
     """
 
   managed {
     assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4av7PPjbLTkB20ZK6xe5U5ca6+5xGXvHCnU3I5gU82E=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB1H27T80K8JS3ZJAVB58C7V\"}"
     created = json"\"2026-12-29T18:16:00.167Z\""
     created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     id = json"\"01MB1G8AJJA5Y3M1DNK1QJ4XTA\""
     number = json"1794292861629259"
-    report = json"{\"commit\":\"a97c0d9346aaa65cb4a01c51de03f7a894258463\",\"op_id\":\"01MB1GWBJT80D4JCCJAWEX6S0K\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-shared-den-repo.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Shared Den link command and task guidance landed.\",\"verify_revision\":0}"
+    report = json"{\"commit\":\"fca8030183a434978421181314eae7ff420cae5f\",\"op_id\":\"01MB1H25CYT497Q1X22VK695AQ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-shared-den-repo.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Published signed Den task evidence for verified code a97c0d9346aaa65cb4a01c51de03f7a894258463. This checkpoint is in Den main. Git verified the code signature and ancestry independently in Singularity main.\",\"verify_revision\":0}"
     role = json"\"solo\""
-    status = Reported
+    status = Done
     swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
-    updated = json"\"2026-12-29T18:26:58.081Z\""
+    updated = json"\"2026-12-29T18:30:09.742Z\""
     updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
-    verify_result = json"{\"command\":\"python3 scripts/test-shared-den.py\",\"evidence\":[{\"criterion\":\"Share an independent .bboxy repository across code checkouts\",\"reference\":\"python3 scripts/test-shared-den.py exited 0. Two code roots saw the same staged draft without code changes. Existing and tracked roots were refused. Makefile, scripts/link-den.py and scripts/test-shared-den.py expose and verify linking. Index retains custom ignore rules. Updated AGENTS.md, seat and knowledge skills and MCP wording. Removed force-add advice. git diff --check and git verify-commit HEAD exited 0. Rust tests pending release CI. Direct push per operator.\"}],\"exit_code\":0}"
-    provenance = json"{\"digest\":\"sha256:ab23c1198bb1db8bf19fb41ff3378c7996cfb156659ed6c436a5cb6cafe79857\",\"frontmatter_digest\":\"sha256:7603a89ee2ef5b41d98a5939d7714dd88810ebbf365e4b958a555f1a00eca108\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"yNQT8RySybpGVzsu82rSuusu+r5bRAgviD1ShfRujZFB2y2KFi9t5M4E1PVtEBfOaYVt2J7V3mJgOgIe/wA+Cw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11659\",\"event\":{\"id\":\"01MB1GWDHV3VDJ9Q0HJV16K17H\",\"sequence\":11659,\"hash\":\"7e6f0d8cc034ac3bf2995f0d19835dd55ab67d134c84244692e56c1d1175eb2e\"}}"
+    verify_result = json"{\"command\":\"python3 scripts/test-shared-den.py\",\"evidence\":[{\"criterion\":\"Share an independent .bboxy repository across code checkouts\",\"reference\":\"python3 scripts/test-shared-den.py exited 0. Two code roots saw the same staged draft without code changes. Existing and tracked roots were refused. Makefile, scripts/link-den.py and scripts/test-shared-den.py expose and verify linking. Index retains custom ignore rules. Updated AGENTS.md, seat and knowledge skills and MCP wording. Removed force-add advice. git diff --check and git verify-commit HEAD exited 0. Rust tests pending release CI. Direct push per operator.\"},{\"criterion\":\"Code and Den histories\",\"reference\":\"Published signed Den task evidence for verified code a97c0d9346aaa65cb4a01c51de03f7a894258463. This checkpoint is in Den main. Git verified the code signature and ancestry independently in Singularity main.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:53c60167acb691272e78e3495a77db54bdead502260511c5acd0a1d5466913ed\",\"frontmatter_digest\":\"sha256:bac8a6c7bec1e0d483fd55d9eb8263b2511b55c9529fc7e353ce691fe1413e7c\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"b3dwA8mQ3fTVUe6a3M2xKAtNxZ+JN+yR1notmgZm+bEB9elrLNHuNV9CqHVZLp0bq8YA/sr8Un755VY5FNLKBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/11691\",\"event\":{\"id\":\"01MB1H28Q4F2T4QZZBQW554K90\",\"sequence\":11691,\"hash\":\"9d243c5a59fda9bfefc40fa1dda3525e9a4be1810efdb4d159a3806b0416a455\"}}"
     body_tail = json"\"\\n\""
   }
 }
