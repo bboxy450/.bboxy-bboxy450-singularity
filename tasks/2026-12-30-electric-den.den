@@ -1,0 +1,52 @@
+module tasks.`2026-12-30-electric-den`
+
+task ElectricDen {
+  title "Ship headless electric Den"
+  verify $ make test
+  brief """
+    Outcome: ship e-den (electric-den, Eden) from standalone Den and publish downloads on den.bboxy450.lol. Ten Executor conflict-of-thought reviews, staged roadmap, headless role dispatch, IR streams, Python, swarm, messaging, KB and wormhole reuse. Preserve Singularity. Verify unattended end-to-end and public assets.
+    One Grimoire defines the system. e-den with a prompt generates, checks, saves and runs start.den. Execute a trusted file directly. Preserve tasks, Python child dispatch, concurrent roles, live operation, profiles, prompt, goals, dependencies, constraints, concerns, resources and acceptance. Public headless first release followed by cloud and remote execution, WASM plugin, browser, artifact and servitor hosts. Ten independent Executor reviews and ten rebuttals selected the private CLI reader for durable events. Transient deltas require Gateway. Signed Den candidate d1832b0. Require make test, standalone cases, formal parity, archive smoke, signatures and browser evidence.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Shipped Electric Den 0.3.0 with signed downloads and verified production examples. Native Windows local tools only.
+
+    ```json
+    {
+      "op_id": "01MB4C5H9J5PQ8ZCE2DMYDSSJ9",
+      "commit": "057b1ff0893469efd69676c1c10ab215955bc67f",
+      "report": "[[reports/2026-12-30-electric-den.den]]",
+      "verify_result": {
+        "command": "make test",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Headless release",
+            "reference": "Den 5dd7ff14 make test exit 0 and 77/77. CI 52831254093 four jobs passed. Public signature and all six hashes verified. Chrome downloaded both examples byte-for-byte."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4C5NW3XCPB1JVMRCDF6E6A\"}"
+    created = json"\"2026-12-30T19:47:12.113Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47W0FR594HHE41QQEQB7T6\""
+    number = json"1794292861629601"
+    report = json"{\"commit\":\"057b1ff0893469efd69676c1c10ab215955bc67f\",\"op_id\":\"01MB4C5H9J5PQ8ZCE2DMYDSSJ9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-electric-den.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Shipped Electric Den 0.3.0 with signed downloads and verified production examples. Native Windows local tools only.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:02:23.097Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test\",\"evidence\":[{\"criterion\":\"Headless release\",\"reference\":\"Den 5dd7ff14 make test exit 0 and 77/77. CI 52831254093 four jobs passed. Public signature and all six hashes verified. Chrome downloaded both examples byte-for-byte.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:effc3f95ff407257a6688116fe91b4f4dc59b29f853588c409f8dedab41465ad\",\"frontmatter_digest\":\"sha256:ec82f3d6653e42c05bfd983de7a55948a1791d8434361da38401d17d15f342b5\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"R7QNvHcYl47zU571lsF5z1pRFdilL204A+/1V0n4bXWKuCRc9fT/2NZJQEdJfeDE9UqgxySQUv7wynenkR2lCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13727\",\"event\":{\"id\":\"01MB4C5PZ7X89PER9CRCE0V9R1\",\"sequence\":13727,\"hash\":\"fbae0828754f38b9f7bcdb05ec56cc0046e768d68daabe432ed4ac3cc1f7737d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
