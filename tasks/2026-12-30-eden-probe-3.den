@@ -1,0 +1,52 @@
+module tasks.`2026-12-30-eden-probe-3`
+
+task EdenProbe3 {
+  title "Eden probe 3 Python dispatch"
+  verify $ '/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den' --version
+  brief """
+    ROLE: EXECUTOR. Continue field test on candidate /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den. READ-ONLY offline tests in your own short throwaway /tmp project and HOME. Allowed check, graph, --scripted with text.sse, emit, mcp python_execute on your disposable run, /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/subscription_test.py and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den. Do not build, edit repositories, access credentials, use live providers or publish. Test concurrent identical and conflicting IDs. Give exact evidence and a falsifier as a rebuttal. Version is unchanged. Parent [[tasks/2026-12-30-eden-field-tests]].
+
+    ROLE: EXECUTOR. Independent read-only field test. Can a harness trust the graph to decide when work runs? Exercise real Eden 0.3.0 binary /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den (sha256 03e7efa856edcf2e91735934e601b075bc7714fad278db20b856dedf97575613), examples /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Studio.den and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den, and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/eden_test.py as reference. Use python_execute, sh and a unique short TemporaryDirectory under /tmp for cwd, HOME, USERPROFILE and test files. Earlier test scope superseded for this round. Previously only offline check, graph or scripted roles with --scripted /Users/feral/mydev/bboxy450-term/crates/bboxy450-harness/tests/fixtures/sse/text.sse and --json. No live calls, credentials, real services, installs, edits to repos, builds, peers or deployments. Test a positive and counterexample, inspect actual process output and generated records. Return one claim, strongest observation, contrary prediction and falsifier, commands/exits in report. Parent [[tasks/2026-12-30-eden-field-tests]]. Verify exact binary version. Focus on Python dispatch, duplicate/conflicting event or task identities.
+
+
+
+    ## Report from seat:01MB4CS4D3T8N6GHH78GX8MHFZ
+
+    Concurrent emit receipts are ambiguous. Three of twelve identical stable writers exited 2 with File exists, as did two conflicting writers. The winning events ran once per run. Require identical success locators for all same-payload racers and explicit conflicts for all others. Debug version check exited 0. Added offline race controls and removed temporary projects.
+
+    ```json
+    {
+      "op_id": "01MB4D2G9CZ9NTCXGRNNW78ZYQ",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-probe-3-candidate.den]]",
+      "verify_result": {
+        "command": "'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4CS4D3T8N6GHH78GX8MHFZ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4D5RYFBNQS6NY4JY1V1Z9S\"}"
+    created = json"\"2026-12-30T21:12:43.103Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CRKFA0VKP5SATDPBQFKGY\""
+    number = json"1794292861629641"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4D2G9CZ9NTCXGRNNW78ZYQ\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-probe-3-candidate.den]]\",\"reported_by\":\"seat:01MB4CS4D3T8N6GHH78GX8MHFZ\",\"summary\":\"Concurrent emit receipts are ambiguous. Three of twelve identical stable writers exited 2 with File exists, as did two conflicting writers. The winning events ran once per run. Require identical success locators for all same-payload racers and explicit conflicts for all others. Debug version check exited 0. Added offline race controls and removed temporary projects.\",\"verify_revision\":1}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:19:55.306Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify = json"\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\""
+    verify_result = json"{\"command\":\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:102306c784d8844d68862aa3a9a148f6d5d022e2a3780181e7c79cea1633f034\",\"frontmatter_digest\":\"sha256:cc4fadfcb4912a82461a18c75d5bcafb1294cc6928324fb872c0ddcde6f95fb9\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"Ypy2eZkMPE09nsOaD8ZkFD+XzCwrcBDICG7taayZRYXGhyeWhiPI/k6yTHogkA8yjAXzlwUPIhfYGrm5aFCNBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13821\",\"event\":{\"id\":\"01MB4D5TJBX0EESTPF38XVR1YX\",\"sequence\":13821,\"hash\":\"e53baad3e9fec1026ab4d19bcbc4b0d1105b8bc045d9532da579d9e80a08e345\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

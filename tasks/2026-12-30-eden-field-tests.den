@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-field-tests`
+
+task EdenFieldTests {
+  title "Exercise Eden with an independent test swarm"
+  verify $ python3 subscription_test.py target/debug/e-den
+  brief """
+    Run a bounded conflict-of-thought round on live Eden behavior. Compare independent command receipts, challenge predictions, reproduce failures, and drive the extended binary. Isolated homes and scripted providers only. No live model calls.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Four Executors challenged release and candidate behavior. Reproduced concurrent receipt failure, canonicalized retries and guarded duplicate dispatch. All probes closed.
+
+    ```json
+    {
+      "op_id": "01MB4DB1AV4681P8ZZQ1HYJ52C",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-field-tests.den]]",
+      "verify_result": {
+        "command": "python3 subscription_test.py target/debug/e-den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Subscription tests",
+            "reference": "Standalone Den f0a34d7 make test exit 0. 77/77. 12 concurrent retries, 52 envelopes, 3 closed sessions."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4DB70QFRVZAE40NRF8FEA1\"}"
+    created = json"\"2026-12-30T21:11:41.127Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CPP2RHE1CHGX84M5TFR5B\""
+    number = json"1794292861629638"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4DB1AV4681P8ZZQ1HYJ52C\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-field-tests.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Four Executors challenged release and candidate behavior. Reproduced concurrent receipt failure, canonicalized retries and guarded duplicate dispatch. All probes closed.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:22:53.180Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 subscription_test.py target/debug/e-den\",\"evidence\":[{\"criterion\":\"Subscription tests\",\"reference\":\"Standalone Den f0a34d7 make test exit 0. 77/77. 12 concurrent retries, 52 envelopes, 3 closed sessions.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:3208bd1b270897c78317942aa5f8eb9f84c8931277708c775276a05000388c2e\",\"frontmatter_digest\":\"sha256:acbff5d3d6969fc5d08006f7315e9c0e0f0406c61c16d016de9c8f809a663935\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"kQJSI44cw9lqLLerQXCiIM6BP3DzrdHYsEALOhVkGWfzZQ0Y2zThwH34YGrkK9koBbFooONPDCVMMgnAfc0XCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13833\",\"event\":{\"id\":\"01MB4DB875V8VR5XPXMDZN7PAP\",\"sequence\":13833,\"hash\":\"a37e7ee02a9ad98bb490f863f91a1b2cb0600a325a08952c5fda2a06cf415fa8\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

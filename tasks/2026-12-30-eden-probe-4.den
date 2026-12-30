@@ -1,0 +1,52 @@
+module tasks.`2026-12-30-eden-probe-4`
+
+task EdenProbe4 {
+  title "Eden probe 4 graph validation"
+  verify $ '/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den' --version
+  brief """
+    ROLE: EXECUTOR. Continue field test on candidate /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den. READ-ONLY offline tests in your own short throwaway /tmp project and HOME. Allowed check, graph, --scripted with text.sse, emit, mcp python_execute on your disposable run, /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/subscription_test.py and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den. Do not build, edit repositories, access credentials, use live providers or publish. Test bad declarations and quoted multiline payload injection. Give exact evidence and a falsifier as a rebuttal. Version is unchanged. Parent [[tasks/2026-12-30-eden-field-tests]].
+
+    ROLE: EXECUTOR. Independent read-only field test. Can a harness trust the graph to decide when work runs? Exercise real Eden 0.3.0 binary /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den (sha256 03e7efa856edcf2e91735934e601b075bc7714fad278db20b856dedf97575613), examples /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Studio.den and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den, and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/eden_test.py as reference. Use python_execute, sh and a unique short TemporaryDirectory under /tmp for cwd, HOME, USERPROFILE and test files. Earlier test scope superseded for this round. Previously only offline check, graph or scripted roles with --scripted /Users/feral/mydev/bboxy450-term/crates/bboxy450-harness/tests/fixtures/sse/text.sse and --json. No live calls, credentials, real services, installs, edits to repos, builds, peers or deployments. Test a positive and counterexample, inspect actual process output and generated records. Return one claim, strongest observation, contrary prediction and falsifier, commands/exits in report. Parent [[tasks/2026-12-30-eden-field-tests]]. Verify exact binary version. Focus on graph validation, bad references and downstream scheduling.
+
+
+
+    ## Report from seat:01MB4CT2JRW5MVYP77RH1VE3WV
+
+    The candidate rejected a semantically identical retry after JSON key reordering (exit 2), while an exact retry returned 0. Five invalid declarations failed X360. Quoted multiline text survived in all three records without triggering Preview. Added offline evidence and removed disposable projects. No source edits.
+
+    ```json
+    {
+      "op_id": "01MB4D2Q8D3YWT64N713SPBGKH",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-probe-4-candidate.den]]",
+      "verify_result": {
+        "command": "'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4CT2JRW5MVYP77RH1VE3WV\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4D5ZV56186K2CHZJ2XWP2Q\"}"
+    created = json"\"2026-12-30T21:13:18.025Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CSK5KPRHNHYBC62W4086G\""
+    number = json"1794292861629642"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4D2Q8D3YWT64N713SPBGKH\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-probe-4-candidate.den]]\",\"reported_by\":\"seat:01MB4CT2JRW5MVYP77RH1VE3WV\",\"summary\":\"The candidate rejected a semantically identical retry after JSON key reordering (exit 2), while an exact retry returned 0. Five invalid declarations failed X360. Quoted multiline text survived in all three records without triggering Preview. Added offline evidence and removed disposable projects. No source edits.\",\"verify_revision\":1}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:20:02.476Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify = json"\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\""
+    verify_result = json"{\"command\":\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:31279127814ec9a701c90ae8ab4082725aeae8d8fc5b4a0d54fff2d0069c6a5f\",\"frontmatter_digest\":\"sha256:c8434261ab7ecb33ad4b49405579a377b75a7e5f6b3cb534ba91d8f136df627d\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"leIH/hRtkwZp4Xe73PKH61kT5ooXaMqEzruhhO0qAzRhz7S86wJm13O4gOzD2c3/2BUBAxG5gHl3opX/Zhb/AQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13825\",\"event\":{\"id\":\"01MB4D61J9QS3NHFWXB62ZN400\",\"sequence\":13825,\"hash\":\"3dd00f7f2f558a8889298ca92093ccb867c0641e1944a1c7a2cf09cecb0962b0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

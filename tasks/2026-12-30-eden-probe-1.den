@@ -1,0 +1,52 @@
+module tasks.`2026-12-30-eden-probe-1`
+
+task EdenProbe1 {
+  title "Eden probe 1 when triggers activate including one subscribe versus repeated declarations"
+  verify $ '/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den' --version
+  brief """
+    ROLE: EXECUTOR. Continue field test on candidate /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den. READ-ONLY offline tests in your own short throwaway /tmp project and HOME. Allowed check, graph, --scripted with text.sse, emit, mcp python_execute on your disposable run, /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/subscription_test.py and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den. Do not build, edit repositories, access credentials, use live providers or publish. Test single subscription, two distinct IDs and retry. Give exact evidence and a falsifier as a rebuttal. Version is unchanged. Parent [[tasks/2026-12-30-eden-field-tests]].
+
+    ROLE: EXECUTOR. Independent read-only field test. Can a harness trust the graph to decide when work runs? Exercise real Eden 0.3.0 binary /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den (sha256 03e7efa856edcf2e91735934e601b075bc7714fad278db20b856dedf97575613), examples /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Studio.den and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den, and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/eden_test.py as reference. Use python_execute, sh and a unique short TemporaryDirectory under /tmp for cwd, HOME, USERPROFILE and test files. Earlier test scope superseded for this round. Previously only offline check, graph or scripted roles with --scripted /Users/feral/mydev/bboxy450-term/crates/bboxy450-harness/tests/fixtures/sse/text.sse and --json. No live calls, credentials, real services, installs, edits to repos, builds, peers or deployments. Test a positive and counterexample, inspect actual process output and generated records. Return one claim, strongest observation, contrary prediction and falsifier, commands/exits in report. Parent [[tasks/2026-12-30-eden-field-tests]]. Verify exact binary version. Focus on when triggers activate including one subscribe versus repeated declarations.
+
+
+
+    ## Report from seat:01MB4CQVF0DA0NS1QPM993WX6T
+
+    Debug Eden rejected an equivalent retry with reversed JSON key order (emit exit 2, existing record differs). Exact replay exited 0. Two distinct IDs produced two events and one Review and Announce each. Debug --version exited 0. Removed disposable projects, no code edits.
+
+    ```json
+    {
+      "op_id": "01MB4D28QKEE6DP38TZPQPZF5G",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-probe-1-debug.den]]",
+      "verify_result": {
+        "command": "'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4CQVF0DA0NS1QPM993WX6T\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4D5A6VQ6NGPF9S47RK59Z5\"}"
+    created = json"\"2026-12-30T21:12:06.326Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CQFG20V2Z97BC6775A3W7\""
+    number = json"1794292861629639"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4D28QKEE6DP38TZPQPZF5G\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-probe-1-debug.den]]\",\"reported_by\":\"seat:01MB4CQVF0DA0NS1QPM993WX6T\",\"summary\":\"Debug Eden rejected an equivalent retry with reversed JSON key order (emit exit 2, existing record differs). Exact replay exited 0. Two distinct IDs produced two events and one Review and Announce each. Debug --version exited 0. Removed disposable projects, no code edits.\",\"verify_revision\":1}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:19:39.976Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify = json"\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\""
+    verify_result = json"{\"command\":\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:66d6fa2799d70144a66a789c109e4187a08bd0ed6f1777cddf8f8e27ed4a311f\",\"frontmatter_digest\":\"sha256:66294a0d5cff968c43abb12cf4c8e6864a110ee9817edde4da46ce66a6c2dd5a\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"ploOnNA7k0YbDRoojnzYJUE8MNYGcpTj2hfHtoTTrono8XLxAHsKb6+PWnH0wntWDQWoAaVb90Ii0NQpiFCdDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13813\",\"event\":{\"id\":\"01MB4D5BJ2X99VFDV3KCKFG03J\",\"sequence\":13813,\"hash\":\"a14980f68a18f396d1b3d1ea291a3f11c23e003301842ac8a9feeb8c54902143\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

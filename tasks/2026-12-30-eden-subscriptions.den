@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-subscriptions`
+
+task EdenSubscriptions {
+  title "Declare asynchronous event subscriptions in Electric Den"
+  verify $ make test
+  brief """
+    Outcome: standalone Den declares events, subscriptions and triggers independently of harness implementation. Expose a Python mapping, demonstrate a new-release watcher and alternative delivery, validate offline, preserve existing Grimoire behavior. Scope bboxy450-den parser, graph, execution, tests, docs and verification. No live subscription installation or changes to Singularity.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Added event and subscribe declarations to Electric Den. CLI and Python deliveries trigger matching steps and their dependents. All local checks passed.
+
+    ```json
+    {
+      "op_id": "01MB4DBBEVYFK2TBP7HN55Z2A1",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-subscriptions.den]]",
+      "verify_result": {
+        "command": "make test",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Subscription tests",
+            "reference": "Standalone Den f0a34d7 make test exit 0. 77/77. 12 concurrent retries, 52 envelopes, 3 closed sessions."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4DBHHH13FSQ9SQTTVE4Q8C\"}"
+    created = json"\"2026-12-30T21:10:31.556Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CMK21GJ0JWSCXVK1J5AH8\""
+    number = json"1794292861629637"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4DBBEVYFK2TBP7HN55Z2A1\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-subscriptions.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Added event and subscribe declarations to Electric Den. CLI and Python deliveries trigger matching steps and their dependents. All local checks passed.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:23:04.064Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test\",\"evidence\":[{\"criterion\":\"Subscription tests\",\"reference\":\"Standalone Den f0a34d7 make test exit 0. 77/77. 12 concurrent retries, 52 envelopes, 3 closed sessions.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a5980332af1512659a65c4967a18131be81ee95cd60ecaa70642a193c5c83bfb\",\"frontmatter_digest\":\"sha256:36216aaaa63e258295196568d0b92cdcb35c78bdd7218f3a1033c0f3040c90ac\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"Hql66PW3gdnLE2L5XQ02SLTRdUkUxGoU6bWB4+Upe4K7gDanArOjkJBDy9sZWT5gxMTlhx6IxQswi6RvPmMUBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13841\",\"event\":{\"id\":\"01MB4DBJV8ZWAP4QK8ZE8YXZ1M\",\"sequence\":13841,\"hash\":\"f6423f021c2aaf37dc98852c33af52656bcf3367371c9c6777fdcc57e117e0ca\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

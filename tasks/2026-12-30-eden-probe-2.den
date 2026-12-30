@@ -1,0 +1,52 @@
+module tasks.`2026-12-30-eden-probe-2`
+
+task EdenProbe2 {
+  title "Eden probe 2 ordered IR"
+  verify $ '/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den' --version
+  brief """
+    ROLE: EXECUTOR. Continue field test on candidate /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den. READ-ONLY offline tests in your own short throwaway /tmp project and HOME. Allowed check, graph, --scripted with text.sse, emit, mcp python_execute on your disposable run, /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/subscription_test.py and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den. Do not build, edit repositories, access credentials, use live providers or publish. Test fanout and dependency ordering. Give exact evidence and a falsifier as a rebuttal. Version is unchanged. Parent [[tasks/2026-12-30-eden-field-tests]].
+
+    ROLE: EXECUTOR. Independent read-only field test. Can a harness trust the graph to decide when work runs? Exercise real Eden 0.3.0 binary /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/release/e-den (sha256 03e7efa856edcf2e91735934e601b075bc7714fad278db20b856dedf97575613), examples /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Studio.den and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Releases.den, and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/eden_test.py as reference. Use python_execute, sh and a unique short TemporaryDirectory under /tmp for cwd, HOME, USERPROFILE and test files. Earlier test scope superseded for this round. Previously only offline check, graph or scripted roles with --scripted /Users/feral/mydev/bboxy450-term/crates/bboxy450-harness/tests/fixtures/sse/text.sse and --json. No live calls, credentials, real services, installs, edits to repos, builds, peers or deployments. Test a positive and counterexample, inspect actual process output and generated records. Return one claim, strongest observation, contrary prediction and falsifier, commands/exits in report. Parent [[tasks/2026-12-30-eden-field-tests]]. Verify exact binary version. Focus on ordered IR, race and viewer disconnect.
+
+
+
+    ## Report from seat:01MB4CRF0VY2GZQATDGJC308JZ
+
+    Debug Eden 0.3.0 fanned one Published event out to Review and Note, then Announce after Review closed. Identical emit retry exited 0. Reordering only tag and channel returned 2 existing record differs twice across isolated runs. A reordered retry exiting 0 with the same one event and three tasks would clear this counterexample. Version exited 0. Added local evidence and removed disposable projects. No repository edits.
+
+    ```json
+    {
+      "op_id": "01MB4D2CM7DP4QWWCFPR6DMZDY",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-probe-2-candidate.den]]",
+      "verify_result": {
+        "command": "'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4CRF0VY2GZQATDGJC308JZ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4D5J16J4RF5429AYK43X4E\"}"
+    created = json"\"2026-12-30T21:12:30.936Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4CR7EVW6FYZA7T4JM2F6T9\""
+    number = json"1794292861629640"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4D2CM7DP4QWWCFPR6DMZDY\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-probe-2-candidate.den]]\",\"reported_by\":\"seat:01MB4CRF0VY2GZQATDGJC308JZ\",\"summary\":\"Debug Eden 0.3.0 fanned one Published event out to Review and Note, then Announce after Review closed. Identical emit retry exited 0. Reordering only tag and channel returned 2 existing record differs twice across isolated runs. A reordered retry exiting 0 with the same one event and three tasks would clear this counterexample. Version exited 0. Added local evidence and removed disposable projects. No repository edits.\",\"verify_revision\":1}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T21:19:48.060Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify = json"\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\""
+    verify_result = json"{\"command\":\"'/Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den' --version\",\"evidence\":[],\"exit_code\":0}"
+    verify_revision = json"1"
+    provenance = json"{\"digest\":\"sha256:5502f53335017d8da7b3a6ae39c9e0a4521f69ea2368ef88cfe382217d2aac16\",\"frontmatter_digest\":\"sha256:f9330ebf00040919d6025994e0e753620dce56425a44e3010674462eabb20356\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"W0fzCGh3aFaTfk8KXF4+VCC5BLIRPMolaAQo29G/H7w/0AM0XJg7+MXhjnWH957U3+Vj0YKl6Tc2H7gA08YcCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13817\",\"event\":{\"id\":\"01MB4D5KFREVFK0XNRG7S8ARNQ\",\"sequence\":13817,\"hash\":\"337eea66a16282050674c684d1786664174f78f5591db0915fe59b96325e3208\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
