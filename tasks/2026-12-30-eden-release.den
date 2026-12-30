@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-release`
+
+task EdenRelease {
+  title "Release Electric Den with subscriptions and native profile selection"
+  verify $ shasum -a 256 -c SHA256SUMS
+  brief """
+    Release current standalone Electric Den binaries on GitHub and den.bboxy450.lol. Check identities, signed source, four builds, published checksum signature, samples and production links. Preserve unrelated work.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Electric Den v0.4.0 is public with four binaries, four sample grimoires and signed checksums. Verified production links and two sizes in Chrome.
+
+    ```json
+    {
+      "op_id": "01MB4JMQCAP6R9WSWM6A95PCNX",
+      "commit": "2f0f4945f902044b8aeda631673765085d17646b",
+      "report": "[[reports/2026-12-30-eden-release.den]]",
+      "verify_result": {
+        "command": "shasum -a 256 -c SHA256SUMS",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Release",
+            "reference": "CI 52853612309 four builds. SHA256SUMS eight matches. Production Chrome verified both new samples at two widths."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4JMY08B0DMQHXMFR3MQ7NT\"}"
+    created = json"\"2026-12-30T22:30:06.754Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4H693EH1YM3WDKZGPG48HV\""
+    number = json"1794292861629661"
+    report = json"{\"commit\":\"2f0f4945f902044b8aeda631673765085d17646b\",\"op_id\":\"01MB4JMQCAP6R9WSWM6A95PCNX\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-release.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Electric Den v0.4.0 is public with four binaries, four sample grimoires and signed checksums. Verified production links and two sizes in Chrome.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T22:55:34.509Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"shasum -a 256 -c SHA256SUMS\",\"evidence\":[{\"criterion\":\"Release\",\"reference\":\"CI 52853612309 four builds. SHA256SUMS eight matches. Production Chrome verified both new samples at two widths.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5367dcfc616dcf30865f7d364a155a283ad37be609474801c3847034f65298d0\",\"frontmatter_digest\":\"sha256:b2a121e0899a72ef91df1faca90998c586cfa2527d290ece097565423cf2bdcb\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"tit/ynyCC4EbQwWc0NIjmO+f6XZtK1KBZXdu307ipiC8/9sopk9Kq7XS3hehxgfU7HHWDUcfYs49n5nqVnkJCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13934\",\"event\":{\"id\":\"01MB4JMZ6X4HXRCDD0BAQBWJ2H\",\"sequence\":13934,\"hash\":\"2f6e5e6fe8ddb866c68c22aed80d860a8514c86f0705329cd668dfcf3c853573\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
