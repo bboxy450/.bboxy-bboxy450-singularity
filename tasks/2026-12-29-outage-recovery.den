@@ -1,0 +1,51 @@
+module tasks.`2026-12-29-outage-recovery`
+
+task OutageRecovery {
+  title "Recover and close orphaned work after outage"
+  verify $ git log -1 --oneline origin/main
+  brief """
+    Identify stranded live Den work by task status, owner and process. Reassign orphaned tasks to Rook and close them with accurate disposition. Preserve live work. Verify against board, seats and landed history.
+
+    ## Report from seat:01MAZ9XT2N15Q6QTWQPHYN8YM5
+
+    Reassigned and closed two orphaned December 26 tasks
+
+    ```json
+    {
+      "op_id": "01MB2C9H96V1AGAXWC5PZSQSAE",
+      "commit": null,
+      "report": "[[reports/2026-12-29-outage-recovery.den]]",
+      "verify_result": {
+        "command": "git log -1 --oneline origin/main",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Recover and close orphaned work after outage",
+            "reference": "git log -1 --oneline origin/main exited 0 at 93db52c77. Rook Ashwhisker 3 was closed without a process. Reassigned both December 26 records then reconciled as cancelled per operator. Stopped .28 release separately. Older backlog predating the outage left intact."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"FlNfuz2cBxfA8l5/RlrhBjJBR6zlvIa9JRA2WRir+do=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    closed = json"{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"op_id\":\"01MB2C9P9Z840T6N8CFSGK8B33\"}"
+    created = json"\"2026-12-30T02:20:05.822Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB2BYQDE41DVC8YD48E6E1GT\""
+    number = json"1794292861629564"
+    report = json"{\"commit\":null,\"op_id\":\"01MB2C9H96V1AGAXWC5PZSQSAE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-outage-recovery.den]]\",\"reported_by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"summary\":\"Reassigned and closed two orphaned December 26 tasks\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-30T02:26:05.365Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    verify_result = json"{\"command\":\"git log -1 --oneline origin/main\",\"evidence\":[{\"criterion\":\"Recover and close orphaned work after outage\",\"reference\":\"git log -1 --oneline origin/main exited 0 at 93db52c77. Rook Ashwhisker 3 was closed without a process. Reassigned both December 26 records then reconciled as cancelled per operator. Stopped .28 release separately. Older backlog predating the outage left intact.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b2372f2b80e2cd52b880cfbb82aaabefca5b5e697ab982b9feaf250204a8571d\",\"frontmatter_digest\":\"sha256:222b76968180ca07251fc29e5a673e42e784ddc86cfc0dd2d1401ee37204662b\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"zaQqWqmavGXTiJMy+QADnzIjKZMD+7rSk0P29JFHjPGm//GLKMatZtm27qSalwHuGEoaVMQgP1io5B48+kBjAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13382\",\"event\":{\"id\":\"01MB2C9Q1M38EK5BKXJJQVCT21\",\"sequence\":13382,\"hash\":\"d6544ef4761bde1d6cb9fcc7da7c9ab9e8bf463e478ad046d02ef2e11beef50b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

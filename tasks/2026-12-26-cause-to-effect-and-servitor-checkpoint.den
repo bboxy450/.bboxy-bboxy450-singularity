@@ -14,18 +14,19 @@ task CauseToEffectAndServitorCheckpoint {
     """
 
   managed {
-    assignee = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
-    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"9FJEiHp43w7Mw9GlOodL9OOPo5ht3EULDLhNuGjb300=\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\"}"
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"FlNfuz2cBxfA8l5/RlrhBjJBR6zlvIa9JRA2WRir+do=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
     created = json"\"2026-12-26T18:17:01.907Z\""
     created_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
-    delegated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
     id = json"\"01MASS41QJDZJX8N08V49FQBK4\""
     number = json"1794292861629155"
+    reconciliation = json"[{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"disposition\":\"cancelled\",\"evidence\":[\"Rook Ashwhisker 3 closed_retained without process, reassigned to Rook. No matching task trailer on git log --all. No build or publication requested now.\"],\"fresh_accepted\":false,\"kind\":\"historical\",\"op_id\":\"01MB2C07FBMWR3JMF1K7BHREQT\",\"previous_status\":\"claimed\",\"reason\":\"Operator requested closing lost tasks after outage. Pre-existing orphan, no completion claimed.\"}]"
     role = json"\"solo\""
-    status = Claimed
+    status = Done
     swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
-    updated = json"\"2026-12-26T18:17:18.412Z\""
-    updated_by = json"\"seat:01MASK575NNN4A5KN7B03YVMCT\""
-    provenance = json"{\"digest\":\"sha256:1e5d5bc21deee79587cc111dea27e5191771efcc0c85586396c2c28f0cffdad4\",\"frontmatter_digest\":\"sha256:43a0b745d021ab5ec0ba8d40a11cd3d0aa6e19261e127dda0baa42774c4cdaf9\",\"signer\":\"seat:01MASK575NNN4A5KN7B03YVMCT\",\"sig\":\"pWTYZpQXUnKsYipRV55x6L4BHqxjmIJoPyI4BFKklJFtfMOCNT1NhMjSO1vN1HV49ZQ2BVFvgUGEnLB9ep3LBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/10955\",\"event\":{\"id\":\"01MASS4JFWETZA7F8FS258CQF2\",\"sequence\":10955,\"hash\":\"68627171bdab89a83f0866c759c5b200f5ca1810f10589eae76389f310bb891d\"}}"
+    updated = json"\"2026-12-30T02:20:55.754Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    provenance = json"{\"digest\":\"sha256:1e5d5bc21deee79587cc111dea27e5191771efcc0c85586396c2c28f0cffdad4\",\"frontmatter_digest\":\"sha256:52da6d55d2aeb63f19a4c2f342a65e5a59b92cf0056586fb161335962e6c604a\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"hx+I/9Xe0hhNY6hpo9zbZqLP3n6kktNNZXFsQ5C5Wv1Sp0CK/ccNrHDlpeT+zFY0aqaM0HQLRmg+EJJkYykwBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13329\",\"event\":{\"id\":\"01MB2C08PM3BFX8FHN75CA1HC4\",\"sequence\":13329,\"hash\":\"64137a765daf5c0ff0fce90c80e6133a83ec59e4cdd981524202d40257714ec1\"}}"
   }
 }

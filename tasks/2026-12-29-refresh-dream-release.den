@@ -1,0 +1,50 @@
+module tasks.`2026-12-29-refresh-dream-release`
+
+task RefreshDreamRelease {
+  title "Refresh the pinned Dream worker and ship the next available CI patch"
+  verify $ make admit-dream-c1-file TARGET_DIR=target DREAM_C1_ADMIT_FILE="$PWD/target/dream-read-native-profile/worker"
+  brief """
+    Use canonical worker staging, compare source, compiler and executable with CI and verify admission before signed patch tag. Preserve 0.3.24 and 0.3.25. Follow automatic CI through publication and verify assets.
+
+    Log — v0.3.26 CI failed after 49m56s archiving graph pairs (326 raw + compressed duplicates). For the next available patch, cover stale compressed copies and compressed-only graphs, avoid repushing an older main during tagged publication, verify Dream admission and follow automatic CI. Keep existing tags immutable.
+
+    Log — Fresh graph plus stale .zst reproduced FileExistsError (test exit 1). Updated archive_evidence to prefer fresh graphs, keep compressed-only inputs. scripts/test-formal.py passed all 35 tests. Verified release push in a temporary bare remote with a newer main, an existing tag and a forward push. Preparing 0.3.27 including f3810d7f.
+
+    Log — Another harness signed and pushed v0.3.27 at a84dcab1a including f3810d7f and equivalent graph fix. No duplicate tag or release. Verified commit, tag, prompt and FormalRetentionTests regression. Initial admission lacked the private copy (exit 2). prepare-dream-read-worker and exact admission on the tag passed (0). Monitoring Actions 52644099942. Deferred Makefile change to keep main stable during publication.
+
+    Log — 52644099942 failed both HOL recovery attempts at hol_tests.rs:324. recovery.rs creates the directory at 79 before storing REBUILD at 167. Test only: require the durable cursor before shutdown without changing deadlines. Another automatic run 52644329838 started on the same tag. Preserve it and verify both recovery cases.
+
+    Log — Both HOL cases passed, 654 filtered, rustfmt and diff checks passed. Three commits advanced main since 0.3.27. Its publication pushes an old HEAD to main. Include the tested ancestor-aware push and the test fixture fix in the next patch, preserving all signed tags and the active CI job.
+
+    Log — Rechecked both HOL cases after integrating main (2 passed, 654 filtered), prompt regression and Dream admission passed. Signed commit 3729180f6f6409cf7d1520bc48d05c2b9e13f736 and v0.3.28 pushed atomically. Verified remote main and peeled tag match. Watching for automatic dispatch.
+
+    Log — Watcher advanced last-tag to v0.3.28 and automatically dispatched https://github.com/bboxy450/bboxy450-singularity-release-worker/actions/runs/52649134300 at 00:49:24 UTC. Queued behind 52644329838 (formal contracts). Monitoring both. No public 0.3.28 assets yet.
+
+    Log — v0.3.27 retry passed 3171, 9 and 53 tests in separate suites, then reached formal model checks. v0.3.28 remains queued. Disk free 4.6 GiB. Check archived evidence and worker ownership before reclaiming redundant graphs.
+
+    Scope update — Runner exhausted disk during v0.3.27. Operator requests cache cleanup and removal of obsolete simulator app data. Preserve Baguette web simulator runner and its dependencies. Verify disk, runner health and tagged release.
+
+    Log — Removed 168 decoded-hash-matched duplicate graphs, cleared 7420 kache entries (dry-run after clean = 0), six inactive Dream caches and three shutdown Singularity fixture devices with their logs. Baguette 0.5.9 lists bboxy-main on iOS 27.0. Disk rose from 483 MiB to 24 GiB. Runner restarted via launchctl, online again. GitHub marked first .28 attempt lost before setup. Reran 52649134300 once, attempt 2 setup passed.
+
+    Log — Operator requests CI recovery after power outage. Attempt 2 failed with lost runner communication during formal checks. Verify a fresh attempt starts on the existing tag and follow through publication.
+
+    Operator stopped release. End publication work, preserve v0.3.28 tag and verify cancellation of run 52649134300. No further retries.
+    """
+
+  managed {
+    assignee = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"FlNfuz2cBxfA8l5/RlrhBjJBR6zlvIa9JRA2WRir+do=\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\"}"
+    created = json"\"2026-12-29T23:16:53.606Z\""
+    created_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    delegated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    id = json"\"01MB21F8KC65A0SJ62F9K3395B\""
+    number = json"1794292861629478"
+    reconciliation = json"[{\"by\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"disposition\":\"cancelled\",\"evidence\":[\"gh run cancel 52649134300 exited 0, gh run view confirmed attempt 3 completed cancelled.\"],\"fresh_accepted\":false,\"kind\":\"historical\",\"op_id\":\"01MB2C09DFWM2MMY723R6BG6Z4\",\"previous_status\":\"claimed\",\"reason\":\"Operator explicitly stopped release build. Keep existing tag.\"}]"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-30T02:20:57.277Z\""
+    updated_by = json"\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\""
+    provenance = json"{\"digest\":\"sha256:2331fdf91980931108b775b9d9fb4d327d8ea26f9d0bdde87fc8bc98f1ac4091\",\"frontmatter_digest\":\"sha256:76fb682b382f1047c7df38545375d96606a0445678631a510512550c073cf8ce\",\"signer\":\"seat:01MAZ9XT2N15Q6QTWQPHYN8YM5\",\"sig\":\"6vc7wH5Wofm6ZTw1LK3/PmzTKSkAaIYciXpnkYTM2n6yRqPUhrmShjrdzafgyft4PTX2O71uAX+KlIDiTQDqCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13331\",\"event\":{\"id\":\"01MB2C0A64QPCGWP57R8S34295\",\"sequence\":13331,\"hash\":\"21708ff7f8586aaa0de64288dc0b3d77422a9ad6ebf80f02476b278a25a91023\"}}"
+  }
+}
