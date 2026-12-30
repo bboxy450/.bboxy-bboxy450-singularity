@@ -1,0 +1,46 @@
+module tasks.`2026-12-30-eden-review-3`
+
+task EdenReview3 {
+  title "Eden review Den dispatch syntax"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress Den dispatch syntax.
+
+    ## Report from seat:01MB47YC8AY7RDEDA4TDTS9E3H
+
+    Ship one Den agent per invocation with a trusted role-to-profile map and live harness JSONL. Den src/record.rs:826 requires role, Singularity roles.rs:122–126 keys by role, and harness headless.rs:806–807 flushes each envelope. The report adds negative dispatch cases and a staged UI separation plan, removing the need for new syntax or an event format. Read-only review, no code changes or removals. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3. Runtime behavior untested.
+
+    ```json
+    {
+      "op_id": "01MB484DHFQ3J9M49HNSEPEEW2",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-3.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47YC8AY7RDEDA4TDTS9E3H\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48PS8P01EQYTQGCYEZ8S9M\"}"
+    created = json"\"2026-12-30T19:48:21.097Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47Y43X5912J921VT0R7YTB\""
+    number = json"1794292861629605"
+    report = json"{\"commit\":null,\"op_id\":\"01MB484DHFQ3J9M49HNSEPEEW2\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-3.den]]\",\"reported_by\":\"seat:01MB47YC8AY7RDEDA4TDTS9E3H\",\"summary\":\"Ship one Den agent per invocation with a trusted role-to-profile map and live harness JSONL. Den src/record.rs:826 requires role, Singularity roles.rs:122–126 keys by role, and harness headless.rs:806–807 flushes each envelope. The report adds negative dispatch cases and a staged UI separation plan, removing the need for new syntax or an event format. Read-only review, no code changes or removals. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3. Runtime behavior untested.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:01:50.292Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:59de49f9840adb12bc3b30dd9ae14a26a47252971cfa410a5b9478700bb2317f\",\"frontmatter_digest\":\"sha256:d5f6374e923b25ee48c9f4e1e144441e5333a3fbdfa0fdceaefbb95fe2ff61b7\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"Wvb0PFSaA7xCj2vhNvTaXTW3JtYfeKgflXl0od1+3+QX1cMBK57AdHE05bUe8JJPQcokv4XDcF0Pto89CTW4Bg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13674\",\"event\":{\"id\":\"01MB48PVETYGZ50F7SPR5EMEWT\",\"sequence\":13674,\"hash\":\"034dfc4192088c50018d65750c887c4e3b1beee61693d52b992b5f2bf7dcb60f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

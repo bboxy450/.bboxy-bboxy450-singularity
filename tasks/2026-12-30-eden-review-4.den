@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-4`
+
+task EdenReview4 {
+  title "Eden review Python injection"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress Python injection.
+
+    ## Report from seat:01MB47YRZREMWRNMHPC3C6XS9C
+
+    Ship a Den role launcher using harness JSON events and its existing Python service (engine/mod.rs:395–421). Drop duplicate interpreter and registry. Managed seats require native context. SSH carries remote Python, Wormhole currently admits only view, answer and control. Test the contrary prediction with a seat lacking a provider and a stale-generation write. Read-only, clean e063993d2, public Den parity unverified. Stages and evidence in [[reports/2026-12-30-eden-review-4]].
+
+    ```json
+    {
+      "op_id": "01MB484934RQP99WGNHF7B0P5K",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-4.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Singularity source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47YRZREMWRNMHPC3C6XS9C\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48Q2P3Q1TVD634B2DZ4GAP\"}"
+    created = json"\"2026-12-30T19:48:33.809Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47YGR11EAJGH6NHQ863R65\""
+    number = json"1794292861629606"
+    report = json"{\"commit\":null,\"op_id\":\"01MB484934RQP99WGNHF7B0P5K\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-4.den]]\",\"reported_by\":\"seat:01MB47YRZREMWRNMHPC3C6XS9C\",\"summary\":\"Ship a Den role launcher using harness JSON events and its existing Python service (engine/mod.rs:395–421). Drop duplicate interpreter and registry. Managed seats require native context. SSH carries remote Python, Wormhole currently admits only view, answer and control. Test the contrary prediction with a seat lacking a provider and a stale-generation write. Read-only, clean e063993d2, public Den parity unverified. Stages and evidence in [[reports/2026-12-30-eden-review-4]].\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:01:59.735Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Singularity source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b70736206aa43eac9f7acde82046af9db8153987a071af1aae525d51d34762d3\",\"frontmatter_digest\":\"sha256:c771ef225dcb473814dfb1ac7ae9f76f431805adbe5e40430f93811e16e939b6\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"uSb295wqO/AmbnTj20lO5aTrwichkFwRYCbBsBP0WU8d9vwRYL+CTuhzvPdWsVF3mA8YkPVUYOLP+qLoFvDKBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13678\",\"event\":{\"id\":\"01MB48Q4KD40V4JSE75070YX9E\",\"sequence\":13678,\"hash\":\"ec5ccd20ff81e48dd06571eb3fade18905259a5f15ebc3d341d06af161d996c1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

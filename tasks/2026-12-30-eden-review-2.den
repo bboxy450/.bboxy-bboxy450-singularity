@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-2`
+
+task EdenReview2 {
+  title "Eden review event IR schema and replay"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress event IR schema and replay.
+
+    ## Report from seat:01MB47XZ5C7RYXNP6RM8W4B2DG
+
+    Reuse the harness gateway for live IR and replay. frontends/headless.rs:615 disables ephemeral deltas on --json, while gateway/mod.rs:784–821 joins replay to live delivery and checks epoch bounds. Ship one role per session, add independent UI cursors and omit a second journal. The opposing prediction and scripted falsifier are in [[reports/2026-12-30-eden-review-2]]. git rev-parse HEAD exited 0 at e063993d2. Standalone Den 55b57dc was unavailable in this checkout. No code changed or builds ran.
+
+    ```json
+    {
+      "op_id": "01MB484GVS4Y101E2K20GCZKCA",
+      "commit": "e063993d2a988fd6ea3c9604f9123aac37ef68b3",
+      "report": "[[reports/2026-12-30-eden-review-2.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Reviewed source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47XZ5C7RYXNP6RM8W4B2DG\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48PG55QC00MREN3Y6WESF5\"}"
+    created = json"\"2026-12-30T19:48:08.904Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47XMZ5B7QSPSKZQ3VBGQ47\""
+    number = json"1794292861629603"
+    report = json"{\"commit\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\",\"op_id\":\"01MB484GVS4Y101E2K20GCZKCA\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-2.den]]\",\"reported_by\":\"seat:01MB47XZ5C7RYXNP6RM8W4B2DG\",\"summary\":\"Reuse the harness gateway for live IR and replay. frontends/headless.rs:615 disables ephemeral deltas on --json, while gateway/mod.rs:784–821 joins replay to live delivery and checks epoch bounds. Ship one role per session, add independent UI cursors and omit a second journal. The opposing prediction and scripted falsifier are in [[reports/2026-12-30-eden-review-2]]. git rev-parse HEAD exited 0 at e063993d2. Standalone Den 55b57dc was unavailable in this checkout. No code changed or builds ran.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:01:40.839Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Reviewed source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2b640951fa0e0364391996a20abcfe40e8ad10264b23a7974f53ee75a5dcb625\",\"frontmatter_digest\":\"sha256:5c538369c75dc56450fa944003d1f9a3e98f3ba69ede8ff64c566d5336f0ef83\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"8NLlRb86Oj1d3Bcj2c1SpbjDmr8/zUAp/vMXn3+GiVufG0ul1PSVl+nk3Mu9iwfNwBS9+wdQIuNmg0ATiQaACA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13670\",\"event\":{\"id\":\"01MB48PJ4KAH73M23EDK64121S\",\"sequence\":13670,\"hash\":\"f848347ce4363cea6fee6f0d524be70885db537b44538ec3fb9344cc9f4acd19\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

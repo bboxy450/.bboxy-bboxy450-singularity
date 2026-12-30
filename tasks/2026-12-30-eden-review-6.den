@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-6`
+
+task EdenReview6 {
+  title "Eden review swarm roles and messaging"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress swarm roles and messaging.
+
+    ## Report from seat:01MB47ZQN3NDJTF15SPBYP1GXS
+
+    Ship one role via harness JSON first. headless.rs:806–811 ties session lifetime to stdout, so keep the reader independent of viewers. Reuse mux custody and receipts for swarms. messaging.rs:1046 distinguishes native write from model receipt. Added only the review with a restart falsifier, removed no code. git rev-parse HEAD exited 0. No runtime checks.
+
+    ```json
+    {
+      "op_id": "01MB485P1SVM7AB6FXESBPH2F7",
+      "commit": "e063993d2a988fd6ea3c9604f9123aac37ef68b3",
+      "report": "[[reports/2026-12-30-eden-review-6.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47ZQN3NDJTF15SPBYP1GXS\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48QN9260T6446KZWA5WW9J\"}"
+    created = json"\"2026-12-30T19:49:04.902Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47ZFB3JZTS3CA9GPFP671W\""
+    number = json"1794292861629609"
+    report = json"{\"commit\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\",\"op_id\":\"01MB485P1SVM7AB6FXESBPH2F7\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-6.den]]\",\"reported_by\":\"seat:01MB47ZQN3NDJTF15SPBYP1GXS\",\"summary\":\"Ship one role via harness JSON first. headless.rs:806–811 ties session lifetime to stdout, so keep the reader independent of viewers. Reuse mux custody and receipts for swarms. messaging.rs:1046 distinguishes native write from model receipt. Added only the review with a restart falsifier, removed no code. git rev-parse HEAD exited 0. No runtime checks.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:19.100Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a320f94669482913f7765b758fcbc51137404e419c3ddbf0fb4708cd1fb4f924\",\"frontmatter_digest\":\"sha256:9a51940ab44c4e6d881eeb7f0edbc7fa993cfb6f72dcff90941fefffa1814e13\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"4vB9uzkzJldGeprtvzxlfslISWllhjfNIsngCRzOjX0MKcA9xkc/RpRy1+3d82CCvpeGW70VSXENHssJnel5CQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13686\",\"event\":{\"id\":\"01MB48QQKDWWTCQ9KTVVY6GEGW\",\"sequence\":13686,\"hash\":\"0e1f80c37d415af8aa7d90747d7a005a08e760eb4a7e85aa376459e782e6ed3f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

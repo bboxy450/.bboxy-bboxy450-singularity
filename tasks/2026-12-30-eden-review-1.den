@@ -1,0 +1,55 @@
+module tasks.`2026-12-30-eden-review-1`
+
+task EdenReview1 {
+  title "Eden review harness embedding"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress harness embedding.
+
+    ## Report from seat:01MB47XK45F9BEYGMSZZBHFW9M
+
+    Ship e-den as a headless client of the harness Host and Gateway. The CLI disables ephemeral events for JSON and closes a non-seat session on stdout failure. Keep the session owner independent of every sink. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3. Read-only review added a staged design and falsifier, removed no code. Public Den 55b57dc was unavailable in the checkout.
+
+    ```json
+    {
+      "op_id": "01MB484N7WCWV8Z1WG0PX85S0S",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-1.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          },
+          {
+            "criterion": "Harness embedding review and falsifier",
+            "reference": "reports/2026-12-30-eden-review-1.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47XK45F9BEYGMSZZBHFW9M\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48P8BD4QR1VWMMG9K3C0E9\"}"
+    created = json"\"2026-12-30T19:47:56.973Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47XCJYGC5DTAR5K28KW30D\""
+    number = json"1794292861629602"
+    report = json"{\"commit\":null,\"op_id\":\"01MB484N7WCWV8Z1WG0PX85S0S\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-1.den]]\",\"reported_by\":\"seat:01MB47XK45F9BEYGMSZZBHFW9M\",\"summary\":\"Ship e-den as a headless client of the harness Host and Gateway. The CLI disables ephemeral events for JSON and closes a non-seat session on stdout failure. Keep the session owner independent of every sink. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3. Read-only review added a staged design and falsifier, removed no code. Public Den 55b57dc was unavailable in the checkout.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:01:32.253Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"},{\"criterion\":\"Harness embedding review and falsifier\",\"reference\":\"reports/2026-12-30-eden-review-1.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:18187d75e5389656656ddd5d600b762a379db86c4333829788f64e9a7e267bdc\",\"frontmatter_digest\":\"sha256:2987288c946b3229364e907e767a7666d30e16c8001f0162a8190205cc1e3f66\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"PAzHN4qq8mIKP2C1M1135bGjCTp014QJ+m0rqnuo4nKo749o2rJhUVMoH8B6xGydnewdlq1HsUZIodL73WBMAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13666\",\"event\":{\"id\":\"01MB48P9PGPV5XXBSSP962HWZG\",\"sequence\":13666,\"hash\":\"0b377972bb8d1c85369bddff5a9a38f510f76f7c7e3700f28356286cbc482e14\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

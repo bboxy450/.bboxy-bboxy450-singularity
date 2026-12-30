@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-resume`
+
+task DenResume {
+  title "Resume Den binary and website"
+  verify $ curl -fsSL https://den.bboxy450.lol/ | grep -qi den
+  brief """
+    Recover the last Den harness log and finish its outstanding work. Accept with session evidence, actual binary and site checks, and verified changes within the recovered scope. Follow [[specs/philosophy]].
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Published Den 0.2.2 and verified live site
+
+    ```json
+    {
+      "op_id": "01MB487PZB112XVH4VGPSQ6E6X",
+      "commit": "77578db5e57312fe0a7341d689f00e2a23583955",
+      "report": "[[reports/2026-12-30-den-resume.den]]",
+      "verify_result": {
+        "command": "curl -fsSL https://den.bboxy450.lol/ | grep -qi den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Live deployment",
+            "reference": "Recovered 01MB2BK8DJQSYB9FPVVC0ZCDT9 event 1257. Signed v0.2.2 at 55b57dc. make test 0, run 52662587231 four smoke jobs passed. cargo nextest run --locked --no-fail-fast 9 failures then 77 passed exit 0 after removing external fixture paths in two controls with tests/harness. gh release create, download, gpg --verify and shasum -a 256 -c SHA256SUMS exit 0. docs/den/home.html and public/llms.txt point at 0.2.2. make den-paper, make deploy-den-paper and curl homepage cmp exit 0. Clean site tree. Den now in development for Eden."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB487VFSXKS9N83BHGBGTF8B\"}"
+    created = json"\"2026-12-30T19:43:23.351Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47N1WTVJ33FV0BY8YEQ2QF\""
+    number = json"1794292861629600"
+    report = json"{\"commit\":\"77578db5e57312fe0a7341d689f00e2a23583955\",\"op_id\":\"01MB487PZB112XVH4VGPSQ6E6X\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-resume.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Published Den 0.2.2 and verified live site\",\"verify_revision\":0}"
+    role = json"\"solo\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T19:53:40.181Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"curl -fsSL https://den.bboxy450.lol/ | grep -qi den\",\"evidence\":[{\"criterion\":\"Live deployment\",\"reference\":\"Recovered 01MB2BK8DJQSYB9FPVVC0ZCDT9 event 1257. Signed v0.2.2 at 55b57dc. make test 0, run 52662587231 four smoke jobs passed. cargo nextest run --locked --no-fail-fast 9 failures then 77 passed exit 0 after removing external fixture paths in two controls with tests/harness. gh release create, download, gpg --verify and shasum -a 256 -c SHA256SUMS exit 0. docs/den/home.html and public/llms.txt point at 0.2.2. make den-paper, make deploy-den-paper and curl homepage cmp exit 0. Clean site tree. Den now in development for Eden.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1bf9dc36810466f9b50cd28989e0ca9e677e7820abcb2249fcea8c82771b87ae\",\"frontmatter_digest\":\"sha256:a27d4a61c1d192fb5d07e31ce1140112f599b02029d30e4a18625c6c196413e3\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"TZgSzJzpbREaVynkk3qKiR2WK8MJE5DHgRgZsEptemTgwI5Df6nOStQZWv2w4oSwH6OTbgnjNVFVyfO5KyQPAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13647\",\"event\":{\"id\":\"01MB487WPHWPT2QT59B0HEKE0M\",\"sequence\":13647,\"hash\":\"5c9b7313bca7df8c3cf5506ba160625b7404df2d8bf4841516976addc17148aa\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-5`
+
+task EdenReview5 {
+  title "Eden review wormhole transport"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress wormhole transport.
+
+    ## Report from seat:01MB47ZB9JNC3GSB2HDKYWGWW1
+
+    Ship Den role dispatch through the installed headless harness and stream its JSON events. Wormhole rejects Python at both client and server (instance.rs:279–323, wormhole/mod.rs:302–308). Harness remote Python uses SSH with local callbacks. The report adds a staged paired-runner design and falsifier. No code added or removed. git rev-parse HEAD exited 0 at e063993d2. Public Den 55b57dc was unavailable locally.
+
+    ```json
+    {
+      "op_id": "01MB485YZ5RHFNB05VY550AD4C",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-5.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Singularity source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47ZB9JNC3GSB2HDKYWGWW1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48QBFHMD1GCX7Y0KMXXBMC\"}"
+    created = json"\"2026-12-30T19:48:52.872Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB47Z3FMFBKK8Q7BN1NMNFE9\""
+    number = json"1794292861629607"
+    report = json"{\"commit\":null,\"op_id\":\"01MB485YZ5RHFNB05VY550AD4C\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-5.den]]\",\"reported_by\":\"seat:01MB47ZB9JNC3GSB2HDKYWGWW1\",\"summary\":\"Ship Den role dispatch through the installed headless harness and stream its JSON events. Wormhole rejects Python at both client and server (instance.rs:279–323, wormhole/mod.rs:302–308). Harness remote Python uses SSH with local callbacks. The report adds a staged paired-runner design and falsifier. No code added or removed. git rev-parse HEAD exited 0 at e063993d2. Public Den 55b57dc was unavailable locally.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:08.647Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Singularity source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:81ef0f8c9f8c7657fc584a58cd01c32017fce1b0672839f8e0a0c5c204a7105d\",\"frontmatter_digest\":\"sha256:6c25094138ca4b7fab5db94da6a6264bab180d7010dc06d2bbc6a8ebcf79cd30\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"LPWOgIMGmbaw4+0VXHMqq7dDs7S9HVfIWS/fmTklT5AMxfLfp5bORZRdq5anJp6WPhxH3YjCdeye42CL/4pQDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13682\",\"event\":{\"id\":\"01MB48QDB4SQB5GNSKR8VEYFX3\",\"sequence\":13682,\"hash\":\"8e03acfdae6e84e3f32b2dea69e53c8512205aea7b074f5cd321d04ca836b8d5\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

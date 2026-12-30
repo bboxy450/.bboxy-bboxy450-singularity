@@ -1,0 +1,67 @@
+module tasks.`2026-12-30-eden-review-9`
+
+task EdenReview9 {
+  title "Eden review artifact and servitor lifecycle"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress artifact and servitor lifecycle.
+
+    ## Report from seat:01MB4862RBVRBSE7ZT97MA0PRM
+
+    Ship e-den as a Den role runner with bboxy450-harness as an explicit dependency. Keep the ticking servitor outside both Python and the UI. git rev-parse HEAD exited 0 at 77578db5e57312fe0a7341d689f00e2a23583955, git status --short was clean and git diff --exit-code e063993d2 HEAD -- crates exited 0. Public Den 55b57dc was absent locally (git rev-parse --verify 55b57dc exited 128), so verify its API before packaging. Read-only review, no edits, removals, builds or publication.
+
+    ```json
+    {
+      "op_id": "01MB4899DCSAB69N07NYQ5DBSX",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "First shipment",
+            "reference": "crates/bboxy450-den/src/standalone.rs:50 exposes den_check and den_render. Validate and render one .den role, resolve an allowed profile, pass argv to the pinned harness (82abbc0, src/frontends/headless.rs:275,705,786–799). Stream ordered IR from the session subscription to bounded JSONL and terminal sinks, resume by epoch and cursor, resync slow clients, propagate cancellation and terminal failure. Test a pre-completion event and invalid role with zero launches."
+          },
+          {
+            "criterion": "Headless services",
+            "reference": "Reuse bbt-mux behind a separate host. Bind swarm seats, messages and knowledge to root and generation. Inject only granted Python tools locally and recheck on remote wormhole ingress (crates/bbt-mux/src/logic/python_execution.rs:85–102, wormhole/mod.rs:7). Preserve WASM plugin activation checks (plugins/host.rs:7–12). Test revocation during a call."
+          },
+          {
+            "criterion": "Lifetime",
+            "reference": "crates/bboxy450-term/src/app_cartridge.rs:7,117 drives visible frames. crates/bboxy450-wasm/src/bin/bboxy450-servitor.rs:9–18 distinguishes stdin EOF from a listener that keeps ticking. Reuse Body under the headless owner, one named instance per scope pinned to artifact ID and revision. Resolve names across Python sessions. Fence Input and Stop at dispatch because they lack generations (src/servitor.rs:47–57). Detach drops watch credit, Stop clears run, traps end it, Replica filters stale worlds (234–279,320–354). Keep document revision separate from instance state. No automatic crash recovery claim."
+          },
+          {
+            "criterion": "UI separation",
+            "reference": "Move tabs, splits and floats by reattaching Replica. Take a full world before renderer replacement, preserve selection and child identity, reject incompatible replacement without dropping the original. Keep offscreen Chromium seat-owned (crates/bbt-mux/src/logic/browser.rs:24,55,154), stream bounded framebuffer updates and route scoped input separately from world deltas."
+          },
+          {
+            "criterion": "Opposing prediction and falsifier",
+            "reference": "A pane-owned --stage helper could suffice if it advances with no frame requests after its creator exits. Launch a counter, disconnect Python and all views, reconnect by name from another session and require a later tick in the same generation plus a whole first world. If --stage alone passes, drop the separate owner recommendation. Repeat A→B→A, reject stale Stop and deltas, then dismiss and assert no further ticks. Proposed tests only."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4862RBVRBSE7ZT97MA0PRM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48RHZR801MRQEV6R8TZX5F\"}"
+    created = json"\"2026-12-30T19:52:34.850Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB485PSAJGG57WTB82EXECP0\""
+    number = json"1794292861629620"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4899DCSAB69N07NYQ5DBSX\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"reported_by\":\"seat:01MB4862RBVRBSE7ZT97MA0PRM\",\"summary\":\"Ship e-den as a Den role runner with bboxy450-harness as an explicit dependency. Keep the ticking servitor outside both Python and the UI. git rev-parse HEAD exited 0 at 77578db5e57312fe0a7341d689f00e2a23583955, git status --short was clean and git diff --exit-code e063993d2 HEAD -- crates exited 0. Public Den 55b57dc was absent locally (git rev-parse --verify 55b57dc exited 128), so verify its API before packaging. Read-only review, no edits, removals, builds or publication.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:48.187Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"First shipment\",\"reference\":\"crates/bboxy450-den/src/standalone.rs:50 exposes den_check and den_render. Validate and render one .den role, resolve an allowed profile, pass argv to the pinned harness (82abbc0, src/frontends/headless.rs:275,705,786–799). Stream ordered IR from the session subscription to bounded JSONL and terminal sinks, resume by epoch and cursor, resync slow clients, propagate cancellation and terminal failure. Test a pre-completion event and invalid role with zero launches.\"},{\"criterion\":\"Headless services\",\"reference\":\"Reuse bbt-mux behind a separate host. Bind swarm seats, messages and knowledge to root and generation. Inject only granted Python tools locally and recheck on remote wormhole ingress (crates/bbt-mux/src/logic/python_execution.rs:85–102, wormhole/mod.rs:7). Preserve WASM plugin activation checks (plugins/host.rs:7–12). Test revocation during a call.\"},{\"criterion\":\"Lifetime\",\"reference\":\"crates/bboxy450-term/src/app_cartridge.rs:7,117 drives visible frames. crates/bboxy450-wasm/src/bin/bboxy450-servitor.rs:9–18 distinguishes stdin EOF from a listener that keeps ticking. Reuse Body under the headless owner, one named instance per scope pinned to artifact ID and revision. Resolve names across Python sessions. Fence Input and Stop at dispatch because they lack generations (src/servitor.rs:47–57). Detach drops watch credit, Stop clears run, traps end it, Replica filters stale worlds (234–279,320–354). Keep document revision separate from instance state. No automatic crash recovery claim.\"},{\"criterion\":\"UI separation\",\"reference\":\"Move tabs, splits and floats by reattaching Replica. Take a full world before renderer replacement, preserve selection and child identity, reject incompatible replacement without dropping the original. Keep offscreen Chromium seat-owned (crates/bbt-mux/src/logic/browser.rs:24,55,154), stream bounded framebuffer updates and route scoped input separately from world deltas.\"},{\"criterion\":\"Opposing prediction and falsifier\",\"reference\":\"A pane-owned --stage helper could suffice if it advances with no frame requests after its creator exits. Launch a counter, disconnect Python and all views, reconnect by name from another session and require a later tick in the same generation plus a whole first world. If --stage alone passes, drop the separate owner recommendation. Repeat A→B→A, reject stale Stop and deltas, then dismiss and assert no further ticks. Proposed tests only.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7c697555005bcdd224ba6f6ed92a42598b66d771bc7a561ec17ffcd55c03b5bb\",\"frontmatter_digest\":\"sha256:eb89dace04695d999070f5f2b9965c827cd81653b2e7e3e4f70d9b8b85295f27\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"FPIYVgAW2984wNwc83YSUoW/pLLv+gI0mpKS4qBIm4jOgPtXerkTVS4RxLkvvGDYc5PmbSausCMzHBgJKlVLCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13698\",\"event\":{\"id\":\"01MB48RKVZDTZ2DESV1GVYP192\",\"sequence\":13698,\"hash\":\"ea0a88fd9d966918f7b697cea4ba2669e0570b9a97f2d0ac5b09bdaced9b32ad\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

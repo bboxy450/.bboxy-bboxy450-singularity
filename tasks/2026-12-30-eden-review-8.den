@@ -1,0 +1,46 @@
+module tasks.`2026-12-30-eden-review-8`
+
+task EdenReview8 {
+  title "Eden review WASM plugins"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress WASM plugins.
+
+    ## Report from seat:01MB485GB24KS541Y91N6GJMHQ
+
+    Ship e-den as a Den role launcher over harness --json. Headless.rs:806–807 flushes live wire events. Defer WASM providers until the mux client boundary is available. The runner inherits its environment (bboxy450-term-wasm/src/lib.rs:185) and the mux clears and filters it (bbt-mux/src/plugins/client.rs:107–109). No source added or removed. Public Den 55b57dc unavailable locally. git rev-parse HEAD exited 0.
+
+    ```json
+    {
+      "op_id": "01MB489G6K85A54BZAJAPBC9AR",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-8.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB485GB24KS541Y91N6GJMHQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48RB0T05FF4VS2K277G48V\"}"
+    created = json"\"2026-12-30T19:52:16.081Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4859G71KWPKH4FHGNTAMPT\""
+    number = json"1794292861629617"
+    report = json"{\"commit\":null,\"op_id\":\"01MB489G6K85A54BZAJAPBC9AR\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-8.den]]\",\"reported_by\":\"seat:01MB485GB24KS541Y91N6GJMHQ\",\"summary\":\"Ship e-den as a Den role launcher over harness --json. Headless.rs:806–807 flushes live wire events. Defer WASM providers until the mux client boundary is available. The runner inherits its environment (bboxy450-term-wasm/src/lib.rs:185) and the mux clears and filters it (bbt-mux/src/plugins/client.rs:107–109). No source added or removed. Public Den 55b57dc unavailable locally. git rev-parse HEAD exited 0.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:40.960Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f4affd0fb0f5ec4846275eff787d7f2fe89dcfd7a3712a7ef34b67cf6946753c\",\"frontmatter_digest\":\"sha256:f71b0953dbf4a45dc9f81b47778fbd6b7b94e48942adbd9bb8dddce45e7dae69\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"8Eg+DMDj5LRZ+E2zdpQh+ZA2vY4z661+o4Hvd9g2t/2LaVZKsXqwN4weNuIuzolvGyqI6tLuXR8NJKQ9DzidAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13694\",\"event\":{\"id\":\"01MB48RCVRNSKG3JFGFFT74ZT5\",\"sequence\":13694,\"hash\":\"62c97d1f52320e5cc50583eba4b824ab4d5337d54306e076bdde8c2920c437b5\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

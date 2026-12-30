@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-10`
+
+task EdenReview10 {
+  title "Eden review headless browser framebuffer"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress headless browser framebuffer.
+
+    ## Report from seat:01MB486JQ1SJ3NJS30SB4Z4DTV
+
+    Ship e-den first as a checked .den role → bboxy450-harness runner with live ordered IR on stdout, no required viewer, browser or framebuffer. At Singularity e063993d2, crates/bboxy450-den/src/main.rs:445,480 supports MCP/check and crates/bboxy450-harness-wake-up/src/rich.rs:7,111 provides bounded generation-owned delivery without a PTY. First verify standalone 55b57dc API parity and prove one role emits events before exit with a fixture harness. Then add detachable IR sinks and guarded local Python tool injection, followed by explicit Wormhole remote execution with target-side grants (crates/bbt-mux/src/mcp/bridge/python.rs:110–139, wormhole/mod.rs:7). Reuse seat generations for swarms, original-session messaging (rich.rs:7–43), workspace knowledge and artifact journals, then WASM plugin activation and named servitors whose state survives viewer loss (crates/bboxy450-wasm/src/servitor.rs:7–13). Opposing prediction: enabling browser gives a standalone framebuffer. crates/bbt-mux/src/logic/browser.rs:31–49 and browser/session.rs:680–706 require a macOS bundle, private profile and host pipes. Even browser_open publishes pane metadata (session.rs:275–315), but capture uses bounded Page.captureScreenshot PNG (975–1009) and the accelerated IOSurface publisher starts absent (crates/bboxy450-term/src/browser_host.rs:107–113,229,275–290). Offer optional CDP snapshots first, retain generation and workspace checks (browser.rs:78–98), defer interactive frames and input to a detachable viewer. Falsifier: without GUI or publisher, open a local color fixture, mutate via CDP, assert changed PNG pixels, reject stale generation, close and assert profile removal. If capture needs attachment, split host initialization before shipping snapshots. Existing scripts/test-browser.py:98 waits for GUI and cannot prove this. Read-only review, nothing added or removed. git rev-parse HEAD exited 0 at 77578db5e57312fe0a7341d689f00e2a23583955, git status --porcelain exited 0 clean. git rev-parse e063993d2 exited 0, git rev-parse --verify 55b57dc^{commit} exited 128 in this checkout. Standalone parity and runtime behavior remain unverified. No build or commit.
+
+    ```json
+    {
+      "op_id": "01MB4896MXM0KV3QRPMV3ZS15B",
+      "commit": null,
+      "report": null,
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Source identity",
+            "reference": "77578db5e57312fe0a7341d689f00e2a23583955"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB486JQ1SJ3NJS30SB4Z4DTV\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48RSASA2ATAX4VRYJHWWH9\"}"
+    created = json"\"2026-12-30T19:52:48.218Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4868P7ZPAR7FSN2X8FC8YN\""
+    number = json"1794292861629622"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4896MXM0KV3QRPMV3ZS15B\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"reported_by\":\"seat:01MB486JQ1SJ3NJS30SB4Z4DTV\",\"summary\":\"Ship e-den first as a checked .den role → bboxy450-harness runner with live ordered IR on stdout, no required viewer, browser or framebuffer. At Singularity e063993d2, crates/bboxy450-den/src/main.rs:445,480 supports MCP/check and crates/bboxy450-harness-wake-up/src/rich.rs:7,111 provides bounded generation-owned delivery without a PTY. First verify standalone 55b57dc API parity and prove one role emits events before exit with a fixture harness. Then add detachable IR sinks and guarded local Python tool injection, followed by explicit Wormhole remote execution with target-side grants (crates/bbt-mux/src/mcp/bridge/python.rs:110–139, wormhole/mod.rs:7). Reuse seat generations for swarms, original-session messaging (rich.rs:7–43), workspace knowledge and artifact journals, then WASM plugin activation and named servitors whose state survives viewer loss (crates/bboxy450-wasm/src/servitor.rs:7–13). Opposing prediction: enabling browser gives a standalone framebuffer. crates/bbt-mux/src/logic/browser.rs:31–49 and browser/session.rs:680–706 require a macOS bundle, private profile and host pipes. Even browser_open publishes pane metadata (session.rs:275–315), but capture uses bounded Page.captureScreenshot PNG (975–1009) and the accelerated IOSurface publisher starts absent (crates/bboxy450-term/src/browser_host.rs:107–113,229,275–290). Offer optional CDP snapshots first, retain generation and workspace checks (browser.rs:78–98), defer interactive frames and input to a detachable viewer. Falsifier: without GUI or publisher, open a local color fixture, mutate via CDP, assert changed PNG pixels, reject stale generation, close and assert profile removal. If capture needs attachment, split host initialization before shipping snapshots. Existing scripts/test-browser.py:98 waits for GUI and cannot prove this. Read-only review, nothing added or removed. git rev-parse HEAD exited 0 at 77578db5e57312fe0a7341d689f00e2a23583955, git status --porcelain exited 0 clean. git rev-parse e063993d2 exited 0, git rev-parse --verify 55b57dc^{commit} exited 128 in this checkout. Standalone parity and runtime behavior remain unverified. No build or commit.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:56.162Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Source identity\",\"reference\":\"77578db5e57312fe0a7341d689f00e2a23583955\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:3af32a2b845955dab22a25bb38e037804bf511b7f4633abbe702fcfdb87c59be\",\"frontmatter_digest\":\"sha256:a7a8edf81ee4ecf843cd67cc5fc83206378783551f05731c75cd247870206d52\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"QETkwEwlcoquxMGb7ZWQcZJbTsTlbyE6pExyw8Xdnf41bheuwLMQqMNJ3Mrb2wO9VEYXThAuELY7amsIfYpQBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13702\",\"event\":{\"id\":\"01MB48RVPKRMS7JDR8B87BPN8H\",\"sequence\":13702,\"hash\":\"4cddb0d6d2050f33d85be9ae4f5c9b25775b34e4a3c8cc7befd6388f7ce66f70\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

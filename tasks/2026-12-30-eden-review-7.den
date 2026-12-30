@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-review-7`
+
+task EdenReview7 {
+  title "Eden review knowledge and tasks"
+  verify $ git rev-parse HEAD
+  brief """
+    What is the smallest shippable e-den headless binary and staged path to full Singularity UI separation? Start from public bboxy450-den 55b57dc and Singularity e063993d2. Reuse code without changing Singularity. Cover .den role dispatch through bboxy450-harness, live IR UI sinks, Python injection/local and remote via wormhole, swarms, messaging, knowledge, WASM plugins, artifacts, servitors, browser/framebuffer. ROLE: EXECUTOR. Read-only independent design review in provided worktree. Return a claim, strongest file:line evidence, opposing prediction, falsifier and steps in your task report. No edits, builds, publication or peers. Verify source identity with git rev-parse HEAD. Parent [[tasks/2026-12-30-electric-den]]. Stress knowledge and tasks.
+
+    ## Report from seat:01MB480HQCMMSEE1YDAM96GQ0C
+
+    Ship local role dispatch and live harness JSON first. Public Den local.rs:129–148 creates records via hard link and 183–215 defaults status to Open. Defer swarm claims until digest-checked writes and recoverable wakes pass a two-client race and restart test. The review removes duplicate indexing and rendering from v1. No source changes. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3
+
+    ```json
+    {
+      "op_id": "01MB4884EDGAGG6E17P8WM9XD6",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-review-7.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Singularity source identity",
+            "reference": "e063993d2a988fd6ea3c9604f9123aac37ef68b3"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB480HQCMMSEE1YDAM96GQ0C\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB48QZJW0ZMXVZSRE06M20AM\"}"
+    created = json"\"2026-12-30T19:49:22.402Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4800755V27KS79PGTA077S\""
+    number = json"1794292861629610"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4884EDGAGG6E17P8WM9XD6\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-eden-review-7.den]]\",\"reported_by\":\"seat:01MB480HQCMMSEE1YDAM96GQ0C\",\"summary\":\"Ship local role dispatch and live harness JSON first. Public Den local.rs:129–148 creates records via hard link and 183–215 defaults status to Open. Defer swarm claims until digest-checked writes and recoverable wakes pass a two-client race and restart test. The review removes duplicate indexing and rendering from v1. No source changes. git rev-parse HEAD exited 0 at e063993d2a988fd6ea3c9604f9123aac37ef68b3\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T20:02:29.449Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Singularity source identity\",\"reference\":\"e063993d2a988fd6ea3c9604f9123aac37ef68b3\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9ed693b258fed781d7052f63b218f09ec40da616b519e04523b7a7f245882e58\",\"frontmatter_digest\":\"sha256:cc4b9f11992f2b44182c78b68a8f24f3c1acf142c90e0fe5df4f040b26952241\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"YIlgo1lff3J25oGl2B18ume22ge+sRPOcTk/EMC4LUYhJkRDKZIeMxaOwjFyY3Ow/pqatmGhTYzVKqXzRJWgCw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13690\",\"event\":{\"id\":\"01MB48R1PJ4CKBB1G7KZR8Z0ZC\",\"sequence\":13690,\"hash\":\"7bef1485a9127df33081251d27a7a75f488f662512064413d8560bc6705faf75\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
