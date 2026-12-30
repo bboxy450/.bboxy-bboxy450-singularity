@@ -1,0 +1,75 @@
+module tasks.`2026-12-30-eden-bootable-applications`
+
+task EdenBootableApplications {
+  title "Publish Bootable Applications in the bboxy grimoire"
+  verify $ e-den check Singularity.den
+  brief """
+    Outcome: publish one Bootable Applications recipe with Singularity Live as the example. Acceptance: check the grimoire, document dependencies, pin the tested implementation and verify remote content. Scope the bboxy grimoire repository only.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Published one executable graph and its guide in bboxy450/bboxy450-grimoire with the signed Singularity implementation pinned.
+
+    ```json
+    {
+      "op_id": "01MB4MRY3PSJ9XMVSM241V5210",
+      "commit": "bd17579db7c69b337a88618f1ef55b3eb6f3a783",
+      "report": "[[reports/2026-12-30-eden-bootable-applications.den]]",
+      "verify_result": {
+        "command": "e-den check Singularity.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Bootable Applications",
+            "reference": "https://github.com/bboxy450/bboxy450-grimoire/commit/bd17579db7c69b337a88618f1ef55b3eb6f3a783 signed and verified. Added grimoire/bootable-applications/bootable-applications.den, README, root index and credit. e-den check Singularity.den on the source and e-den check bootable-applications.den on the copy both exit"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Published Bootable Applications to the separate Grimoire repository. https://github.com/bboxy450/bboxy450-grimoire/commit/bd17579db7c69b337a88618f1ef55b3eb6f3a783
+
+    ```json
+    {
+      "op_id": "01MB4MT0T5GFDZ7F2C8EZ172ER",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-bootable-applications.den]]",
+      "verify_result": {
+        "command": "e-den check Singularity.den",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Published graph matches tested Singularity file",
+            "reference": "https://github.com/bboxy450/bboxy450-grimoire/commit/bd17579db7c69b337a88618f1ef55b3eb6f3a783 verified by git ls-remote and GitHub raw cmp exit 0. e-den check passed both copies."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4MT50QW5RD2NQ1V392PM43\"}"
+    created = json"\"2026-12-30T23:30:11.731Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4MMAJWNA1G9XJ4KWNQSVCN\""
+    number = json"1794292861629676"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"Correct repository attribution. The verified commit belongs to the separate Grimoire repository. Cite it with its full URL in external evidence.\"}"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4MT0T5GFDZ7F2C8EZ172ER\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-bootable-applications.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Published Bootable Applications to the separate Grimoire repository. https://github.com/bboxy450/bboxy450-grimoire/commit/bd17579db7c69b337a88618f1ef55b3eb6f3a783\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T23:33:22.476Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"e-den check Singularity.den\",\"evidence\":[{\"criterion\":\"Published graph matches tested Singularity file\",\"reference\":\"https://github.com/bboxy450/bboxy450-grimoire/commit/bd17579db7c69b337a88618f1ef55b3eb6f3a783 verified by git ls-remote and GitHub raw cmp exit 0. e-den check passed both copies.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:032c9ec4d7c33053deb18cad1a4f23c1625a9f540ff5261d841e26c0b0eaa101\",\"frontmatter_digest\":\"sha256:147f8ff1af365a3c74bcae9210fc28b110a5cf9ae6d871e9b4e0beecde15e353\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"yrBF446cjVrjIyMvN0C+L9d33JmM6x4nU6zKYB4Zru31shEuFbvFAoaGD7KnI3lYvt3DV3OSBXWQShJM7eiGAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13985\",\"event\":{\"id\":\"01MB4MT6132R41MZ2R79GX1N7M\",\"sequence\":13985,\"hash\":\"0c881b66507470e73676676d8bca8cb265d8675f935d531b1ae07c6b779226af\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

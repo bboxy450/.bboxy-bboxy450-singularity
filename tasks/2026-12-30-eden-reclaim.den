@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-reclaim`
+
+task EdenReclaim {
+  title "Reclaim disk after the Singularity Live push"
+  verify $ shasum -a 256 -c Singularity.iso.sha256 && df -k .
+  brief """
+    Outcome: reclaim idle build space for the completed Den and ISO work. Acceptance: verify main, preserve deliverables and verification evidence, measure free space before and after. Scope limited to our own unused files.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Freed roughly 20 GiB on the shared volume while retaining the signed image and formal evidence.
+
+    ```json
+    {
+      "op_id": "01MB4MRKVNRS3VK6ZE07BJYTKJ",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-reclaim.den]]",
+      "verify_result": {
+        "command": "shasum -a 256 -c Singularity.iso.sha256 && df -k .",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Disk reclaimed",
+            "reference": "Verified remote main and clean isolated checkout. Removed idle generated build directories, disposable tool environment, identical zip copies and the duplicate ISO after byte comparison. df -k . reported 10555088 then 31562792 KiB available. Volume shared so delta includes concurrent activity. shasum -a 256 -c Sin"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4MRSNF0EXHSRHQ5EV6H2PH\"}"
+    created = json"\"2026-12-30T23:29:48.455Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4MKKWBKW3M6QXPS5QBVJMS\""
+    number = json"1794292861629675"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4MRKVNRS3VK6ZE07BJYTKJ\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-reclaim.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Freed roughly 20 GiB on the shared volume while retaining the signed image and formal evidence.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T23:32:38.324Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"shasum -a 256 -c Singularity.iso.sha256 && df -k .\",\"evidence\":[{\"criterion\":\"Disk reclaimed\",\"reference\":\"Verified remote main and clean isolated checkout. Removed idle generated build directories, disposable tool environment, identical zip copies and the duplicate ISO after byte comparison. df -k . reported 10555088 then 31562792 KiB available. Volume shared so delta includes concurrent activity. shasum -a 256 -c Sin\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:328a80c3068ea11c7eb45d2c7e35f3d9bb61d3662784c3d357e9374795b2246f\",\"frontmatter_digest\":\"sha256:5ba764cd7dd15a3baaebdfb96838fe6a92092e49a40ad4257a03e26e60cd1ca7\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"+a26hUmziII7E9n7euat8RQ7juqm53x0Jefgzgp6Ast1VoauVo6QeUP03AFGjXDsc9wv7dIj9HNv8VQUTDtcDQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13973\",\"event\":{\"id\":\"01MB4MRTX1AT5R09W21H8PKKWW\",\"sequence\":13973,\"hash\":\"bfa50c7b435bc4f877f9f6d98312d13fbbee366bfc1c2efbd93fba862048a700\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
