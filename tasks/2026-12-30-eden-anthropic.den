@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-eden-anthropic`
+
+task EdenAnthropic {
+  title "Select direct Anthropic profile, model and effort from Den"
+  verify $ make test
+  brief """
+    Outcome: standalone e-den routes a grimoire step through the installed direct Anthropic API profile with explicit model and effort. Acceptance: verify forwarding, reject invalid settings, inspect one minimal live turn without ACP or subscription, protect credentials. Scope standalone Den runtime, grammar, tests and docs. Include direct headless options in bboxy450-harness and close related format validation gaps. Land signed changes on main. Check both native and ACP profile routing in one .den spell with isolated fixtures. Preserve agent control semantics.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Native Anthropic API ping returned EDEN_OK through the embedded engine. A mixed spell sent one direct request then started the isolated ACP agent. Both signed commits landed.
+
+    ```json
+    {
+      "op_id": "01MB4FTN0SV7WTD058YB57C5MW",
+      "commit": null,
+      "report": "[[reports/2026-12-30-eden-anthropic.den]]",
+      "verify_result": {
+        "command": "make test",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Direct and ACP profiles",
+            "reference": "Den b990ea1 make test exit 0, 77/77. Harness 4c78721c make land exit 0. Live engine anthropic EDEN_OK, 20 envelopes, one closed session."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4FTS8XZ0C620GGHFT2ZVCH\"}"
+    created = json"\"2026-12-30T21:38:49.164Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4E8D1S6RB05FJ3T3AHW355\""
+    number = json"1794292861629658"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4FTN0SV7WTD058YB57C5MW\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-eden-anthropic.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Native Anthropic API ping returned EDEN_OK through the embedded engine. A mixed spell sent one direct request then started the isolated ACP agent. Both signed commits landed.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-30T22:06:20.673Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test\",\"evidence\":[{\"criterion\":\"Direct and ACP profiles\",\"reference\":\"Den b990ea1 make test exit 0, 77/77. Harness 4c78721c make land exit 0. Live engine anthropic EDEN_OK, 20 envelopes, one closed session.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:35f5eb9a807d1ba9ab46d56f01f8cb145272ede8ba85440a3c1653f9e9a82f84\",\"frontmatter_digest\":\"sha256:1a8f6a8cf97d5d90fdabb8943e60250f5b8793e53c6e9eb2e10590ba240bfe8c\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"cbIws8oIbPj9lNshf/mvq3xR0uRROfT9rRFSw9DC5x+qSvE63dgUlZgEuxo7OrXlDzQvVv88vgnfONJITEMsAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/13860\",\"event\":{\"id\":\"01MB4FTTK5Z89R9XR35CMR794Z\",\"sequence\":13860,\"hash\":\"9c7e10321c8681b02a557b300998c003be69d361cf1448d5d3d91627579a440c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
