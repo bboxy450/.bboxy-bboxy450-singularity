@@ -1,0 +1,46 @@
+module tasks.HistoryMigration
+task HistoryMigration {
+ title "Check recent Den format changes and avoid outdated task syntax"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bboxy450-den
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check recent Den format changes and avoid outdated task syntax. Focus on crates/bboxy450-den. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PW8D6J9NB3CMB2MTNXPVM
+
+   Put `link "tasks/2026-12-31-den-task-history.den"` directly in the new task block. [record.rs lines 885–895](https://github.com/bboxy450/bboxy450-singularity/blob/cb4a505719f135e5854cdb9edbf54412d2dc64e3/crates/bboxy450-den/src/record.rs#L885-L895) validates each target and emits X358 for invalid syntax. The assigned check exited 0. No source added or removed.
+
+   ```json
+   {
+     "op_id": "01MB6PYN98H02QQ45FZ44SC72N",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-migration.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bboxy450-den",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PW8D6J9NB3CMB2MTNXPVM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q5WNN6HX9T0GMMFE8W5VZ\"}"
+    created = json"\"2026-12-31T18:47:56.248Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PW6WP4AM3DPSRPDYZV1Q9\""
+    number = json"1794292861629841"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PYN98H02QQ45FZ44SC72N\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-migration.den]]\",\"reported_by\":\"seat:01MB6PW8D6J9NB3CMB2MTNXPVM\",\"summary\":\"Put `link \\\"tasks/2026-12-31-den-task-history.den\\\"` directly in the new task block. [record.rs lines 885–895](https://github.com/bboxy450/bboxy450-singularity/blob/cb4a505719f135e5854cdb9edbf54412d2dc64e3/crates/bboxy450-den/src/record.rs#L885-L895) validates each target and emits X358 for invalid syntax. The assigned check exited 0. No source added or removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:53:33.917Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bboxy450-den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:44cda159f298b6557efb76903050b017c4a282adbf1b9a5e01ddba0f3913b5f7\",\"frontmatter_digest\":\"sha256:5d97b5e9f8d0096ba4be1fe919f69f57c3071ae7c956f519356e44038109c154\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"AjfvKHHu47fKN2JFlfbS5dPd9sVKE6CKMbO4r+LDobcLYlVa5PRxMkmta4LyL09sFSBmCDkMTTf5U+ACbOvUDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14849\",\"event\":{\"id\":\"01MB6Q6J3ZVHBT04WKN0BAFB3D\",\"sequence\":14849,\"hash\":\"7bedc09aba6503fe87c34bdac5d4b2ff3909e7701c5965e303a226c9b5f4fe20\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

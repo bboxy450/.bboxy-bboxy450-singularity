@@ -1,0 +1,51 @@
+module tasks.HistoryRegression
+task HistoryRegression {
+ title "Find smallest targeted guidance regression and its blind spots"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:scripts/test-task-guidance.py
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Find smallest targeted guidance regression and its blind spots. Focus on scripts/test-task-guidance.py. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PWP4N87S8YKZMDE913XQ1
+
+   At scripts/test-task-guidance.py:20–27, extend the existing normalized checks for solo, skill and task guidance to require a concrete den_inputs prior-task link, evidence and rationale, and graph_read instructions for both directions in each. Keep frozen and amendment checks. Removing the whole history example currently leaves every assertion satisfied. The script reads static files only, so it cannot establish what knowledge_orient returns or whether graph traversal works. git show cb4a50571:scripts/test-task-guidance.py exited 0. The assigned existence check exited 0. Read-only review, no additions, removals, build or push.
+
+   ```json
+   {
+     "op_id": "01MB6PY73Y92TFABX0VJ4KP48E",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": null,
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:scripts/test-task-guidance.py",
+       "exit_code": 0,
+       "evidence": [
+         {
+           "criterion": "Identify smallest regression and blind spots",
+           "reference": "scripts/test-task-guidance.py:18–30 at cb4a50571"
+         }
+       ]
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PWP4N87S8YKZMDE913XQ1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q6NW4JZHMZTNBCADZZ9JZ\"}"
+    created = json"\"2026-12-31T18:48:10.392Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PWMVQXX4K2Y2YQKCM7VSM\""
+    number = json"1794292861629843"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PY73Y92TFABX0VJ4KP48E\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"reported_by\":\"seat:01MB6PWP4N87S8YKZMDE913XQ1\",\"summary\":\"At scripts/test-task-guidance.py:20–27, extend the existing normalized checks for solo, skill and task guidance to require a concrete den_inputs prior-task link, evidence and rationale, and graph_read instructions for both directions in each. Keep frozen and amendment checks. Removing the whole history example currently leaves every assertion satisfied. The script reads static files only, so it cannot establish what knowledge_orient returns or whether graph traversal works. git show cb4a50571:scripts/test-task-guidance.py exited 0. The assigned existence check exited 0. Read-only review, no additions, removals, build or push.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:53:39.553Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:scripts/test-task-guidance.py\",\"evidence\":[{\"criterion\":\"Identify smallest regression and blind spots\",\"reference\":\"scripts/test-task-guidance.py:18–30 at cb4a50571\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:005b9d73dfc701c72272655f51c7deeed5f8aab88a3bf043cf6935eb74e6c581\",\"frontmatter_digest\":\"sha256:e8d745001600fa33137276c5aac4cf4f2fbcb7b97d9e27a3ee90c654d5a37470\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"Y2e6tQOOEK6OTFAStYbUbTccULQdshXPK47M/MBgdju6Nk+o/qxv7NFqk6twVd9jPDAaKZ9+e8Ok+BHvPawrCQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14853\",\"event\":{\"id\":\"01MB6Q6QG1VYFY2Q54X26PQQ5V\",\"sequence\":14853,\"hash\":\"8e6ac1dc67a5de4d75e31a469c58e2b41004d39cd03b38b7fba6e2dc8726b290\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

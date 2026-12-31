@@ -1,0 +1,52 @@
+module tasks.DenTaskHistory
+task DenTaskHistory {
+ title "Connect continuations, decisions and evidence in Den guidance"
+ link "tasks/2026-12-29-refine-task-prompts.den"
+ verify $ python3 -I scripts/test-task-guidance.py
+ brief """
+   Continue the completed prompt refinement. Make knowledge_orient and launch guidance show a current structural link to prior work, evidence and concise decision rationale, with graph discovery in both directions. Keep live amendments, preserve frozen tasks. Ten focused reviews, targeted tests, signed main push without make land.
+   Ten reviewers checked cb4a50571. Reused repeated top-level link. Actual compiled edge at line 5 leads to the previous task. Exact den_inputs lookup returned ten child reviews. Use that reverse lookup because graph pages can omit endpoints. Keep decisions and observed evidence in the log. Guidance check exited 1 before and 0 after. Preserve custom prompts via exact retired defaults.
+
+   ## Report from seat:01MB6NJ2K249DN5RN5Y392JFP1
+
+   Den history guidance landed. Compiled previous-task edge, reverse lookup of ten reviews, guidance and three focused Rust tests verified.
+
+   ```json
+   {
+     "op_id": "01MB6QBE176E7DT1XA4DJMNYQ8",
+     "commit": "3ffd24988d09195e0e5fee2fef779d6f2fcbbe70",
+     "report": "[[reports/2026-12-31-den-task-history.den]]",
+     "verify_result": {
+       "command": "python3 -I scripts/test-task-guidance.py",
+       "exit_code": 0,
+       "evidence": [
+         {
+           "criterion": "Structural links and reverse lookup",
+           "reference": "scripts/test-task-guidance.py and knowledge_orientation_compiles_its_own_task_and_machine, 10 inbound review paths"
+         }
+       ]
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6QBHEWRN2CBFG5P6JTMZV8\"}"
+    created = json"\"2026-12-31T18:46:27.634Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PSG9VTQPGB60SBHV254SP\""
+    number = json"1794292861629832"
+    report = json"{\"commit\":\"3ffd24988d09195e0e5fee2fef779d6f2fcbbe70\",\"op_id\":\"01MB6QBE176E7DT1XA4DJMNYQ8\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-31-den-task-history.den]]\",\"reported_by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"summary\":\"Den history guidance landed. Compiled previous-task edge, reverse lookup of ten reviews, guidance and three focused Rust tests verified.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:56:18.504Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"python3 -I scripts/test-task-guidance.py\",\"evidence\":[{\"criterion\":\"Structural links and reverse lookup\",\"reference\":\"scripts/test-task-guidance.py and knowledge_orientation_compiles_its_own_task_and_machine, 10 inbound review paths\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:93468e92bab6aa0712d1c47f107aad192d596e57e67a6261f1f07379f48c58c2\",\"frontmatter_digest\":\"sha256:bb6d4bfaf7f8ab6de2bb7304052b95594733f19a4e11e1706cfb3f5ee9f5f23e\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"PAfjHWWjP5b83fsbQWbIPExN2hLliiPFJEB79cFB0q0Hvxxy6eYxGWZdhT+5IquAnprHOApcqq/3RP/92EOsBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14865\",\"event\":{\"id\":\"01MB6QBJNZ53RFCTVFSPNAW0XY\",\"sequence\":14865,\"hash\":\"8ddf263985b6e9994c9767ae2be5fa6ca2f30c07b074db473949cb98750cd793\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

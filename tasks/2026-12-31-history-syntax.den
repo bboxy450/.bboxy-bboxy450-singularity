@@ -1,0 +1,46 @@
+module tasks.HistorySyntax
+task HistorySyntax {
+ title "Check task link grammar and repeated links in current Den parser"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bboxy450-den
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check task link grammar and repeated links in current Den parser. Focus on crates/bboxy450-den. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PTBKXRDKA48QNGH3VAPT9
+
+   Use one top-level `link "tasks/previous.den"` line per history target. crates/bboxy450-den/src/record.rs:47–55,871–874 permits repeated link fields. graph.rs:26–32 requires nonblank text and graph.rs:173–180,200 emits each edge without following it. Read-only, nothing added or removed.
+
+   ```json
+   {
+     "op_id": "01MB6PWNZVS5BPCRB0W3YHD65Y",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-syntax.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bboxy450-den",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PTBKXRDKA48QNGH3VAPT9\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6PZPBY2T891F42T6KYEYWA\"}"
+    created = json"\"2026-12-31T18:46:54.005Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PT9MT1DFYSG9R8R2X5BZ6\""
+    number = json"1794292861629833"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PWNZVS5BPCRB0W3YHD65Y\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-syntax.den]]\",\"reported_by\":\"seat:01MB6PTBKXRDKA48QNGH3VAPT9\",\"summary\":\"Use one top-level `link \\\"tasks/previous.den\\\"` line per history target. crates/bboxy450-den/src/record.rs:47–55,871–874 permits repeated link fields. graph.rs:26–32 requires nonblank text and graph.rs:173–180,200 emits each edge without following it. Read-only, nothing added or removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:49:50.432Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bboxy450-den\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:69f89151fdd13cee86cb9a508fdcde06c1e69305b2673c1e749246962d095995\",\"frontmatter_digest\":\"sha256:f4694e361a6ebf9e842e18306ef920db9ecc3c3947ec51c1eba7e30778b0932d\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"ZcaJzOsvS10LjEwXQiKk9bpVFF1MCSy9PHvw6UwIF/E5wSG6gSDFq8/0pUliDp+Wtzj8mffKlsHJnZxh6OlrBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14819\",\"event\":{\"id\":\"01MB6PZQQDVB3Z4GTJNP3MGCP1\",\"sequence\":14819,\"hash\":\"f87816c06466d388759a850dcaf186552a6e16697b48cecd5eb42f7337a2d2d9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

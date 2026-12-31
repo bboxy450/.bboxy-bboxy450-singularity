@@ -1,0 +1,46 @@
+module tasks.HistoryEvidence
+task HistoryEvidence {
+ title "Find supported way to connect reports and commits to tasks"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-mux/src
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Find supported way to connect reports and commits to tasks. Focus on crates/bbt-mux/src. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PVHQ3DP9NBN0MGKKV12XX
+
+   Read each task’s metadata.report.report locator and metadata.report.commit SHA together. crates/bbt-mux/src/mcp/work_items.rs:1686–1692 writes both via task_report when a locator is supplied, and activity.rs:437–438 reads those fields. Treat a missing locator as absent. git cat-file -e cb4a50571:crates/bbt-mux/src exited 0. No source added or removed.
+
+   ```json
+   {
+     "op_id": "01MB6PY871AE7A5P4N8CSP9T8P",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-evidence.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-mux/src",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PVHQ3DP9NBN0MGKKV12XX\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q4TF984MXDHRZXVDQBR45\"}"
+    created = json"\"2026-12-31T18:47:32.813Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PVG2S1G7QWHHND3VNBK32\""
+    number = json"1794292861629838"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PY871AE7A5P4N8CSP9T8P\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-evidence.den]]\",\"reported_by\":\"seat:01MB6PVHQ3DP9NBN0MGKKV12XX\",\"summary\":\"Read each task’s metadata.report.report locator and metadata.report.commit SHA together. crates/bbt-mux/src/mcp/work_items.rs:1686–1692 writes both via task_report when a locator is supplied, and activity.rs:437–438 reads those fields. Treat a missing locator as absent. git cat-file -e cb4a50571:crates/bbt-mux/src exited 0. No source added or removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:52:38.849Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-mux/src\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:de4a8e8a6bd21c3a567dc4ebf40163bad28784eaac941177ca65e6d14bb19482\",\"frontmatter_digest\":\"sha256:9688c2b8c844c7818bc4dcd50ec8d073dcaba4c56f72b649ec782e4434e307cc\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"V7Idp0ak7dWzsVaLq6vAC0Zo+Sov8zUOlRSHelYNzwYUkZDpM5jMzdSy1L3eAFyVd+j1jGyk28qJQSo9rWa+CA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14841\",\"event\":{\"id\":\"01MB6Q4W98SF8FH6ZDKJGZ1TXD\",\"sequence\":14841,\"hash\":\"fc8c6df283919eaa27c8024ea038eeff4fea916630c301d96842f7614a40dcf3\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

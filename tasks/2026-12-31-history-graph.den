@@ -1,0 +1,46 @@
+module tasks.HistoryGraph
+task HistoryGraph {
+ title "Identify which graph_read exposes structural links including reverse lookup"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-mux/src
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Identify which graph_read exposes structural links including reverse lookup. Focus on crates/bbt-mux/src. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PTWC51NWJJWVTSH3TE6WM
+
+   Use graph_read(graph="markdown") for structural document links and match edge.to to the target ID for backlinks (crates/bbt-mux/src/mcp/tools.rs:242–252, knowledge/mod.rs:224–238). Only same-page endpoints survive, so pagination can silently miss backlinks. For a target-specific reverse lookup reuse the provider’s depth-1 Scope::Neighborhood, which follows both directions (knowledge/bboxy.rs:519–537). GraphRead currently exposes only graph, after and limit (mcp/tools.rs:166–170). Read-only inspection, nothing added or removed. git cat-file -e cb4a50571:crates/bbt-mux/src exited 0.
+
+   ```json
+   {
+     "op_id": "01MB6PXABGPRQ6SPQQ9HXDR9MJ",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": null,
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-mux/src",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PTWC51NWJJWVTSH3TE6WM\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q3FYDBMG9T588S8RSMA91\"}"
+    created = json"\"2026-12-31T18:47:11.207Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PTTY6ZRN07QN6MZCMBE7W\""
+    number = json"1794292861629835"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PXABGPRQ6SPQQ9HXDR9MJ\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"reported_by\":\"seat:01MB6PTWC51NWJJWVTSH3TE6WM\",\"summary\":\"Use graph_read(graph=\\\"markdown\\\") for structural document links and match edge.to to the target ID for backlinks (crates/bbt-mux/src/mcp/tools.rs:242–252, knowledge/mod.rs:224–238). Only same-page endpoints survive, so pagination can silently miss backlinks. For a target-specific reverse lookup reuse the provider’s depth-1 Scope::Neighborhood, which follows both directions (knowledge/bboxy.rs:519–537). GraphRead currently exposes only graph, after and limit (mcp/tools.rs:166–170). Read-only inspection, nothing added or removed. git cat-file -e cb4a50571:crates/bbt-mux/src exited 0.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:52:02.692Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-mux/src\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2cde9fe99a68a410892ea36ba7c005029eeb1a88b198480e795d5d9876bb5c6f\",\"frontmatter_digest\":\"sha256:51bd84db8f8a15cbcd03b03336c5f82061b0975af73cdf1397701a40a9a9330a\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"Ui4GPc63gDPXQs3NHA51vTS5Q1hLtFAQefHcVBxaqIyVc8dFzRE5lilpj+9BRpZ8jUsJSwgzs4l0IOevu6A7AQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14827\",\"event\":{\"id\":\"01MB6Q3S9J1VHDW9C8V9MN3BFZ\",\"sequence\":14827,\"hash\":\"984e52ab7c2e6baab31115d9c0b0412c479f42397714c88956de23920321b0a2\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

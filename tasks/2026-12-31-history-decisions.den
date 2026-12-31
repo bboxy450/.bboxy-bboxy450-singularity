@@ -1,0 +1,46 @@
+module tasks.HistoryDecisions
+task HistoryDecisions {
+ title "Check how to record a short decision with rationale and evidence"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check how to record a short decision with rationale and evidence. Focus on crates/bbt-mux/src/knowledge. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PVRN2K45F829F4TD4YK3B
+
+   Have the Oracle create decisions/<slug>.den with knowledge_write and let the Index number it. Give the status and date, link the affected spec or proposal, and state the alternatives, choice and reason alongside a file:line or observed test result (crates/bbt-mux/src/knowledge/types.rs:70–73, den.rs:1117–1120). Read-only, no source additions or removals. Assigned tree check exited 0.
+
+   ```json
+   {
+     "op_id": "01MB6PXWVDN8T9W2Y386NRZTVG",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-decisions.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PVRN2K45F829F4TD4YK3B\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q50VGWN4VGRGGXTGESQYP\"}"
+    created = json"\"2026-12-31T18:47:40.033Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PVQ6RA09JP45GCBT14V03\""
+    number = json"1794292861629839"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PXWVDN8T9W2Y386NRZTVG\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-decisions.den]]\",\"reported_by\":\"seat:01MB6PVRN2K45F829F4TD4YK3B\",\"summary\":\"Have the Oracle create decisions/<slug>.den with knowledge_write and let the Index number it. Give the status and date, link the affected spec or proposal, and state the alternatives, choice and reason alongside a file:line or observed test result (crates/bbt-mux/src/knowledge/types.rs:70–73, den.rs:1117–1120). Read-only, no source additions or removals. Assigned tree check exited 0.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:52:46.940Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:965174e380a1e1c5cc9737ebe065b5ff9bb6f8b6a32ca44c2e613da950581ee4\",\"frontmatter_digest\":\"sha256:9bfdbc39304dfc8de4ebc41b1f665a99c6bf6c81e1be4f8b2dad53ad34695178\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"NbW3/n64FIfJ3iuKV9eAGVobd3GHjFAm9cvuHD0y9hhwcOqazFBi+nQXmSd5ZL/fjxedazoYj2gCLxAqgMXgAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14845\",\"event\":{\"id\":\"01MB6Q54ANYZNJKE9PDRFS9ATB\",\"sequence\":14845,\"hash\":\"ef2c720aa91a53b8fb4ee82293f11b9f60144350bd81af303eb08caca6b817a9\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

@@ -1,0 +1,51 @@
+module tasks.HistoryLifecycle
+task HistoryLifecycle {
+ title "Check frozen and live task relationship and amendment wording"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge/types.rs
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check frozen and live task relationship and amendment wording. Focus on crates/bbt-mux/src/knowledge/types.rs. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PV36R9HT82VVP52FQPGN2
+
+   crates/bbt-mux/src/knowledge/types.rs:43 leaves ‘live’ undefined. Replace its opening guidance with the rule from crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:79–83. Amend the same live task using current ref and etag, rerun and report if verify changes, and use task_reject for incomplete reported work. Accepted and closed tasks stay frozen. Resume through a linked continuation citing the original task, evidence and remaining criteria. Read-only review, no changes.
+
+   ```json
+   {
+     "op_id": "01MB6PWVK61EMT8HR33MS1EBQP",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": null,
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge/types.rs",
+       "exit_code": 0,
+       "evidence": [
+         {
+           "criterion": "Lifecycle wording",
+           "reference": "crates/bbt-mux/src/knowledge/types.rs:43 and crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:79-83"
+         }
+       ]
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PV36R9HT82VVP52FQPGN2\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q492YXNPYR45CQB0G6JDZ\"}"
+    created = json"\"2026-12-31T18:47:18.152Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PV1TFY9JSS7QB6J10R060\""
+    number = json"1794292861629836"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PWVK61EMT8HR33MS1EBQP\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"reported_by\":\"seat:01MB6PV36R9HT82VVP52FQPGN2\",\"summary\":\"crates/bbt-mux/src/knowledge/types.rs:43 leaves ‘live’ undefined. Replace its opening guidance with the rule from crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:79–83. Amend the same live task using current ref and etag, rerun and report if verify changes, and use task_reject for incomplete reported work. Accepted and closed tasks stay frozen. Resume through a linked continuation citing the original task, evidence and remaining criteria. Read-only review, no changes.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:52:26.154Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-mux/src/knowledge/types.rs\",\"evidence\":[{\"criterion\":\"Lifecycle wording\",\"reference\":\"crates/bbt-mux/src/knowledge/types.rs:43 and crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:79-83\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c054d8701830cfa1dfbe33358a74b014972e659739686465b4642803e8c20668\",\"frontmatter_digest\":\"sha256:6976329b21c51944a6b9058b85014e00b8fec1247de9019c3955c5142383b4ba\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"k56p8f0lxmdNXnWNfEgxxU2ccqhM9MjaNFvGShojiuRuQunvHjgTmhnLFiuKi9KlrYXFzO8bmCkVeOa7zjfUAQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14833\",\"event\":{\"id\":\"01MB6Q4FTNCDEZNY4N1Q6M4K0K\",\"sequence\":14833,\"hash\":\"49fd201eb56d72bfd1a4d3cf59f44acb4c2043ef2e379e324afd4f833b6b949c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

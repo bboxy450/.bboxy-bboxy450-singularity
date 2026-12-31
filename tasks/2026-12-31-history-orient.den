@@ -1,0 +1,46 @@
+module tasks.HistoryOrient
+task HistoryOrient {
+ title "Suggest a minimal knowledge_orient example and remove duplication"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-mux/src/mcp/skills.rs
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Suggest a minimal knowledge_orient example and remove duplication. Focus on crates/bbt-mux/src/mcp/skills.rs. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PTNPY0QB85F5WM5X3W7JB
+
+   At crates/bbt-mux/src/mcp/skills.rs:465–469, replace the first two den.python entries with `tasks('Review.den').next`. This exposes the example’s `Which run?` choice, removes the unrelated `slug/bla.den` placeholder and leaves the answer in den.read only. Read-only review, no source changes.
+
+   ```json
+   {
+     "op_id": "01MB6PX2VSQKCRM5J90RVTJYY6",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-orient.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-mux/src/mcp/skills.rs",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PTNPY0QB85F5WM5X3W7JB\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q2WKF7N3KW7QPTMCVAQMD\"}"
+    created = json"\"2026-12-31T18:47:04.345Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PTMCSFRRDJ97H5AZVX6NC\""
+    number = json"1794292861629834"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PX2VSQKCRM5J90RVTJYY6\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-orient.den]]\",\"reported_by\":\"seat:01MB6PTNPY0QB85F5WM5X3W7JB\",\"summary\":\"At crates/bbt-mux/src/mcp/skills.rs:465–469, replace the first two den.python entries with `tasks('Review.den').next`. This exposes the example’s `Which run?` choice, removes the unrelated `slug/bla.den` placeholder and leaves the answer in den.read only. Read-only review, no source changes.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:51:38.462Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-mux/src/mcp/skills.rs\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:d3ebb59024dde19ed2670066f500c37ed3563e4d65779cafeb4920f003f5ed4c\",\"frontmatter_digest\":\"sha256:b2b651cfed0ef924b91b3f300ac15429d80c3bd1834b475adca35ff73d72466a\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"A/soRw/aEvimy/B5ldOGSsK/A0b4frkuUi3Xp+9rtuXkbWKUahatpq2ZQaz+96IG9BSK90v1Uk3sXS/7Yhr1BQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14823\",\"event\":{\"id\":\"01MB6Q3182WWKKCC62M3S3DZZC\",\"sequence\":14823,\"hash\":\"1d39b7ae95dca385346e4d92c56c03e4830522f1687d34f480c9ca0e0f99673b\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

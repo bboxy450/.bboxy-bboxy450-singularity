@@ -1,0 +1,46 @@
+module tasks.HistoryDisplay
+task HistoryDisplay {
+ title "Check GUI discovery of links and incoming references"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bboxy450-term/src
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check GUI discovery of links and incoming references. Focus on crates/bboxy450-term/src. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PW1HTTJFPQ31QW3EHMC4X
+
+   Add a “Referenced by” list to the open record keyed by prepared.reference.id. crates/bboxy450-term/src/documents.rs:614–628 probes only the first 128 outgoing Markdown targets. A record with no outgoing links can still have incoming references, so query reverse edges independently. Read-only review. No code added or removed.
+
+   ```json
+   {
+     "op_id": "01MB6PY6S7WXVW1JCNA6D6Z91C",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-display.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bboxy450-term/src",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PW1HTTJFPQ31QW3EHMC4X\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q7XE6XV25B378AE85KJ6G\"}"
+    created = json"\"2026-12-31T18:47:49.225Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PW057WZH001ZGNND219GM\""
+    number = json"1794292861629840"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PY6S7WXVW1JCNA6D6Z91C\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-display.den]]\",\"reported_by\":\"seat:01MB6PW1HTTJFPQ31QW3EHMC4X\",\"summary\":\"Add a “Referenced by” list to the open record keyed by prepared.reference.id. crates/bboxy450-term/src/documents.rs:614–628 probes only the first 128 outgoing Markdown targets. A record with no outgoing links can still have incoming references, so query reverse edges independently. Read-only review. No code added or removed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:54:19.694Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bboxy450-term/src\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:9b9e414f26c2973d37431f312f99ec2654a15ffa19c6bf2e92292b3d0bc37569\",\"frontmatter_digest\":\"sha256:0d143eda4c1722af940485b1ef4c6c5cf6cba642005d18399a5a445aeb312eea\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"V/jyN2Iqst77Y9OE8QmUuQbjU8VL3ISfWv/Pa8g1BqdTd0MZrRWphbs6bXDeTi5FmbUnmD7wtDy8IYAen75DDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14857\",\"event\":{\"id\":\"01MB6Q7YP86361KHVYMBCXA84X\",\"sequence\":14857,\"hash\":\"863a4a0a1eeffe29abc9ff77a0a9f0b8df6768e1f36dcfa2b61fde3d566b7301\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

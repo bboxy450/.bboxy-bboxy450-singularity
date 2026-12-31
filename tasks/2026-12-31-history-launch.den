@@ -1,0 +1,46 @@
+module tasks.HistoryLaunch
+task HistoryLaunch {
+ title "Check role launch sources for contradictory guidance"
+ link "tasks/2026-12-31-den-task-history.den"
+ verify $ git cat-file -e cb4a50571:crates/bbt-proto/roles
+ brief """
+   ROLE: EXECUTOR. Read-only review in /Users/feral/mydev/bboxy450-term at cb4a50571 using git show or git grep on that revision. Check role launch sources for contradictory guidance. Focus on crates/bbt-proto/roles. No source edits, no build, no push. Report one precise recommendation with file and line via task_report immediately. Use cb4a505719f135e5854cdb9edbf54412d2dc64e3 as inspected commit. No further delegation.
+
+   ## Report from seat:01MB6PV9V873TDGGH7F1QF459K
+
+   QA launch guidance contradicts the seat restriction. In crates/bbt-proto/roles/qa.den:10 replace ‘ctl’ with ‘granted MCP tools’ and retain flags, sockets and captures. crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:85 says ctl refuses seats.
+
+   ```json
+   {
+     "op_id": "01MB6PYGAHT2QDD27VEGKC613E",
+     "commit": "cb4a505719f135e5854cdb9edbf54412d2dc64e3",
+     "report": "[[reports/2026-12-31-history-launch.den]]",
+     "verify_result": {
+       "command": "git cat-file -e cb4a50571:crates/bbt-proto/roles",
+       "exit_code": 0,
+       "evidence": []
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6PV9V873TDGGH7F1QF459K\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB6Q4KPJF2WYJ8CHFXWVJMS6\"}"
+    created = json"\"2026-12-31T18:47:25.016Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB6PV8D1ARYEZWHZGK5YZGNY\""
+    number = json"1794292861629837"
+    report = json"{\"commit\":\"cb4a505719f135e5854cdb9edbf54412d2dc64e3\",\"op_id\":\"01MB6PYGAHT2QDD27VEGKC613E\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-history-launch.den]]\",\"reported_by\":\"seat:01MB6PV9V873TDGGH7F1QF459K\",\"summary\":\"QA launch guidance contradicts the seat restriction. In crates/bbt-proto/roles/qa.den:10 replace ‘ctl’ with ‘granted MCP tools’ and retain flags, sockets and captures. crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md:85 says ctl refuses seats.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T18:52:32.022Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git cat-file -e cb4a50571:crates/bbt-proto/roles\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:5a30a91897b12cc87e5d5731faf81a70c6f2a5ae3389a4ca09720507b2cb1643\",\"frontmatter_digest\":\"sha256:a545f67a7f5e24f552c8ea20c6dfade56114f2a815dc6515bc77aaca492d20c7\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"kXyYfQ8Kzun/LbplhyNxt7atuJqrQbZpQpBjhQ8gpAU7o6VIkO4dQvRiquIks25hy7olAyIdkkoQg1e5HTbBAg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14837\",\"event\":{\"id\":\"01MB6Q4NJMVFGQ375YYPGJPX8M\",\"sequence\":14837,\"hash\":\"d2bf3239bc3f812c69da67097d6c9bfc888a9631e3a33dc25c0d2a53c19ed099\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
