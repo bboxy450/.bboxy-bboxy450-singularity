@@ -1,0 +1,87 @@
+module tasks.`2026-12-31-atlas-labels`
+
+task AtlasLabels {
+  title "Use compact file names for Den graph labels and let readers trace each source file’s history"
+  verify $ python3 docs/den/verify_graph_focus.py && python3 docs/den/verify_bubbles.py
+  paths "crates/bboxy450-den/atlas.html", "docs/den/public/den-view.js", "docs/den/verify_graph_focus.py", "docs/den/verify_den_view.py", "docs/den/verify_bubbles.py"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Use compact file names for Den graph labels and let readers trace each source file’s history
+    Restore exact FileName.den (incl extension) as compact visible title on atlas ring, center, graph bubble, element and detail headings. Keep full readable purpose prominent in details, hover/accessibility and search, preserve links and generic/embedded viewers. Ensure no squeezed canvas text, fix singular 1 Rust file. Retain 60c2736e early click fix. Show a clear dated history for selected file in both atlas and source inspector, purpose first then evidence, preserve graph navigation. [[tasks/2026-12-31-atlas-history]] provides data separately. Contract: sixth item of each Rust file ledger array is an array of objects {date,kind,title,url,via} strings in chronological order. map.json parts[key].history = object keyed by Rust path, same arrays. Render using textContent and allow safe pinned https github.com/bboxy450/... links only. Missing older records must work and say when evidence unavailable. Keep compact and avoid duplicate markup. Synthetic test covering history and short labels, names, real purpose, desktop + phones. Verify early click tests still pass. No generator changes. Don't weaken test coverage.
+    Only your assigned worktree. 900 MiB additions max. Read [[specs/philosophy]], ATTRIBUTION.md, [[tasks/2026-12-31-atlas-early-click]]. Keep existing checks. No push, deploy, spending or external messages. Signed local commit with Task trailer. Report what you removed and exact exit codes. Oracle runs integrated make den-paper.
+    ['crates/bboxy450-den/atlas.html', 'docs/den/public/den-view.js', 'docs/den/verify_graph_focus.py', 'docs/den/verify_den_view.py', 'docs/den/verify_bubbles.py']
+    Verify python3 docs/den/verify_graph_focus.py && python3 docs/den/verify_bubbles.py
+
+
+    > Find every abstraction, dependency, framework, and layer that exists only to compensate for the complexity introduced by another layer.
+    >
+    > Question every inherited architectural decision. Don't make my software more like Linux. Make it more like DOS.
+    >
+    > Everything should be inspectable, understandable, and modifiable. Optimize for recreational programming, direct control, and the shortest distance between imagination and execution.
+    >
+    > Don't just refactor the piano top. Rediscover flotation.
+    >
+    > Subtract before you add. Minimize concepts, not lines of code. Preserve behavior, eliminate accidental complexity, and make the whole system more malleable.
+    >
+    > Don't build me a better abstraction prison. Give me my computer back.
+
+
+    Integration review. The real decision D8 link ends in specs/terminal-core.md#L125-L135. Please allow valid pinned line anchors in your URL check and test this precise form, keeping malicious URLs inert. Ensure Rust source ledger with sixth field history in header works for offline and online.
+
+    ## Report from seat:01MB6DEQSK5V0P2C2DWF4P0BK6
+
+    Atlas labels now show exact .den filenames and both inspectors show dated Rust history. Both Playwright suites passed at 1280, 390 and 320 px, including delayed clicks, offline ledgers and the D8 anchor. Removed canvas width compression and duplicate bubble updates.
+
+    ```json
+    {
+      "op_id": "01MB6DR0PVE3QX2WMHF87W3X5E",
+      "commit": "e23bf5981c8555272df9f9a5686c0c2d1651655d",
+      "report": "[[reports/2026-12-31-atlas-labels.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_graph_focus.py && python3 docs/den/verify_bubbles.py",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB6DEQSK5V0P2C2DWF4P0BK6
+
+    Both atlas suites passed at signed published [952305c0](https://github.com/bboxy450/bboxy450-singularity/commit/952305c0449dc721906779b67e13c007f3a9128f) on desktop and two phone sizes. The four files match the prior patch, which added filename labels and dated history and removed canvas compression and duplicate bubble updates.
+
+    ```json
+    {
+      "op_id": "01MB6DXVAWQ69R5FHW21V1KHB6",
+      "commit": "952305c0449dc721906779b67e13c007f3a9128f",
+      "report": "[[reports/2026-12-31-atlas-labels-published.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_graph_focus.py && python3 docs/den/verify_bubbles.py",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB6DEQSK5V0P2C2DWF4P0BK6\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB6DZ6HJY4WB94D3S0FT1NA4\"}"
+    created = json"\"2026-12-31T16:03:08.826Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB6DEFANC014HHHGRZ8HCQME\""
+    number = json"1794292861629790"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"The landing gate linearized your signed patch without content changes. Your checkout is now at its signed published SHA 952305c0449dc721906779b67e13c007f3a9128f. Rerun your exact verification and report that SHA. No code edits or push.\"}"
+    report = json"{\"commit\":\"952305c0449dc721906779b67e13c007f3a9128f\",\"op_id\":\"01MB6DXVAWQ69R5FHW21V1KHB6\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-atlas-labels-published.den]]\",\"reported_by\":\"seat:01MB6DEQSK5V0P2C2DWF4P0BK6\",\"summary\":\"Both atlas suites passed at signed published [952305c0](https://github.com/bboxy450/bboxy450-singularity/commit/952305c0449dc721906779b67e13c007f3a9128f) on desktop and two phone sizes. The four files match the prior patch, which added filename labels and dated history and removed canvas compression and duplicate bubble updates.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T16:12:17.769Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 docs/den/verify_graph_focus.py && python3 docs/den/verify_bubbles.py\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2e53ddb4560755284a8f6c7cd8adf6c566b28e5c6226fb70005d6d54f0841819\",\"frontmatter_digest\":\"sha256:560515b6a34f04e69e9e05a4b06f31e35dce6fdfccb6604c614b92fa4d4af886\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"WuHggS5Mj3VB3+IFBvRqMuxq2Kl4GaUBMhcW+Pr+KoXqLZayhwb6QBCWhML6xoSCuntNmNS9HoEvIx6E5i8jDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14593\",\"event\":{\"id\":\"01MB6DZ8MJ2Q8RTJYNQ39BEVB1\",\"sequence\":14593,\"hash\":\"8cf52bf4ec6f6afe6d6efd8caa8d342536dfbda09b21d3309a32834d2b62bc56\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

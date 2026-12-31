@@ -1,0 +1,97 @@
+module tasks.`2026-12-31-atlas-history`
+
+task AtlasHistory {
+  title "Trace pinned source files to the tasks, decisions and constraints that shaped them in the offline Den package"
+  verify $ python3 -B docs/den/verify_history.py
+  paths "docs/den/atlas.py", "docs/den/history.py", "docs/den/verify_history.py", "docs/den/intent.py"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Trace pinned source files to the tasks, decisions and constraints that shaped them in the offline Den package
+    Use existing public KB pin 2aab6c513b02791030d08a15d14c4336020131a6 (make sync-den for .bboxy) and existing two repo release pins. Build reproducible history for each Rust file and component. Trace source git commit Task trailers, explicit KB paths and connected record links with evidence and dates. Cover specs decisions constraints/invariants and tasks. Do not invent provenance. Include Kitty graphics with substantiated terminal-core spec if possible. Bound links and explain gaps, include source commit fallback for missing KB trail, avoid name-only guesses. Public pinned git objects only, no raw KB dumps/logs/messages/personal data. Distill why and what changed with pinned source URLs. Keep counts honest. Contract with viewer: append sixth item to each Rust file ledger array, an array of objects {date,kind,title,url,via} strings with stable chronological order and pinned https github.com/bboxy450/... links. In map.json parts[key].history = object keyed by Rust path, same arrays. Preserve old consumers, update bundle prompt and include evidence inside .den in zip, verify deterministic build, real coverage counts, false link and negative controls. Ensure no other ledger consumer breaks. Use existing atlas build checks and no additional service.
+    Only your assigned worktree. 900 MiB additions max. Read [[specs/philosophy]], ATTRIBUTION.md, [[tasks/2026-12-31-atlas-early-click]]. Keep existing checks. No push, deploy, spending or external messages. Signed local commit with Task trailer. Report what you removed and exact exit codes. Oracle runs integrated make den-paper.
+    ['docs/den/atlas.py', 'docs/den/history.py', 'docs/den/verify_history.py', 'docs/den/intent.py']
+    Verify python3 -B docs/den/verify_history.py
+
+
+    > Find every abstraction, dependency, framework, and layer that exists only to compensate for the complexity introduced by another layer.
+    >
+    > Question every inherited architectural decision. Don't make my software more like Linux. Make it more like DOS.
+    >
+    > Everything should be inspectable, understandable, and modifiable. Optimize for recreational programming, direct control, and the shortest distance between imagination and execution.
+    >
+    > Don't just refactor the piano top. Rediscover flotation.
+    >
+    > Subtract before you add. Minimize concepts, not lines of code. Preserve behavior, eliminate accidental complexity, and make the whole system more malleable.
+    >
+    > Don't build me a better abstraction prison. Give me my computer back.
+
+
+    Evidence check added: Git 371f45545344392931af7c537281777f3ba75271 explicitly cites Spec: terminal-core D8 (KB). Pinned specs/terminal-core.md lines 125–135 record the 2026-11-12 decision and limits. Include this decision with a precise link and concise reason in KittyGraphics.den, test it. Never conflate unrelated Kitty keyboard. Prefer direct evidence over generic file mentions. Label snapshot dates as such, document sampling. Keep prior constraints.
+
+    ## Report from seat:01MB6DBX1QSG5PV8MQNSG3A0FA
+
+    All 1,389 Rust files across 53 components have source history. 1,235 have KB context and 154 have commits alone. The map and ZIP were byte-identical across two seeds. Added the pinned Kitty graphics D8 decision and removed unrelated keyboard links and the duplicate KB pin.
+
+    ```json
+    {
+      "op_id": "01MB6DN733QZ0RD58Q7T6RDKNA",
+      "commit": "103933f921fc3670e3fdb06a9763badff6ac3989",
+      "report": "[[reports/2026-12-31-atlas-history.den]]",
+      "verify_result": {
+        "command": "python3 -B docs/den/verify_history.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Offline evidence and D8",
+            "reference": "reports/2026-12-31-atlas-history.den"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB6DBX1QSG5PV8MQNSG3A0FA
+
+    All 53 component ledgers now name history as field six. Removed the five-field delimiter and duplicate parser suffix. python3 -B docs/den/verify_history.py exited 0 on signed 433cf8b5 with 1,389 rows and byte-identical map and ZIP builds. Integration needs the dual-header viewer because this checkout still has five-field splits at atlas.html:93,132.
+
+    ```json
+    {
+      "op_id": "01MB6DR2BMYHDC3CXDQ3HA5635",
+      "commit": "433cf8b5171aafde7cc95ebbb496c7f2d9945028",
+      "report": "[[reports/2026-12-31-atlas-history-header.den]]",
+      "verify_result": {
+        "command": "python3 -B docs/den/verify_history.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Explicit sixth field and ZIP readback",
+            "reference": "reports/2026-12-31-atlas-history-header.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB6DBX1QSG5PV8MQNSG3A0FA\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB6DZ09KSYJ61R1VBWZSXZA6\"}"
+    created = json"\"2026-12-31T16:01:36.887Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB6DBNKR6TX7CK7N70TGVCSK\""
+    number = json"1794292861629789"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"The .den Rust source ledger header lists five fields but emits six. The new viewer accepts both header lengths. Name the sixth field history in the emitted header, adapt verify_history.py and ensure no internal generator parser breaks. Your reviewed patch was signed and rebased onto 60c2736e. Sign the change and rerun verify on the current SHA, report. No publication.\"}"
+    report = json"{\"commit\":\"433cf8b5171aafde7cc95ebbb496c7f2d9945028\",\"op_id\":\"01MB6DR2BMYHDC3CXDQ3HA5635\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-atlas-history-header.den]]\",\"reported_by\":\"seat:01MB6DBX1QSG5PV8MQNSG3A0FA\",\"summary\":\"All 53 component ledgers now name history as field six. Removed the five-field delimiter and duplicate parser suffix. python3 -B docs/den/verify_history.py exited 0 on signed 433cf8b5 with 1,389 rows and byte-identical map and ZIP builds. Integration needs the dual-header viewer because this checkout still has five-field splits at atlas.html:93,132.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T16:12:10.652Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 -B docs/den/verify_history.py\",\"evidence\":[{\"criterion\":\"Explicit sixth field and ZIP readback\",\"reference\":\"reports/2026-12-31-atlas-history-header.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:7e58fb3d01d08d632ac7a73f7eec05572728e89c08b8d7f7fad8c9278ed01520\",\"frontmatter_digest\":\"sha256:f989dbad512ad6861c92beb2a9abeacc244e055ae2e815a4cc8fdcf43d19f577\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"ittWUNuDYxPGnwaN8x+KXo69LSWrQkR8MxiIWD2PBqsc2D5bVb8L+o9XoWiIogpMjKfEK0hnowzejontg4yRAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14589\",\"event\":{\"id\":\"01MB6DZ1MSY3EK4ZAK7EB9Y90G\",\"sequence\":14589,\"hash\":\"d4a3f28811aab035fe9203612d1eaecd7daa25ec5f5382730b2e8066c0ff5c8d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

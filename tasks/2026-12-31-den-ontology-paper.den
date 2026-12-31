@@ -1,0 +1,86 @@
+module tasks.`2026-12-31-den-ontology-paper`
+
+task DenOntologyPaper {
+  title "Explain how Den lets people and agents invent a vocabulary while keeping claims checkable"
+  verify $ git diff --check HEAD^ HEAD
+  paths "docs/den/paper.md"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Explain how Den lets people and agents invent a vocabulary while keeping claims checkable
+    Paper prose only. Refine in place, no new product features. Use “Invent the language you need. Show how to check what you mean.” Explain ontology plainly, how different people or AI agents can invent useful domain terms and relationships beyond one fixed vocabulary, link each to a definition, assumptions, test and evidence. Use Ripple’s 90 mm shelf: make a genuinely different alternative definition e.g. clearance, state which is hypothetical vs implemented, distinguish formal soundness in a bounded model and actual observation. Bridge to the Den atlas using short file names for orientation, purpose and the evidence of why things came to be. Keep concise, replace duplicate copy, preserve existing examples, anchors, markdown build markers. Avoid hype, article attribution or claiming arbitrary new syntax or universal truth. No semicolons or contrastive slogans. Aim for under 155 new words. Verify git diff --check HEAD^ HEAD after signing plus check all template markers preserved. Finish promptly.
+    Only your assigned worktree. 900 MiB additions max. Read [[specs/philosophy]], ATTRIBUTION.md, [[tasks/2026-12-31-atlas-early-click]]. Keep existing checks. No push, deploy, spending or external messages. Signed local commit with Task trailer. Report what you removed and exact exit codes. Oracle runs integrated make den-paper.
+    ['docs/den/paper.md']
+    Verify git diff --check HEAD^ HEAD
+
+
+    > Find every abstraction, dependency, framework, and layer that exists only to compensate for the complexity introduced by another layer.
+    >
+    > Question every inherited architectural decision. Don't make my software more like Linux. Make it more like DOS.
+    >
+    > Everything should be inspectable, understandable, and modifiable. Optimize for recreational programming, direct control, and the shortest distance between imagination and execution.
+    >
+    > Don't just refactor the piano top. Rediscover flotation.
+    >
+    > Subtract before you add. Minimize concepts, not lines of code. Preserve behavior, eliminate accidental complexity, and make the whole system more malleable.
+    >
+    > Don't build me a better abstraction prison. Give me my computer back.
+
+
+
+    ## Report from seat:01MB6DK7KMJNDKFXZDQNX4HVX0
+
+    Ripple now shows why 90 mm passes the implemented fit rule and fails hypothetical clearance. Added an atlas guide and removed repeated memory commentary. git diff --check HEAD^ HEAD exited 0. All four markers, 15 headings and seven fenced examples stayed identical. Signed locally, worktree clean.
+
+    ```json
+    {
+      "op_id": "01MB6DPTY8B9SAGAQH3N9NH5ZR",
+      "commit": "a5e43d73b7169391f8f834ca1a175efdd7602998",
+      "report": "[[reports/2026-12-31-den-ontology-paper.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB6DK7KMJNDKFXZDQNX4HVX0
+
+    [[Verified]] git diff --check HEAD^ HEAD exited 0 on [published commit 07c799ba](https://github.com/bboxy450/bboxy450-singularity/commit/07c799ba1eff3338ab18d5262633b724398bbba2). Signature verified. The paper is identical to the submitted version, including the new fit and clearance comparison and atlas guide. Removed repeated commentary on working memory.
+
+    ```json
+    {
+      "op_id": "01MB6DXJ436GDH92248J95JFDS",
+      "commit": "07c799ba1eff3338ab18d5262633b724398bbba2",
+      "report": "[[reports/2026-12-31-den-ontology-paper-published.den]]",
+      "verify_result": {
+        "command": "git diff --check HEAD^ HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB6DK7KMJNDKFXZDQNX4HVX0\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB6DZDD1E1W61Q8CREAXHCCX\"}"
+    created = json"\"2026-12-31T16:05:37.703Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB6DK0VAHV16T1HVZ32A0PKT\""
+    number = json"1794292861629794"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"The landing gate linearized your signed patch without content changes. Your checkout is now at its signed published SHA 07c799ba1eff3338ab18d5262633b724398bbba2. Rerun your exact verification and report that SHA. No code edits or push.\"}"
+    report = json"{\"commit\":\"07c799ba1eff3338ab18d5262633b724398bbba2\",\"op_id\":\"01MB6DXJ436GDH92248J95JFDS\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-den-ontology-paper-published.den]]\",\"reported_by\":\"seat:01MB6DK7KMJNDKFXZDQNX4HVX0\",\"summary\":\"[[Verified]] git diff --check HEAD^ HEAD exited 0 on [published commit 07c799ba](https://github.com/bboxy450/bboxy450-singularity/commit/07c799ba1eff3338ab18d5262633b724398bbba2). Signature verified. The paper is identical to the submitted version, including the new fit and clearance comparison and atlas guide. Removed repeated commentary on working memory.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T16:12:24.394Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git diff --check HEAD^ HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c4fd06785bb1afed82bb82d6f0190fbc3a3e6f9e657cb1942651156d59f0e499\",\"frontmatter_digest\":\"sha256:1f9f618da575cbd6c631f8a81a18b95daf50bc6e195ec949bd8b77502516387f\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"Tj1f3LlP12fqdeNTdQbxiiqqHleuFipYVU6jAs5sxF/nKmXm/Ppzc1LkZDR7NtBCrlqzDcVN7vXvHrGUvTNqDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14597\",\"event\":{\"id\":\"01MB6DZF31HJMFJA3J4ZDHS8DJ\",\"sequence\":14597,\"hash\":\"c47e60b84b632d2ebfe724ef154a3540a642cb7e7a489a079da9f4a9b016ede7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

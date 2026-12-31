@@ -1,0 +1,28 @@
+module tasks.`2026-12-31-atlas-early-click`
+
+task AtlasEarlyClick {
+  title "Make the first Den atlas click open the viewer even when its script loads late"
+  verify $ python3 docs/den/verify_graph_focus.py
+  paths "crates/bboxy450-den/atlas.html", "docs/den/verify_graph_focus.py", "docs/den/verify_den_view.py", "docs/den/public/den-view.js"
+  brief "ROLE: EXECUTOR\nOutcome: Make the first Den atlas click open the viewer when the script loads late.\nProduction --live --webkit failed twice at 320 during navigation to TermMux.den, verify_den_view.py:91 got raw text. Reproduce deterministically by delaying viewer load first. Smallest fix, use existing browser loading order if possible, no extra state machine. Preserve offline/embedded atlas, direct links on failure, modified clicks, map, no global blocking, no waiting in tests to mask a defect. Prove delayed success and script failure with headless tests, actual exit codes, remove brittle assumptions. Own workspace only, 300MiB additions. No publish or push. Signed local commit with Task trailer and report, include what we deleted. Oracle runs built site. Read [[specs/philosophy]] and ATTRIBUTION.md. See [[tasks/2026-12-31-site-story]]. \n['crates/bboxy450-den/atlas.html', 'docs/den/verify_graph_focus.py', 'docs/den/verify_den_view.py', 'docs/den/public/den-view.js']\nVerify python3 docs/den/verify_graph_focus.py\n\n\n> Find every abstraction, dependency, framework, and layer that exists only to compensate for the complexity introduced by another layer.\n>\n> Question every inherited architectural decision. Don't make my software more like Linux. Make it more like DOS.\n>\n> Everything should be inspectable, understandable, and modifiable. Optimize for recreational programming, direct control, and the shortest distance between imagination and execution.\n>\n> Don't just refactor the piano top. Rediscover flotation.\n>\n> Subtract before you add. Minimize concepts, not lines of code. Preserve behavior, eliminate accidental complexity, and make the whole system more malleable.\n>\n> Don't build me a better abstraction prison. Give me my computer back.\n\n\n\n## Report from seat:01MB6D5SSTYRC8695FCJZSB59K\n\nFirst click opened the delayed viewer in headless Chrome and WebKit at 1280, 390 and 320 px. Aborting the script opened raw Hub.den. Removed the test’s reliance on page load timing and added temporary click replay scoped to atlas record links. python3 docs/den/verify_graph_focus.py exited 1 before the fix and 0 after.\n\n```json\n{\n  \"op_id\": \"01MB6DA0ZC02E6X7PC6P0YR6M1\",\n  \"commit\": \"60c2736e20ca7c00f5d0cf356a2943f1f0e3cc98\",\n  \"report\": \"[[reports/2026-12-31-atlas-early-click.den]]\",\n  \"verify_result\": {\n    \"command\": \"python3 docs/den/verify_graph_focus.py\",\n    \"exit_code\": 0,\n    \"evidence\": []\n  }\n}\n```"
+
+  managed {
+    assignee = json"\"seat:01MB6D5SSTYRC8695FCJZSB59K\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB6DFD77R0BB33G8YZ63JTT0\"}"
+    created = json"\"2026-12-31T15:58:18.083Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB6D5KEVWXDMP21WAM6TTG5R\""
+    number = json"1794292861629785"
+    report = json"{\"commit\":\"60c2736e20ca7c00f5d0cf356a2943f1f0e3cc98\",\"op_id\":\"01MB6DA0ZC02E6X7PC6P0YR6M1\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-atlas-early-click.den]]\",\"reported_by\":\"seat:01MB6D5SSTYRC8695FCJZSB59K\",\"summary\":\"First click opened the delayed viewer in headless Chrome and WebKit at 1280, 390 and 320 px. Aborting the script opened raw Hub.den. Removed the test’s reliance on page load timing and added temporary click replay scoped to atlas record links. python3 docs/den/verify_graph_focus.py exited 1 before the fix and 0 after.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T16:03:39.722Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 docs/den/verify_graph_focus.py\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b2bdf65ec809e5d4b3ff473d8834bfad309894ccc247181e0239aa1b7ea32f1e\",\"frontmatter_digest\":\"sha256:44197fb7adc1e117a0003ca9dc804d316a31d28b00760967a2988ab18190cd47\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"EbgXFAzUv3P/5V2fGY16+CVdf3gKMyhfAaYkqbw+Tp6aBpShAXO113n1V8HwkWzMmxwYOtF671uk87bpQZ00Cg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14529\",\"event\":{\"id\":\"01MB6DFEPEPRKBFJH6TMXC015R\",\"sequence\":14529,\"hash\":\"0fde6919fca157d63ec6f3344760c18cd9574b811e61adcd8f6309ec35050edc\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
