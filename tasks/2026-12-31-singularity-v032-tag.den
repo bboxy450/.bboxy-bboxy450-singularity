@@ -1,0 +1,52 @@
+module tasks.SingularityTag
+task SingularityTag {
+ title "Sign and push Singularity v0.3.32 on main"
+ link "tasks/2026-12-31-oracle-swarm-grimoire.den"
+ link "tasks/2026-12-30-singularity-031-release.den"
+ verify $ git verify-tag v0.3.32
+ brief """
+   Tag the current Singularity source release if untagged. Latest tag v0.3.31 predates b287dc71a. Match the previous version-only commit in crates/bboxy450-term/Cargo.toml and Cargo.lock. Check the exact TOML changes, signature, remote peeled tag and main. No binary publication or website changes.
+
+   ## Report from seat:01MB6NJ2K249DN5RN5Y392JFP1
+
+   Signed tag v0.3.32 and main verified on GitHub at 424e4ec04485fbff943d1790d07839622311acbc
+
+   ```json
+   {
+     "op_id": "01MB78FV0ZKA012VDD0914SVV6",
+     "commit": "424e4ec04485fbff943d1790d07839622311acbc",
+     "report": "[[reports/2026-12-31-singularity-v032-tag.den]]",
+     "verify_result": {
+       "command": "git verify-tag v0.3.32",
+       "exit_code": 0,
+       "evidence": [
+         {
+           "criterion": "Remote signed tag matches main",
+           "reference": "git verify-tag v0.3.32 and git ls-remote peeled target 424e4ec04485fbff943d1790d07839622311acbc"
+         }
+       ]
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB78FY95G35SNJ91XMCHRP9B\"}"
+    created = json"\"2026-12-31T23:54:53.195Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB78E8NQNN8K8QZQRXJK84C2\""
+    number = json"1794292861629863"
+    report = json"{\"commit\":\"424e4ec04485fbff943d1790d07839622311acbc\",\"op_id\":\"01MB78FV0ZKA012VDD0914SVV6\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-31-singularity-v032-tag.den]]\",\"reported_by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"summary\":\"Signed tag v0.3.32 and main verified on GitHub at 424e4ec04485fbff943d1790d07839622311acbc\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2026-12-31T23:55:48.786Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"git verify-tag v0.3.32\",\"evidence\":[{\"criterion\":\"Remote signed tag matches main\",\"reference\":\"git verify-tag v0.3.32 and git ls-remote peeled target 424e4ec04485fbff943d1790d07839622311acbc\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b4b42a452e8acb8935130e985a4099b009123fb2eb483d4e127d2148a8921511\",\"frontmatter_digest\":\"sha256:d2aefbaba689bddddb43870ce7271e832355ee6b961cc6c8b143934ddd4baad8\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"pkDgbPj9poYFORgujIqgKg0PJLlNiG1RrfPSFDTded7tPURiw8euCw7NgdJ/mcKiEKN0XSfLf+HnkyngWm8FBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14941\",\"event\":{\"id\":\"01MB78FZSCYRCF6713G03E7EBG\",\"sequence\":14941,\"hash\":\"7124a92e0203d233b96f712367ff4f506f006a89c1b35979841fd8e100b39c17\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
