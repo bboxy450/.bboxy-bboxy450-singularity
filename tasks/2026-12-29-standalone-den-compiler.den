@@ -1,0 +1,52 @@
+module tasks.`2026-12-29-standalone-den-compiler`
+
+task StandaloneDenCompiler {
+  title "Ship the standalone Den binary with harness setup"
+  verify $ make test
+  paths "src/", "tests/", "distill.md", "atlas.html", "SKILL.md", "README.md", "Cargo.toml", "Cargo.toml.orig", "Cargo.lock", "smoke.py", "NOTICE", ".github/workflows/", "docs/den/"
+  brief """
+    Outcome: sync verified Den tools to the standalone repo and build downloadable packages. Acceptance: signed release provenance, smoke tests on supported platforms before updating download links. Keep existing downloads until verified.
+
+    ## Report from seat:01MB2BK4R9NHWZ3TXARE7NB2GA
+
+    Verified four Den packages and standalone harness setup
+
+    ```json
+    {
+      "op_id": "01MB59X50C5T4BR8K989ZPAGCD",
+      "commit": "1d2ab1d95d74cfeb672c536efe0902c1c4d94277",
+      "report": "[[reports/2026-12-29-standalone-den-compiler.den]]",
+      "verify_result": {
+        "command": "make test",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Verified four Den packages and standalone harness setup",
+            "reference": "make test and make test-den-install both exited 0 on detached v0.2.2 (receipt 01MB59T51N8VQ35R6QESBN705E). Four clients, conflict handling, offline setup, MCP, inline Python, project records, tasks and cross-process inbox passed. DenInbox matched 5 states and 20 edges, broken control caught with 6 states and 24 edges. https://github.com/bboxy450/bboxy450-den/actions/runs/52662587231 completed all four release builds and smoke tests successfully before publication.\n \nhttps://g"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"4kI1ifj5hf7fS7wdWlPMlw6wcEZAStI4Ol+ZsHaT7Nk=\",\"signer\":\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\"}"
+    closed = json"{\"by\":\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\",\"op_id\":\"01MB59X8KQ5NVYG68JF6N5RYT4\"}"
+    created = json"\"2026-12-30T00:58:12.681Z\""
+    created_by = json"\"seat:01MB1P8KZ12P7N1NQAFG2QPV3E\""
+    delegated_by = json"\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\""
+    id = json"\"01MB278SFY71Y1QNTTRB70H10Q\""
+    number = json"1794292861629553"
+    report = json"{\"commit\":\"1d2ab1d95d74cfeb672c536efe0902c1c4d94277\",\"op_id\":\"01MB59X50C5T4BR8K989ZPAGCD\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-29-standalone-den-compiler.den]]\",\"reported_by\":\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\",\"summary\":\"Verified four Den packages and standalone harness setup\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:42:04.714Z\""
+    updated_by = json"\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\""
+    verify_result = json"{\"command\":\"make test\",\"evidence\":[{\"criterion\":\"Verified four Den packages and standalone harness setup\",\"reference\":\"make test and make test-den-install both exited 0 on detached v0.2.2 (receipt 01MB59T51N8VQ35R6QESBN705E). Four clients, conflict handling, offline setup, MCP, inline Python, project records, tasks and cross-process inbox passed. DenInbox matched 5 states and 20 edges, broken control caught with 6 states and 24 edges. https://github.com/bboxy450/bboxy450-den/actions/runs/52662587231 completed all four release builds and smoke tests successfully before publication.\\n \\nhttps://g\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:53e0a8b9d321003a832d5f9a2ae977b29cc8263bb616593444d90ad8984da5cb\",\"frontmatter_digest\":\"sha256:f2fdd572323d4309686502893d0b3e4735cdd95dbbb389e79f49b24f40609a9b\",\"signer\":\"seat:01MB2BK4R9NHWZ3TXARE7NB2GA\",\"sig\":\"baGtcHZZMf0RCmXrjnBY89vM6KQjBRQyIhVkAr6FwbW0fzD48a6DcBkxnOT3HeTPqDNwO0BbXu3TIFVpApT8AA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14212\",\"event\":{\"id\":\"01MB59X9SXW9K1VGYB8JXEV8YR\",\"sequence\":14212,\"hash\":\"a6196b5840dbab8cf43639cf84a68ae5eccd94c16742cfbce3829a65ffd9d39e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
