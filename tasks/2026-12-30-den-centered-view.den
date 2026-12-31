@@ -1,0 +1,102 @@
+module tasks.`2026-12-30-den-centered-view`
+
+task DenCenteredView {
+  title "Restore the selected Den entity at the center of its navigable dependency graph"
+  verify $ python3 docs/den/verify_graph_focus.py
+  paths "docs/den/public/den-view.js", "docs/den/verify_graph_focus.py", "docs/den/atlas.py", "crates/bboxy450-den/atlas.html"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Restore the selected Den entity at the center of its navigable dependency graph
+    Singularity assigned workspace, 450 MiB. User screenshot: component detail on website shows 138 models 138 contracts 49 dependencies and buried Related records Audio.den Cef.den Den.den. Fix component() special-case that clears map and bypasses graph. Reuse existing graph, make centerpiece selected thing, show navigable actual links/dependencies and direction, purpose of selection first and per neighbor on focus/selection, details second, filenames and pinned file ledger last behind explicit source/details. Keep raw source/hash, file search, downloads, history, deep links, keyboard, offline, phone. Handle dense 49 links without overlap, no arbitrary truncation. No filename primary labels when name/title/intent available. Read [[tasks/2026-12-30-den-purpose-protocol]]. Follow design rules in [[specs/philosophy]]. Resolve viewer on both sites. Test desktop and phone using scripted Playwright local fixtures (uv permitted), adverse case missing metadata. Preserve existing verify_den_view.py capabilities, coordinate any changed selectors via report. No edits to that test, paper or home (other seats).
+    Allowed paths ['docs/den/public/den-view.js', 'docs/den/verify_graph_focus.py', 'docs/den/atlas.py', 'crates/bboxy450-den/atlas.html']. Verify python3 docs/den/verify_graph_focus.py. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5AFYA9ZFNHEVHRJWHT9ZVW
+
+    Centered Den records now show purpose and navigable incoming and outgoing links. Removed the component graph bypass and moved pinned files behind disclosure. Playwright passed all three viewports, including 49 dependencies and two broken geometry controls.
+
+    ```json
+    {
+      "op_id": "01MB5ATG918Z3NKF74P3SZSDXX",
+      "commit": "24fde4aaed3e55526f2ea5f8361a1d2b3451b4b6",
+      "report": "[[reports/2026-12-30-den-centered-view.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_graph_focus.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Centered graph, purpose, navigation and source",
+            "reference": "docs/den/verify_graph_focus.py:61–119 passed 1280x900, 390x780 and 320x620 on signed HEAD."
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AFYA9ZFNHEVHRJWHT9ZVW
+
+    The viewer now separates human titles and purpose from link identity. Removed filename-only filtering, file-stem precedence and the flat dependency list. Playwright passed all three sizes with opaque references, no implicit requests, feed edges and role groups.
+
+    ```json
+    {
+      "op_id": "01MB5B1ZAB4DPK9KV4S1RRDET8",
+      "commit": "60e22351a9fe5d7d27d1487b2490395360f81119",
+      "report": "[[reports/2026-12-30-den-centered-view-protocol.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_graph_focus.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Titles, unresolved links, feeds, role groups and navigation",
+            "reference": "docs/den/verify_graph_focus.py:80–157 passed 1280x900, 390x780, 320x620"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AFYA9ZFNHEVHRJWHT9ZVW
+
+    Verified landed [ebc63bb24](https://github.com/bboxy450/bboxy450-singularity/commit/ebc63bb248fb53bc342f181234a3e6c43d7f758f) on origin/main. python3 docs/den/verify_graph_focus.py exited 0 at all three viewport sizes. The centered graph and role groups replace the ledger bypass and filename-only filtering.
+
+    ```json
+    {
+      "op_id": "01MB5B7G9VMV2XP0HBDBTDDP4V",
+      "commit": "ebc63bb248fb53bc342f181234a3e6c43d7f758f",
+      "report": "[[reports/2026-12-30-den-centered-view-landed.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_graph_focus.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Landed centered viewer",
+            "reference": "/Users/feral/.bboxy450-harness/sessions/01MB5AG2XBFE90G77R3M5C0W76/python/01MB5B6FQEGZGXC3BCMVXJXKCW.stdout passed 1280x900, 390x780, 320x620"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AFYA9ZFNHEVHRJWHT9ZVW\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5B8N83W136262936MZ64WZ\"}"
+    created = json"\"2026-12-31T05:52:02.997Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5AFGQQCKXYF0522HCNETDY\""
+    number = json"1794292861629736"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"make land passed and rebased both signed patches onto origin/main. The report commit is now stale. Verify current ebc63bb24 with python3 docs/den/verify_graph_focus.py and report that landed SHA without editing or publishing.\"}"
+    report = json"{\"commit\":\"ebc63bb248fb53bc342f181234a3e6c43d7f758f\",\"op_id\":\"01MB5B7G9VMV2XP0HBDBTDDP4V\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-den-centered-view-landed.den]]\",\"reported_by\":\"seat:01MB5AFYA9ZFNHEVHRJWHT9ZVW\",\"summary\":\"Verified landed [ebc63bb24](https://github.com/bboxy450/bboxy450-singularity/commit/ebc63bb248fb53bc342f181234a3e6c43d7f758f) on origin/main. python3 docs/den/verify_graph_focus.py exited 0 at all three viewport sizes. The centered graph and role groups replace the ledger bypass and filename-only filtering.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T06:05:47.872Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 docs/den/verify_graph_focus.py\",\"evidence\":[{\"criterion\":\"Landed centered viewer\",\"reference\":\"/Users/feral/.bboxy450-harness/sessions/01MB5AG2XBFE90G77R3M5C0W76/python/01MB5B6FQEGZGXC3BCMVXJXKCW.stdout passed 1280x900, 390x780, 320x620\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:045581751248598005ce66abc8c9c3ec4c614a2130a2eb8002f76de6016758f3\",\"frontmatter_digest\":\"sha256:b120e462e7a4417457e007ff75ff6d3accfb5d4687f5c15c9fdf275314f4b31b\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"WxGmZ96s8XwH4VPliHUnb9Wnrepsia1ALWNotd13gw+iwniwhHfp4am0Oh8h/r0APy+smrrPWSdPn9/CDHWyDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14423\",\"event\":{\"id\":\"01MB5B8QWDZ50WF2CQ6546CF4T\",\"sequence\":14423,\"hash\":\"d03fbbb01eeff55c5cf08969a4c878c3cf54d19b5f96283adcb90cb2279117ee\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

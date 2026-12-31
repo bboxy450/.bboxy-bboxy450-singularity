@@ -1,0 +1,79 @@
+module tasks.`2026-12-30-den-purpose-singularity`
+
+task DenPurposeSingularity {
+  title "Make Singularity emit the same purpose-first Den graph protocol and teach it in the paper"
+  verify $ cargo nextest run -p bboxy450-den --lib -E 'test(graph)'
+  paths "crates/bboxy450-den/src/graph.rs", "crates/bboxy450-den/README.md", "docs/den/paper.md"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Make Singularity emit the same purpose-first Den graph protocol and teach it in the paper
+    Singularity assigned worktree only 1.5 GiB. Follow [[tasks/2026-12-30-den-purpose-protocol]] exactly: additive name (record identifier), title (explicit title else name), purpose (intent else title) on Den record nodes, existing id/links/digest/steps and inert values intact. Align with standalone /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/src/graph.rs (read only, parallel edits, do not copy unrelated differences). Verify compatibility, repeated labels and filename changes. Update README and docs/den/paper.md: central thing and directed links/dependencies first, purpose then details for any selection, source location last. Company example customer promise to role, service, recorded transaction, evidence vs fresh observation. Keep paper build checks intact. No renderer, website or shared KB edits. Read [[specs/philosophy]].
+    Allowed paths ['crates/bboxy450-den/src/graph.rs', 'crates/bboxy450-den/README.md', 'docs/den/paper.md']. Verify cargo nextest run -p bboxy450-den --lib -E 'test(graph)'. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5AHDDE1R6RFCPEKA5T71AX
+
+    Den record nodes now expose name, title and purpose. The graph check went from exit 100 on missing name to exit 0 with 5/5 passing. Removed the source-only payload and documented directed links, purpose and source reveal through a refund example. Paper and license checks passed. Signed local commit 9d209b31bf7d7168a1900b74fd164f5373206aff.
+
+    ```json
+    {
+      "op_id": "01MB5ARJF789GSCD2DFVFVJJQR",
+      "commit": "9d209b31bf7d7168a1900b74fd164f5373206aff",
+      "report": "[[reports/2026-12-30-den-purpose-singularity.den]]",
+      "verify_result": {
+        "command": "cargo nextest run -p bboxy450-den --lib -E 'test(graph)'",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Record protocol and selection order",
+            "reference": "graph.rs:242,287 filename, links, digest, label collision and inert data controls. README.md:210 and paper.md:99. make den-paper exited 0."
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AHDDE1R6RFCPEKA5T71AX
+
+    All five graph tests passed on signed [landed commit](https://github.com/bboxy450/bboxy450-singularity/commit/fdeb95e4947e6e10f560f2d0214cc860bf5deece) with exit 0. Replaced the source-only record payload with name, title and purpose alongside source. The three scoped files match the original patch. No further edits.
+
+    ```json
+    {
+      "op_id": "01MB5B367SYHF7KW559TT987R8",
+      "commit": "fdeb95e4947e6e10f560f2d0214cc860bf5deece",
+      "report": "[[reports/2026-12-30-den-purpose-singularity-landed.den]]",
+      "verify_result": {
+        "command": "cargo nextest run -p bboxy450-den --lib -E 'test(graph)'",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Landed graph protocol",
+            "reference": "graph.rs:242,287 nextest 5bfe385e-dbf5-420c-8785-01d56c0f85ce passed 5/5 on fdeb95e49. Scoped diff empty."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AHDDE1R6RFCPEKA5T71AX\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5B43XWSE9AP1ME7EWBZMQZ\"}"
+    created = json"\"2026-12-31T05:52:21.935Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5AG3C4EJQ4SMWC3J6DDWBX\""
+    number = json"1794292861629737"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"make land rebased your signed patch and passed 41/41 on origin/main. Report is pinned to old 9d209b31b. Rerun task verify on your current landed HEAD fdeb95e49 and resubmit with that commit, without further edits.\"}"
+    report = json"{\"commit\":\"fdeb95e4947e6e10f560f2d0214cc860bf5deece\",\"op_id\":\"01MB5B367SYHF7KW559TT987R8\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-den-purpose-singularity-landed.den]]\",\"reported_by\":\"seat:01MB5AHDDE1R6RFCPEKA5T71AX\",\"summary\":\"All five graph tests passed on signed [landed commit](https://github.com/bboxy450/bboxy450-singularity/commit/fdeb95e4947e6e10f560f2d0214cc860bf5deece) with exit 0. Replaced the source-only record payload with name, title and purpose alongside source. The three scoped files match the original patch. No further edits.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T06:03:18.173Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"cargo nextest run -p bboxy450-den --lib -E 'test(graph)'\",\"evidence\":[{\"criterion\":\"Landed graph protocol\",\"reference\":\"graph.rs:242,287 nextest 5bfe385e-dbf5-420c-8785-01d56c0f85ce passed 5/5 on fdeb95e49. Scoped diff empty.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:43b975d2bbb1fb1221b81d06717e3b0c51c80596f72d16a5699ea80c4d18a6e2\",\"frontmatter_digest\":\"sha256:54661e4a41b016d2defa6746c2bef74c069c71430671a05da4464c4dce2eafea\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"+Mm+z0zpqqvld1USVc8aJmiTrwopcjK2cg61aw1Jkw07d3c/JFsLtEuH0Iwb3qdMjC5JyzeTgNwIy3bUsQcmAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14402\",\"event\":{\"id\":\"01MB5B45DJFWHVJ1T8N712MNPJ\",\"sequence\":14402,\"hash\":\"2d9027fe86341be8592c28281f578a8f8db394d0f81ad144e8ea128fd967c2fd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
