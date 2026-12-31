@@ -1,9 +1,9 @@
 ---
 authorship:
   kind: seat
-  process_generation: '1'
-  public_key: Is32yTS3iG8TaOk6AwJDoTwlVCahZcLBogala3Dw6+I=
-  signer: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+  process_generation: '2'
+  public_key: xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=
+  signer: seat:01MB47KP1NEN0X595SZBDK9A7S
 created: 2026-11-09T20:28:39Z
 created_by: seat:01M79HGAW321GYNK8468FYN4K9
 id: 01M70ZZ9RB43H8ABQCN1Q530YJ
@@ -17,18 +17,18 @@ number: 93377961366305
 status: decided
 title: 'philosophy — our stand: against bloat and die, stop building piano tops, DOS not Linux, recreational programming first'
 type: spec
-updated: 2026-12-29T20:58:38.608Z
-updated_by: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
+updated: 2026-12-31T05:57:38.410Z
+updated_by: seat:01MB47KP1NEN0X595SZBDK9A7S
 provenance:
-  digest: sha256:73b09d24d5454468308383126d89e821c1b190fa8f3565bdd23f85729503e17a
-  frontmatter_digest: sha256:aef8393755babc9e5f75cbf5d3db6077b7232eff9a3378f7e86a34138f93228f
-  signer: seat:01MB1P8KZ12P7N1NQAFG2QPV3E
-  sig: 3ix8+MlwHdZDmfJdLfDARifsALgW+j2TqCJAQgeC7O5C9E4E3S/fvFaIJUDIATklDr22/YbyioypCqlefiF5Dg==
-  log: bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/12224
+  digest: sha256:5a08fa6ea9d2af0c2c02b22110b900e235aee21c485bf858e353b308af71189b
+  frontmatter_digest: sha256:f12e94b1662246d7ce57984761581a54fd9e493db134aa041bd2c4efa7333ec6
+  signer: seat:01MB47KP1NEN0X595SZBDK9A7S
+  sig: D5qbXWt8cSL+c1u2FoYxXE3W4qXjCpSDk9sy81yi0djc5ZpUwuM3xPDUo7Oz1gVsh26Ls62HiFmvK2w8O4j0Bg==
+  log: bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14336
   event:
-    id: 01MB1SJ4T0WZJA155M4M60CTDB
-    sequence: 12224
-    hash: 966e4f5b2ab144ea70e8d0290a2fb6ed8f564ee9b1df24403033460006197f56
+    id: 01MB5ASSKNW90W3CER3Q9NEHKK
+    sequence: 14336
+    hash: e422b3fb296869c73827fc32820843127a34e59ae4f13f0da70278296122ba97
 ---
 # Philosophy: our stand
 
@@ -51,6 +51,16 @@ Keep the language permissive and evolving. Preserve unfamiliar fields. Encourage
 Make every consequential claim traceable. Keep the question, the selected source, its revision or digest, the decision and the resulting evidence connected. Follow the links in either direction. When evidence changes, show which conclusions need another look. Someone should be able to reproduce the result, challenge its assumptions or fork the idea without reconstructing a conversation.
 
 Make claims verifiable and, where possible, provable. Name the assumptions and bounds. Show the counterexample a check rejects. A successful run witnesses one execution. Exhaustive exploration covers the stated model within its bounds. A proof establishes its stated theorem. Preserve those distinctions as Den grows.
+
+### Show the thing and its relationships first
+
+Start a Den view with the thing someone came to understand. Put it at the center. Draw what it needs and what depends on it. Let a person or an agent follow any connection and make that neighbor the new center. Keep the route back.
+
+Give each thing a human name and say what it is for. Explain the relationship separately. A pressure gauge measures pressure. A repair shop needs it to check a tire before handing the bicycle back. A receipt can establish that the customer paid. It cannot establish that the gauge was calibrated.
+
+Show the selected thing’s purpose before its details. Put filenames, paths, hashes and source lines in the last layer, available on request. A file move may change a binding. It should leave a reader’s understanding of the business intact. Two things can share a title. Keep their identities distinct.
+
+State what the evidence supports. An unread link is a reference. A missing purpose is unknown. Preserve disagreements and distinguish a recorded result from a fresh observation. Listing an operation grants no authority to perform it.
 
 ## Technical divination
 
