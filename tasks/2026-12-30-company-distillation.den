@@ -1,0 +1,79 @@
+module tasks.`2026-12-30-company-distillation`
+
+task CompanyDistillation {
+  title "Distill a company from evidence into a navigable, checked Den graph"
+  verify $ python3 -m unittest discover -s tests -p test_company_distillation.py -v
+  paths "grimoire/company-distillation/", "README.md", "tests/test_company_distillation.py"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Distill a company from evidence into a navigable, checked Den graph
+    Use dedicated public bboxy450-grimoire checkout /Users/feral/mydev/eden-grimoire-01MB4MMA at bd17579 (sole writer, NOT launch repo), max 250 MiB. Official discoverable spell company-distillation.den, README index, companion per CONTRIBUTING.md, portable offline executable with synthetic business evidence, actual generated .den graph checked by Den (read-only CLI /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den check and graph) and headless tests. Accept other company inputs. Distill purpose, offers, customers, roles, workflows, software/physical assets, money flows, controls and dependencies into linked records with source references, unknowns and conflicts. Trace a customer promise to owner, app, backend and transaction. Explicitly separate observed, inferred and unknown. Nodes usable by agents (kind, safe locator, operations as data), no secrets or real effects. Evidence changes alter graph, test missing, contradictory and dangling claims. Aim for a small useful worked example people can adapt, not a taxonomy. Link [[tasks/2026-12-30-den-artifact-graph]].
+    Allowed paths ['grimoire/company-distillation/', 'README.md', 'tests/test_company_distillation.py']. Verify python3 -m unittest discover -s tests -p test_company_distillation.py -v. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5A6W2R23MKXWAVCPZSGSDA
+
+    Wheelhouse’s promise traces through repair to the mechanic, checkout, Orders and receipt. Den checked 12 records and compiled 11 nodes. All six tests passed with E_DEN set. Added the offline CSV spell and removed unsupported prompt fields and temporary graphs. Signed external commit 0f116bc remains local.
+
+    ```json
+    {
+      "op_id": "01MB5AFKZ084G791E1EY24F50K",
+      "commit": null,
+      "report": "[[reports/2026-12-30-company-distillation.den]]",
+      "verify_result": {
+        "command": "python3 -m unittest discover -s tests -p test_company_distillation.py -v",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Den graph and controls",
+            "reference": "/Users/feral/.bboxy450-harness/sessions/01MB5A71GSSEKYCD33SY7ZEK2N/python/01MB5AD3GQ61M08FBR9XWVQ1TA.stderr"
+          }
+        ]
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5A6W2R23MKXWAVCPZSGSDA
+
+    The compiled company now reads “Wheelhouse keeps commuters riding” and points to charter-1. Titles and intents distinguish inference, unknowns and conflicting evidence without choosing an amount. Removed repeated source IDs and reused one compiler check for both graphs. All seven targeted tests and 15 suite tests passed. Signed correction 79ef784 stays local.
+
+    ```json
+    {
+      "op_id": "01MB5AP223CBAQCZ04BCAAE8WG",
+      "commit": null,
+      "report": "[[reports/2026-12-30-company-distillation-titles.den]]",
+      "verify_result": {
+        "command": "python3 -m unittest discover -s tests -p test_company_distillation.py -v",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Compiled titles, intents and unresolved evidence",
+            "reference": "/Users/feral/.bboxy450-harness/sessions/01MB5A71GSSEKYCD33SY7ZEK2N/python/01MB5AMEWTKHA3JPRVK5TDT7DZ.stderr"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5A6W2R23MKXWAVCPZSGSDA\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5AV74BS8F664NCB5H89H63\"}"
+    created = json"\"2026-12-31T05:46:56.257Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5A65EY3133BFNPYMKKBA1T\""
+    number = json"1794292861629727"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"User clarified graph protocol. Generated recipes currently omit title and intent, so the central company would just say company. Emit human title and useful intent derived from evidence, keep unknown/conflicting states visible without selecting a winner, test these in the compiled example and update guide. No new required columns. Add a short concrete guide to going from ordinary business evidence to this sheet. Keep existing checks. Submit corrected report.\"}"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5AP223CBAQCZ04BCAAE8WG\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-company-distillation-titles.den]]\",\"reported_by\":\"seat:01MB5A6W2R23MKXWAVCPZSGSDA\",\"summary\":\"The compiled company now reads “Wheelhouse keeps commuters riding” and points to charter-1. Titles and intents distinguish inference, unknowns and conflicting evidence without choosing an amount. Removed repeated source IDs and reused one compiler check for both graphs. All seven targeted tests and 15 suite tests passed. Signed correction 79ef784 stays local.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:58:27.824Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 -m unittest discover -s tests -p test_company_distillation.py -v\",\"evidence\":[{\"criterion\":\"Compiled titles, intents and unresolved evidence\",\"reference\":\"/Users/feral/.bboxy450-harness/sessions/01MB5A71GSSEKYCD33SY7ZEK2N/python/01MB5AMEWTKHA3JPRVK5TDT7DZ.stderr\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:dc36dbec7cb4bde9dac6d71a39e25d7d2cd5e7da59c4874ec3d43776ee444f57\",\"frontmatter_digest\":\"sha256:3062b8ecd102ae83e9a0f1c90ca8d39f49dcec20026a5274a739ac678f327d61\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"x8LOOHXgiLkgtu0PzjjADzaRJ9BfuS/EGfyEaQLnen7siuQUwZIf+GOHjyx7evuUWd+Puu/Wdm+7+QWKqUhVBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14355\",\"event\":{\"id\":\"01MB5AV9Y3HXJEWF5Q4D399ZFB\",\"sequence\":14355,\"hash\":\"33a00882a7a92225e79e24ecd344f7280ef235207f91f27845a60d1a01ea6f1d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

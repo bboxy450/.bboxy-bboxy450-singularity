@@ -1,0 +1,69 @@
+module tasks.`2026-12-30-den-philosophy-creativity`
+
+task DenPhilosophyCreativity {
+  title "Explore purpose-first navigation of 49 dependencies"
+  verify $ git show HEAD:docs/den/public/den-view.js
+  paths "reports/"
+  brief """
+    ROLE: CREATIVITY
+    Outcome: Explore purpose-first navigation of 49 dependencies. Assigned Singularity workspace read-only, report only <10 MiB. Verify git show HEAD:docs/den/public/den-view.js. Read [[specs/philosophy]] and [[tasks/2026-12-30-den-purpose-protocol]]. Screenshot: 138 models, 138 contracts, 49 dependencies then buried Related records Audio.den Cef.den Den.den. Central thing and links first, purpose and details per selection, filenames last. Consider companies, wallets and decisions too. Generate ten candidate designs from other fields, return strongest two with diagram and phone test. No implementation or external effects. Local report and task_report only.
+
+    ## Report from seat:01MB5AJG400Y22Q3FV54DY9QFQ
+
+    Ten navigation shapes from other fields, two picks, each with a diagram, plus one phone test for both. Finding: "49 dependencies" is a noun with no verb. den-view.js gives the large pane to a file ledger (lines 157-160), folds Models/Contracts/Dependencies into closed count summaries (190-193) and lists related records as bare filenames last (194-199). Pick one, the Playbill (theatre programme): each link is written role first, name second, one row per role, filename behind a Source row; three roles (runs on, is built with, is tested with) already exist in atlas.py:51-56 and need no authoring. Pick two, the Line map (transit map): a purpose is a line that runs through several records, with a vertical strip per line on a phone; it needs shared purpose names, so it follows the Playbill. Both are mapped to companies, wallets and decisions. Phone test at 390x780 has seven checks; the sharp one is that renaming Audio.den must leave the first screen unchanged. Open decision for the Oracle: purpose on the edge (why this record needs that one) is outside the purpose-protocol task, which only adds purpose to nodes. Not checked: the screenshot itself was not available to this seat, the per-role split of the 49 was not counted, and whether a Den link can carry a role without a language change was not tested. No code changed, no commit, worktree clean at db1aec634.
+
+    ```json
+    {
+      "op_id": "01MB5AP5AY5BBTG1Y4WR9CX5QD",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-philosophy-creativity.den]]",
+      "verify_result": {
+        "command": "git show HEAD:docs/den/public/den-view.js",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Ten candidate designs from other fields",
+            "reference": "reports/2026-12-30-den-philosophy-creativity.den#ten-candidates"
+          },
+          {
+            "criterion": "Strongest two with diagram",
+            "reference": "reports/2026-12-30-den-philosophy-creativity.den#pick-one-the-playbill and #pick-two-the-line-map"
+          },
+          {
+            "criterion": "Phone test",
+            "reference": "reports/2026-12-30-den-philosophy-creativity.den#phone-test"
+          },
+          {
+            "criterion": "Companies, wallets and decisions considered",
+            "reference": "subject tables under both picks"
+          },
+          {
+            "criterion": "No implementation or external effects",
+            "reference": "git status clean at db1aec634; commits: []"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AJG400Y22Q3FV54DY9QFQ\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5ATZT3Y5B1KDC6GC9HP7SX\"}"
+    created = json"\"2026-12-31T05:53:31.493Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5AJ79696PX0FJF8FZ5YP23\""
+    number = json"1794292861629742"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5AP5AY5BBTG1Y4WR9CX5QD\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-30-den-philosophy-creativity.den]]\",\"reported_by\":\"seat:01MB5AJG400Y22Q3FV54DY9QFQ\",\"summary\":\"Ten navigation shapes from other fields, two picks, each with a diagram, plus one phone test for both. Finding: \\\"49 dependencies\\\" is a noun with no verb. den-view.js gives the large pane to a file ledger (lines 157-160), folds Models/Contracts/Dependencies into closed count summaries (190-193) and lists related records as bare filenames last (194-199). Pick one, the Playbill (theatre programme): each link is written role first, name second, one row per role, filename behind a Source row; three roles (runs on, is built with, is tested with) already exist in atlas.py:51-56 and need no authoring. Pick two, the Line map (transit map): a purpose is a line that runs through several records, with a vertical strip per line on a phone; it needs shared purpose names, so it follows the Playbill. Both are mapped to companies, wallets and decisions. Phone test at 390x780 has seven checks; the sharp one is that renaming Audio.den must leave the first screen unchanged. Open decision for the Oracle: purpose on the edge (why this record needs that one) is outside the purpose-protocol task, which only adds purpose to nodes. Not checked: the screenshot itself was not available to this seat, the per-role split of the 49 was not counted, and whether a Den link can carry a role without a language change was not tested. No code changed, no commit, worktree clean at db1aec634.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:58:18.856Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git show HEAD:docs/den/public/den-view.js\",\"evidence\":[{\"criterion\":\"Ten candidate designs from other fields\",\"reference\":\"reports/2026-12-30-den-philosophy-creativity.den#ten-candidates\"},{\"criterion\":\"Strongest two with diagram\",\"reference\":\"reports/2026-12-30-den-philosophy-creativity.den#pick-one-the-playbill and #pick-two-the-line-map\"},{\"criterion\":\"Phone test\",\"reference\":\"reports/2026-12-30-den-philosophy-creativity.den#phone-test\"},{\"criterion\":\"Companies, wallets and decisions considered\",\"reference\":\"subject tables under both picks\"},{\"criterion\":\"No implementation or external effects\",\"reference\":\"git status clean at db1aec634; commits: []\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:caa8639811d099db3796900c2552fc52c72d83113dfa8334cac8ef776e6075ef\",\"frontmatter_digest\":\"sha256:c9f4dc4d0e92c4953d562bb369e8706c31eb034c02a43e741a6b193642c6e703\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"83KJjXU0aNiSehOxOFHKIMC7v+pGBgKutq0ChFktwoESeHdF574zUDJgyD5qVe9eaRvj7AKHEJ39aVzi613FDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14351\",\"event\":{\"id\":\"01MB5AV136V1XSDTZWEHY7GAX7\",\"sequence\":14351,\"hash\":\"b153082b4bcec913a11db0752eb8b4d2d24ed935a9bf60f745230e0fb2898c6c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

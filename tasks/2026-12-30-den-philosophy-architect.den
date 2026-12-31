@@ -1,0 +1,61 @@
+module tasks.`2026-12-30-den-philosophy-architect`
+
+task DenPhilosophyArchitect {
+  title "Specify what a Den graph means independent of storage"
+  verify $ git show HEAD:crates/bboxy450-den/src/graph.rs
+  paths "reports/"
+  brief """
+    ROLE: ARCHITECT
+    Outcome: Specify what a Den graph means independent of storage. Assigned Singularity workspace read-only, report only <10 MiB. Verify git show HEAD:crates/bboxy450-den/src/graph.rs. Read [[specs/philosophy]] and [[tasks/2026-12-30-den-purpose-protocol]]. Screenshot: 138 models, 138 contracts, 49 dependencies then buried Related records Audio.den Cef.den Den.den. Central thing and links first, purpose and details per selection, filenames last. Consider companies, wallets and decisions too. Return concise semantic contract, counterexample and acceptance probes. No implementation or external effects. Local report and task_report only.
+
+    ## Report from seat:01MB5AHZ5K105WEAVVHGV9TCPH
+
+    Den graph semantics specified as eight checkable rules (G1-G8): identity is kind + qualified name, not the locator; every entity carries purpose (intent, else title, else honest unknown); relations are typed triples in one namespace with unread targets marked; views order entity, relations, details, then source on reveal; additive to today's JSON. Counterexample observed: one decision record compiled under two filenames gives two node ids with the same sha256, no name or purpose on the node, and link edges that cannot tell an existing Wallet.den from a missing Nowhere.den. Eight acceptance probes with broken controls. No new kind needed for companies or wallets; the missing piece is a relation on link. No commit, no workspace change; probe build output removed.
+
+    ```json
+    {
+      "op_id": "01MB5APG7S338SDVAA88CY0CE3",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-graph-meaning-independent-of-storage.den]]",
+      "verify_result": {
+        "command": "git show HEAD:crates/bboxy450-den/src/graph.rs",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "semantic contract",
+            "reference": "reports/2026-12-30-den-graph-meaning-independent-of-storage.den#contract"
+          },
+          {
+            "criterion": "counterexample",
+            "reference": "reports/2026-12-30-den-graph-meaning-independent-of-storage.den#counterexample"
+          },
+          {
+            "criterion": "acceptance probes",
+            "reference": "reports/2026-12-30-den-graph-meaning-independent-of-storage.den#acceptance-probes"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AHZ5K105WEAVVHGV9TCPH\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5ATTB37FMJYED205F1RKCE\"}"
+    created = json"\"2026-12-31T05:53:14.344Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5AHPG09EEA34XRP4Z6YXHB\""
+    number = json"1794292861629739"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5APG7S338SDVAA88CY0CE3\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"architect\"},\"report\":\"[[reports/2026-12-30-den-graph-meaning-independent-of-storage.den]]\",\"reported_by\":\"seat:01MB5AHZ5K105WEAVVHGV9TCPH\",\"summary\":\"Den graph semantics specified as eight checkable rules (G1-G8): identity is kind + qualified name, not the locator; every entity carries purpose (intent, else title, else honest unknown); relations are typed triples in one namespace with unread targets marked; views order entity, relations, details, then source on reveal; additive to today's JSON. Counterexample observed: one decision record compiled under two filenames gives two node ids with the same sha256, no name or purpose on the node, and link edges that cannot tell an existing Wallet.den from a missing Nowhere.den. Eight acceptance probes with broken controls. No new kind needed for companies or wallets; the missing piece is a relation on link. No commit, no workspace change; probe build output removed.\",\"verify_revision\":0}"
+    role = json"\"architect\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:58:13.299Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git show HEAD:crates/bboxy450-den/src/graph.rs\",\"evidence\":[{\"criterion\":\"semantic contract\",\"reference\":\"reports/2026-12-30-den-graph-meaning-independent-of-storage.den#contract\"},{\"criterion\":\"counterexample\",\"reference\":\"reports/2026-12-30-den-graph-meaning-independent-of-storage.den#counterexample\"},{\"criterion\":\"acceptance probes\",\"reference\":\"reports/2026-12-30-den-graph-meaning-independent-of-storage.den#acceptance-probes\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f929462f017e885cffcf3446212df201b52787d3cbc4c9c9ad6db33efbee56ff\",\"frontmatter_digest\":\"sha256:4264fc34be0faf01467712bf2d97b3f2672069c3d3001eeb9c8379d68840505e\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"hIedWCucPbqEApjKlGarWaF/LmXp1+xqZciEv6C2przLxdz2FHBDiaOVFMNB7hgMSs7qVi3hEXpsHhUjzqCLBw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14347\",\"event\":{\"id\":\"01MB5ATVNS3Q3A785TAQC0YV33\",\"sequence\":14347,\"hash\":\"17c0dc0b36de93df74ff4cb5ba09ff87578fbbd07c5dc66d2df84f117a2b63c1\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

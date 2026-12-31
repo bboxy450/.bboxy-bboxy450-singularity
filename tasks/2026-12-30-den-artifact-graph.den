@@ -1,0 +1,28 @@
+module tasks.`2026-12-30-den-artifact-graph`
+
+task DenArtifactGraph {
+  title "Find and inspect Den artifacts across processes"
+  verify $ make test-replay
+  paths "src/eden.rs", "src/eden/", "src/record.rs", "README.md", "SKILL.md", "replay_test.py", "Makefile", "verification/", "Observatory.den"
+  brief "ROLE: EXECUTOR\nOutcome: An agent in a new process can discover each completed inference as a named artifact, follow parents, read it and check a referenced local file against its recorded identity.\nWork exclusively in dedicated standalone bboxy450-den worktree /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7 at 1ec0af7, assigned solely to you, not the Singularity launch checkout. Allowed paths relative to that worktree ['src/eden.rs', 'src/eden/', 'src/record.rs', 'README.md', 'SKILL.md', 'replay_test.py', 'Makefile', 'verification/', 'Observatory.den']. Reuse target, max 2 GiB extra. Read ATTRIBUTION.md. Follow [[specs/philosophy]] and [[tasks/2026-12-30-den-run-snapshot]]. \nReuse validated compiled.den + receipts. No second registry. Use existing Den record syntax to let an answer describe anything via name, kind, locator, optional digest and advertised operations (data only). Every ordinary answer remains addressable. CLI with JSON list/get by run and node, human readable too. Demonstrate an agent following an edge and explicitly interacting via read-only local content check, matching, changed and missing. Confine to regular files within project, refuse traversal and symlinks. External handles opaque, never execute instructions, contact networks, print credentials or imply a live check. Keep replay offline and compatible. Document examples tangible and intangible, what you removed and limits. \nVerify make test-replay (extend real CLI regression first, including corrupt receipts, provider gone, safe failures), run make test and cargo nextest run --locked. Update formal controls for state changes. Signed local commit with Task trailer. No push, merge, release, spending or external operations. Report exact evidence with standalone commit in report body (Singularity metadata commit null).\n\n## Report from seat:01MB59XG83TN5CAFPGC0R2EN60\n\nOffline artifact discovery, parent reads and local SHA-256 checks passed make test-replay (exit 0). Kept verified nodes instead of discarding their metadata. Added no registry. Signed standalone commit and full evidence in [[reports/2026-12-30-den-artifact-graph.den]].\n\n```json\n{\n  \"op_id\": \"01MB5AAD5ME9QEB7YRB8GGYCHV\",\n  \"commit\": null,\n  \"report\": \"[[reports/2026-12-30-den-artifact-graph.den]]\",\n  \"verify_result\": {\n    \"command\": \"make test-replay\",\n    \"exit_code\": 0,\n    \"evidence\": [\n      {\n        \"criterion\": \"Discover and inspect completed inferences across processes\",\n        \"reference\": \"replay_test.py:52–141 followed a parent with provider removed, checked matching/changed/missing and refused damaged receipts, traversal, symlinks and opaque checks. make test and cargo nextest run --locked exited 0 (77 passed).\"\n      }\n    ]\n  }\n}\n```"
+
+  managed {
+    assignee = json"\"seat:01MB59XG83TN5CAFPGC0R2EN60\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5ABV9D1N4R1EK21029Q34W\"}"
+    created = json"\"2026-12-31T05:41:45.418Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB59WP0ZD0QM3PYBKZ32GCTW\""
+    number = json"1794292861629721"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5AAD5ME9QEB7YRB8GGYCHV\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-den-artifact-graph.den]]\",\"reported_by\":\"seat:01MB59XG83TN5CAFPGC0R2EN60\",\"summary\":\"Offline artifact discovery, parent reads and local SHA-256 checks passed make test-replay (exit 0). Kept verified nodes instead of discarding their metadata. Added no registry. Signed standalone commit and full evidence in [[reports/2026-12-30-den-artifact-graph.den]].\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:50:02.958Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test-replay\",\"evidence\":[{\"criterion\":\"Discover and inspect completed inferences across processes\",\"reference\":\"replay_test.py:52–141 followed a parent with provider removed, checked matching/changed/missing and refused damaged receipts, traversal, symlinks and opaque checks. make test and cargo nextest run --locked exited 0 (77 passed).\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:a9eacebe9b68762e82bd38f4ff03680fbf84f6dfa57142c0fdedd1645ecf0cdf\",\"frontmatter_digest\":\"sha256:699f4ba0257f6336f5882c21ca22d81d4664242b66ebcd6a2c5bd2e24252ca62\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"yB6SmBKZGxQPEfv4fo5v/dgBBqlR+sfVJyg3fURFIi2ORwumM3eu6ux8ad5Mn7OgN0ts3EoULoHZVAu0A3cyAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14254\",\"event\":{\"id\":\"01MB5ABWV38ES2F02HVFC127KC\",\"sequence\":14254,\"hash\":\"230f4b67406a2814543d5f436c2103c911ac7c803b00fed8a530bfce302bc59a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

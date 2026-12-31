@@ -1,0 +1,55 @@
+module tasks.`2026-12-30-singularity-den-artifacts`
+
+task SingularityDenArtifacts {
+  title "Discover and inspect checked Den artifact graphs from Singularity agents"
+  verify $ python3 -B scripts/test-grimoire.py
+  paths "scripts/grimoire.py", "scripts/test-grimoire.py", "scripts/test-grimoire-graph.py", "crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md", "Makefile", "docs/den/principles/", "verification/grimoire.rs", "verification/contracts.toml"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Discover and inspect checked Den artifact graphs from Singularity agents
+    Work in newly assigned Singularity worktree, max 300 MiB extra. Extend scripts/grimoire.py (the actual host referenced by grimoire_orient) and shipped agent guidance. Provide simple Python operations for agents to discover, inspect and follow checked artifacts and explicitly check local file state across sessions. Consume standalone e-den FILE --replay RUN --artifacts / --artifact NODE / --check-file NODE --json via safe explicit executable argument, argv only, timeout, fail closed, no fresh inference. Use read-only /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/target/debug/e-den and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Observatory.den in real scripted integration test. See [[tasks/2026-12-30-den-artifact-graph]]. Include native Grimoire checked outputs (current passed ports and parent identity, no invalidated values), reuse receipt validation, no second state or persistence. Preserve existing behavior. No heavy builds. Show real evidence for both hosts. Mention official company-distillation spell from [[tasks/2026-12-30-company-distillation]].
+    Allowed paths ['scripts/grimoire.py', 'scripts/test-grimoire.py', 'scripts/test-grimoire-graph.py', 'crates/bbt-mux/src/adapters/skills/bboxy450/SKILL.md', 'Makefile', 'docs/den/principles/', 'verification/grimoire.rs', 'verification/contracts.toml']. Verify python3 -B scripts/test-grimoire.py. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5A8G9SDQF1GTZ3HFE02PHC
+
+    Checked native ports and offline Den artifacts support parent reads. Verification exited 0 and all nine tests passed with E_DEN_ROOT, including file changes and receipt corruption. Removed the inline readiness status lookup and reused one predicate. Signed local commit only.
+
+    ```json
+    {
+      "op_id": "01MB5AHYZGATNSFEAQ4M3W1C7E",
+      "commit": "a376631279d2f18b82db12ff6f9728b0ea0f5ab7",
+      "report": "[[reports/2026-12-30-singularity-den-artifacts.den]]",
+      "verify_result": {
+        "command": "python3 -B scripts/test-grimoire.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Native and replay inspection",
+            "reference": "scripts/test-grimoire.py:30,93,166,189 and Observatory run R1798696336058915000 in the linked report"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5A8G9SDQF1GTZ3HFE02PHC\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5AZDH8Q4PVGS8A94HJ9Q7D\"}"
+    created = json"\"2026-12-31T05:47:38.659Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5A7EV70V8M6KBM5F2FDCN8\""
+    number = json"1794292861629728"
+    report = json"{\"commit\":\"a376631279d2f18b82db12ff6f9728b0ea0f5ab7\",\"op_id\":\"01MB5AHYZGATNSFEAQ4M3W1C7E\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-singularity-den-artifacts.den]]\",\"reported_by\":\"seat:01MB5A8G9SDQF1GTZ3HFE02PHC\",\"summary\":\"Checked native ports and offline Den artifacts support parent reads. Verification exited 0 and all nine tests passed with E_DEN_ROOT, including file changes and receipt corruption. Removed the inline readiness status lookup and reused one predicate. Signed local commit only.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T06:00:49.131Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 -B scripts/test-grimoire.py\",\"evidence\":[{\"criterion\":\"Native and replay inspection\",\"reference\":\"scripts/test-grimoire.py:30,93,166,189 and Observatory run R1798696336058915000 in the linked report\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8be3fe64932d3f13ddee76e30eaad678bb6ae899b7746909e06ecaa6218bfa42\",\"frontmatter_digest\":\"sha256:fd513cdec67982b91688a2452e01cfdb76f68af9b55b0731dba4520e3580d9b1\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"QC87Du/9S928b49wHHEu1MCViFHhf+7JkSQfjhaCr/H7J4tAdh2J4ShcvjblWgfDBkK6oBBV4RNtRKkMqSlVAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14375\",\"event\":{\"id\":\"01MB5AZKYTN94512A20412VQKC\",\"sequence\":14375,\"hash\":\"44f7aa16b58509d89c2576eb94ec5eddac63fe4aa0d6a0696433da64cde232c7\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

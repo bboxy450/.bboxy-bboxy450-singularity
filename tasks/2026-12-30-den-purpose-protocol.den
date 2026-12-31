@@ -1,0 +1,55 @@
+module tasks.`2026-12-30-den-purpose-protocol`
+
+task DenPurposeProtocol {
+  title "Expose what a Den node is for before showing where it is stored"
+  verify $ make test-replay && cargo nextest run --locked
+  paths "src/graph.rs", "src/graph/", "README.md", "SKILL.md", "Cargo.toml", "Cargo.lock", ".github/workflows/build.yml"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Expose what a Den node is for before showing where it is stored
+    Dedicated standalone /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7 sole writer at 790d999 (not Singularity launch repo), 1 GiB incremental. In compiled graph JSON expose additive name (record identifier), title (explicit title else name), purpose (explicit intent else title, preserve unknown honestly) on Den record nodes. Keep ids, edges, source, digest, bindings and old consumers. No implicit reads. Tests changing filenames, absent fields and multiple links. Document protocol and rendering order: center selected entity, show typed links/dependencies, purpose then details per selection, paths only on source reveal. Add link to official company-distillation spell. Update release config Cargo.toml + own Cargo.lock entry to 0.5.0, .github/workflows/build.yml add replay_test.py on Unix. Run make test too. Follow [[tasks/2026-12-30-den-artifact-graph]].
+    Allowed paths ['src/graph.rs', 'src/graph/', 'README.md', 'SKILL.md', 'Cargo.toml', 'Cargo.lock', '.github/workflows/build.yml']. Verify make test-replay && cargo nextest run --locked. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5ADZ8TGGA07TFNECAVV9ZD
+
+    Den record nodes now expose name, title and purpose across file moves. Removed the source-only record payload and reused parsed fields without reading links. Replay passed and all 78 tests passed.
+
+    ```json
+    {
+      "op_id": "01MB5AMZVS8B8YEDKWJQ1BR56Y",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-purpose-protocol.den]]",
+      "verify_result": {
+        "command": "make test-replay && cargo nextest run --locked",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Purpose and compatibility",
+            "reference": "src/graph.rs:281 checks two paths, four field sets, two links and source identity. Offline replay passed and nextest passed 78/78."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5ADZ8TGGA07TFNECAVV9ZD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5AVK2S21Y4CX6TRGRVK6E8\"}"
+    created = json"\"2026-12-31T05:50:52.489Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5ADBB4HSY3KS7XN3DHEDEC\""
+    number = json"1794292861629734"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5AMZVS8B8YEDKWJQ1BR56Y\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-den-purpose-protocol.den]]\",\"reported_by\":\"seat:01MB5ADZ8TGGA07TFNECAVV9ZD\",\"summary\":\"Den record nodes now expose name, title and purpose across file moves. Removed the source-only record payload and reused parsed fields without reading links. Replay passed and all 78 tests passed.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:58:49.497Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test-replay && cargo nextest run --locked\",\"evidence\":[{\"criterion\":\"Purpose and compatibility\",\"reference\":\"src/graph.rs:281 checks two paths, four field sets, two links and source identity. Offline replay passed and nextest passed 78/78.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c808aeaf016eca301c9e0e4549f3d965f05f1f2eb7bbbd0f616e77c885c81c67\",\"frontmatter_digest\":\"sha256:2651e09e47b8ee89fec609b45f30d1e54f879d5fdc4f7ba826d097e7f0fb4671\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"ip6yjflqeVlC+Uprvn20LWx7poGKMS0YnVvF48/a2wdGS1GImNfIAb5k6wExyDzuV2BWJv2LLMiwsWXlwlTtAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14359\",\"event\":{\"id\":\"01MB5AVZ5X0JKX14XDZV1BCZY5\",\"sequence\":14359,\"hash\":\"0e503ca322ec4a10353f84407b500cde0eb2b2b017b9fa3efcc2858fc6605465\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
