@@ -1,0 +1,87 @@
+module tasks.`2026-12-30-artifact-sites`
+
+task ArtifactSites {
+  title "Make the company graph and verified artifact workflow discoverable on both public sites"
+  verify $ make den-paper && sh site/build.sh
+  paths "docs/den/home.html", "docs/den/build.py", "docs/den/public/llms.txt", "docs/den/public/Observatory.den", "docs/den/verify_den_view.py", "site/index.html", "site/llms.txt", "site/site.js", "site/site.css", "site/verify_story.py"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Make the company graph and verified artifact workflow discoverable on both public sites
+    Assigned Singularity worktree only, max 500 MiB. Update den.bboxy450.lol for e-den v0.5.0 archives, signature and guide links, copy exact example from /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/Observatory.den. Explain named teams, checked handoffs, compiled graph and offline replay, discover/list/get/check-file using current /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/README.md syntax. Add a clear visible entry on bboxy450.lol and Den to official https://github.com/bboxy450/bboxy450-grimoire/tree/main/grimoire/company-distillation with concrete company example. Preserve Singularity app download at current published 0.3.30. No eyebrow text. Reuse layout and viewer. Test affected flows, desktop and phone via existing headless checks. No deploy. See [[tasks/2026-12-30-company-distillation]] and [[tasks/2026-12-30-den-artifact-graph]].
+    Allowed paths ['docs/den/home.html', 'docs/den/build.py', 'docs/den/public/llms.txt', 'docs/den/public/Observatory.den', 'docs/den/verify_den_view.py', 'site/index.html', 'site/llms.txt', 'site/site.js', 'site/site.css', 'site/verify_story.py']. Verify make den-paper && sh site/build.sh. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5AADC3CDE83ADVNZT5PG9T
+
+    Both local builds link to Wheelhouse and verified replay. The required build exited 0 and Chrome passed desktop and phone checks down to 320 px. Removed v0.4.0 links and loose archive checks, added e-den v0.5.0 links and the exact Observatory example, and retained the Singularity 0.3.30 download. Signed local commit only.
+
+    ```json
+    {
+      "op_id": "01MB5AJNJ2P57G65CBCRDSCTYE",
+      "commit": "63a21e7cef6bceae9915ab99003612bfd9c4e37b",
+      "report": "[[reports/2026-12-30-artifact-sites.den]]",
+      "verify_result": {
+        "command": "make den-paper && sh site/build.sh",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AADC3CDE83ADVNZT5PG9T
+
+    The integrated Wheelhouse and artifact replay pages passed Chrome and WebKit at four widths down to 320 px. The build, graph focus and story tests exited 0. Replaced obsolete inspector links and immediate file assertions with keyboard navigation in both directions and explicit Pinned source checks. Removed the fixed version in the archive test and verified the exact 0.3.30 URL from site.js. Signed locally, no deployment.
+
+    ```json
+    {
+      "op_id": "01MB5BBY2E913YRAV236RGFY9A",
+      "commit": "076246ad2478086b03195e3f1e4fd61d8be6c690",
+      "report": "[[reports/2026-12-30-artifact-sites-integrated.den]]",
+      "verify_result": {
+        "command": "make den-paper && sh site/build.sh",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AADC3CDE83ADVNZT5PG9T
+
+    Singularity’s download now targets 0.3.31. Replaced only 0.3.30 in site/site.js:4. The task build and exact archive URL checks at 1360, 390 and 320 px exited 0. Signed local commit 7a79b3448a05e05873699848e0a6c71b9234d2e7. No push or deployment.
+
+    ```json
+    {
+      "op_id": "01MB5HT0MCD5E125W582BN3CW7",
+      "commit": "7a79b3448a05e05873699848e0a6c71b9234d2e7",
+      "report": "[[reports/2026-12-30-artifact-sites-031.den]]",
+      "verify_result": {
+        "command": "make den-paper && sh site/build.sh",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AADC3CDE83ADVNZT5PG9T\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5JSGS7E0BQBBN21ZH2GZGP\"}"
+    created = json"\"2026-12-31T05:48:19.593Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5A8PGTJ2BABQQRT67G32FG\""
+    number = json"1794292861629730"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"Singularity 0.3.31 now published, signed tag and all three assets verified. Your workspace rebased atop this release. Supersede previous 0.3.30 constraint: change only site/site.js VERSION to 0.3.31. Run sh site/build.sh and uv run --offline --with playwright python site/verify_story.py, plus task verify. Commit signed locally on this rebased branch, no push/deploy. Report new SHA. Bubble viewer follows your branch separately.\"}"
+    report = json"{\"commit\":\"7a79b3448a05e05873699848e0a6c71b9234d2e7\",\"op_id\":\"01MB5HT0MCD5E125W582BN3CW7\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-artifact-sites-031.den]]\",\"reported_by\":\"seat:01MB5AADC3CDE83ADVNZT5PG9T\",\"summary\":\"Singularity’s download now targets 0.3.31. Replaced only 0.3.30 in site/site.js:4. The task build and exact archive URL checks at 1360, 390 and 320 px exited 0. Signed local commit 7a79b3448a05e05873699848e0a6c71b9234d2e7. No push or deployment.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T08:17:19.263Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make den-paper && sh site/build.sh\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:72721ab680a3c79c5ce0bedfc06e5767fccd27d8fd83299f26d6c5fc90c40830\",\"frontmatter_digest\":\"sha256:c9c45e164b760ff6ec075b1dbd9f14d45e729c048a28d600e54800676e7aa20a\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"NATqiC2TN44EPYj9iiAPIOOhwjQxy9QuvhSlvqWV8L5pNikb4X53A3aJkhOUIy6tZN4QgNO0Bh0IAiKvJnCxDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14481\",\"event\":{\"id\":\"01MB5JSJ0QCJKE7YFBXCSZPBQ9\",\"sequence\":14481,\"hash\":\"1824967d0a5d41548f8cf0d0fda29dc669068beac78abb1b325ee453f6ffb65d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

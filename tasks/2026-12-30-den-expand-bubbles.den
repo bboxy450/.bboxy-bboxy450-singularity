@@ -1,0 +1,72 @@
+module tasks.`2026-12-30-den-expand-bubbles`
+
+task DenExpandBubbles {
+  title "Explore linked Den documents as an expanding, pannable graph of bubbles without losing open branches"
+  verify $ python3 docs/den/verify_bubbles.py
+  paths "docs/den/public/den-view.js", "docs/den/verify_graph_focus.py", "docs/den/verify_den_view.py", "docs/den/verify_bubbles.py", "docs/den/atlas.py", "crates/bboxy450-den/atlas.html", "docs/den/paper.md"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Explore linked Den documents as an expanding, pannable graph of bubbles without losing open branches
+    Work in assigned Singularity workspace, base integrated website 076246ad2 (confirm before edits), max 1.2 GiB. User: click links in an open Den document to expand like bubbles in space, keep expanding, navigating and highlighting. Replace destructive navigation in the shared viewer with an actual spatial graph of round interactive nodes. Clicking a linked bubble reveals its neighbors in place, retaining other expanded branches and positions. Focus/hover emphasizes actual connections, click retains selection and purpose/details, enable persistent multi-highlight and individual unhighlight plus clearing, pan/zoom/touch, return to root/fit, collapse branches. Stable deduplication by resolved document, cycles and shared parents. Stay legible for 49 neighbors with no collisions. Smooth restrained motion, respect reduced motion and keyboard. Use existing colors, generous space, legible titles. Preserve prior source/download, ledger, steps/feed, history, incoming/outgoing direction and navigation on both sites. No eager crawling, no fetching arbitrary origins or executing records. Failure, duplicate and late loads including after close shouldn't destroy graph. Remove replaced lane navigation. Keep docs aligned. Real headless automated regression first (use uv Playwright as needed), desktop and mobile exercise A→B→C, branch retention, cycle, highlight toggle, pan/zoom, error path, source, reset. Update existing browser checks to preserve guarantees. Run make den-paper && sh site/build.sh and browser tests, keep local screenshots for review. No push/deploy. See [[tasks/2026-12-30-den-centered-view]] and [[tasks/2026-12-30-artifact-sites]].
+    Allowed paths ['docs/den/public/den-view.js', 'docs/den/verify_graph_focus.py', 'docs/den/verify_den_view.py', 'docs/den/verify_bubbles.py', 'docs/den/atlas.py', 'crates/bboxy450-den/atlas.html', 'docs/den/paper.md']. Verify python3 docs/den/verify_bubbles.py. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    Verification amendment. Keep view state ephemeral per open document. Test stale responses across close/reopen, A → B → A and collapse, and shared paths after collapsing one parent. For changed async lifecycle use the smallest applicable bounded formal contract with a broken control per AGENTS.md, reusing existing model machinery. Leave layout/geometry to Playwright. You may use up to 3 GiB extra. Report exact checks and scope. Keep screenshot evidence in your target directory for my review.
+
+    ## Report from seat:01MB5CDW95H6BVJENSEA1PB73F
+
+    Linked Den records now expand in place and retain open branches and highlights. `python3 docs/den/verify_bubbles.py` exited 0 at 1280, 390 and 320 px. Removed the scrolling lanes and per-link dialog reload. Both local builds passed browser checks. Yarn and TLC agreed on the selection guard and its broken control.
+
+    ```json
+    {
+      "op_id": "01MB5CXZ6PQKGBFZJ73FJG20T6",
+      "commit": "47a88c8741a376bf8506ae2c6791d285f7c025c6",
+      "report": "[[reports/2026-12-30-den-expand-bubbles.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_bubbles.py",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5CDW95H6BVJENSEA1PB73F
+
+    Rebased signed commit `bcb4ce3de43af6eac2e683d21fed60f1cd27aaff` passed `python3 docs/den/verify_bubbles.py` (exit 0) at 1280×900, 390×780 and 320×620. The persistent bubble graph replaces scrolling lanes. Clean worktree, no edits or push.
+
+    ```json
+    {
+      "op_id": "01MB5HYGX7FS8FX81AVWCKAPV0",
+      "commit": "bcb4ce3de43af6eac2e683d21fed60f1cd27aaff",
+      "report": "[[reports/2026-12-31-den-expand-bubbles-rebase.den]]",
+      "verify_result": {
+        "command": "python3 docs/den/verify_bubbles.py",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    allowed_paths = json"[\"docs/den/public/den-view.js\",\"docs/den/verify_graph_focus.py\",\"docs/den/verify_den_view.py\",\"docs/den/verify_bubbles.py\",\"docs/den/atlas.py\",\"crates/bboxy450-den/atlas.html\",\"docs/den/paper.md\",\"verification/den_view_model.rs\",\"verification/contracts.toml\",\"crates/bbt-yarn/examples/verify.rs\"]"
+    assignee = json"\"seat:01MB5CDW95H6BVJENSEA1PB73F\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5JW3YGSNY8C3AA1NQDGR4Z\"}"
+    created = json"\"2026-12-31T06:25:45.614Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5CD82NQQSS99VAS79ST65Z\""
+    number = json"1794292861629773"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"Your signed viewer patch was rebased onto the verified release and updated site links. Re-run python3 docs/den/verify_bubbles.py and report current signed SHA without editing code or pushing.\"}"
+    report = json"{\"commit\":\"bcb4ce3de43af6eac2e683d21fed60f1cd27aaff\",\"op_id\":\"01MB5HYGX7FS8FX81AVWCKAPV0\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-31-den-expand-bubbles-rebase.den]]\",\"reported_by\":\"seat:01MB5CDW95H6BVJENSEA1PB73F\",\"summary\":\"Rebased signed commit `bcb4ce3de43af6eac2e683d21fed60f1cd27aaff` passed `python3 docs/den/verify_bubbles.py` (exit 0) at 1280×900, 390×780 and 320×620. The persistent bubble graph replaces scrolling lanes. Clean worktree, no edits or push.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T08:18:44.480Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 docs/den/verify_bubbles.py\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:c28212e3e446bff70b2b60c8ff562ac14f193acc6fef0d28027f714529d6ac22\",\"frontmatter_digest\":\"sha256:82ffc0c6fcf0f736dc76f268608b199bcf7e020e90a1c54341e9524ebd075117\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"h/FlJIvMMnIHkZgKshkTMlJMLwx2/x49oR0oWCBIqsekv8cmCQEP0qunHCL0ykxc8bVlAEEtqt24/SIp/IM4BA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14485\",\"event\":{\"id\":\"01MB5JW57T90YV3VWRNACABG9M\",\"sequence\":14485,\"hash\":\"44d69e3232ed8a714abbcf902186a82f8320f9b9d37901f1cb7d76264d03544d\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

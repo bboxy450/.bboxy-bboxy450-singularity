@@ -1,0 +1,69 @@
+module tasks.`2026-12-30-singularity-031-release`
+
+task Singularity031Release {
+  title "Prepare the Singularity 0.3.31 app version for Den artifact inspection"
+  verify $ python3 -c 'import tomllib as t; n="bboxy450-term"; assert t.load(open("crates/"+n+"/Cargo.toml","rb"))["package"]["version"]=="0.3.31" and [p["version"] for p in t.load(open("Cargo.lock","rb"))["package"] if p["name"]==n]==["0.3.31"]'
+  paths "crates/bboxy450-term/Cargo.toml", "Cargo.lock"
+  brief """
+    ROLE: EXECUTOR
+    Outcome: Prepare the Singularity 0.3.31 app version for Den artifact inspection
+    New assigned Singularity worktree, 100 MiB, no builds. Change only bboxy450-term's package version and matching lock entry from 0.3.30 to 0.3.31 for [[tasks/2026-12-30-singularity-den-artifacts]] and [[tasks/2026-12-30-den-purpose-singularity]]. Verify before and after. Oracle integrates changes, runs complete release gate and publishes. Do not touch site (link moved only after release), do not tag.
+    Allowed paths ['crates/bboxy450-term/Cargo.toml', 'Cargo.lock']. Verify python3 -c 'import tomllib as t; n="bboxy450-term"; assert t.load(open("crates/"+n+"/Cargo.toml","rb"))["package"]["version"]=="0.3.31" and [p["version"] for p in t.load(open("Cargo.lock","rb"))["package"] if p["name"]==n]==["0.3.31"]'. Follow [[specs/philosophy]], read ATTRIBUTION.md. Add broken controls. Report what you removed. Signed local commit with Task trailer, no publication, push, deploy, spending or operator input. Submit task report with commit in report body and null metadata for external repos. Keep evidence and test output local for review.
+
+    ## Report from seat:01MB5AYR6VHQ57PR1NTYRRYXZ7
+
+    Singularity 0.3.31 passed the task check (exit 0). Replaced both 0.3.30 values in the bboxy450-term manifest and lock entry. The original tree and stale lock control each failed (exit 1). Signed local commit verified, worktree clean.
+
+    ```json
+    {
+      "op_id": "01MB5B2C8PEV52HJZZQWD34SWD",
+      "commit": "03b723eac5a3cd086c52e108ff6f4cccfbfbd497",
+      "report": "[[reports/2026-12-30-singularity-031-release.den]]",
+      "verify_result": {
+        "command": "python3 -c 'import tomllib as t; n=\"bboxy450-term\"; assert t.load(open(\"crates/\"+n+\"/Cargo.toml\",\"rb\"))[\"package\"][\"version\"]==\"0.3.31\" and [p[\"version\"] for p in t.load(open(\"Cargo.lock\",\"rb\"))[\"package\"] if p[\"name\"]==n]==[\"0.3.31\"]'",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+
+
+    ## Report from seat:01MB5AYR6VHQ57PR1NTYRRYXZ7
+
+    Singularity 0.3.31 passed the task assertion (exit 0) on clean HEAD 368069f933731dea731cad6b039f9cb59929c977. The manifest and sole bboxy450-term lock entry both replace 0.3.30. This supersedes the pre-rebase SHA. No source edits, builds or publication.
+
+    ```json
+    {
+      "op_id": "01MB5BCAFAGN4C0KC82N116BBD",
+      "commit": "368069f933731dea731cad6b039f9cb59929c977",
+      "report": "[[reports/2026-12-30-singularity-031-release-rebased.den]]",
+      "verify_result": {
+        "command": "python3 -c 'import tomllib as t; n=\"bboxy450-term\"; assert t.load(open(\"crates/\"+n+\"/Cargo.toml\",\"rb\"))[\"package\"][\"version\"]==\"0.3.31\" and [p[\"version\"] for p in t.load(open(\"Cargo.lock\",\"rb\"))[\"package\"] if p[\"name\"]==n]==[\"0.3.31\"]'",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB5AYR6VHQ57PR1NTYRRYXZ7\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"2\",\"public_key\":\"xc7BK981eYtgYjsP8au7ab4Syuf1dRV/+xgTG2CWdzc=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB5HX06R3QEQJD6XXQDDMTCA\"}"
+    created = json"\"2026-12-31T05:59:41.900Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5AXGZ6FQKFX5Q19M6CRFND\""
+    number = json"1794292861629758"
+    rejection = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"reason\":\"The signed release candidate was rebased onto the landed viewer. The patch is identical but report SHA 03b723e is superseded. Rerun only the read-only version assertion on 368069f933731dea731cad6b039f9cb59929c977 and resubmit for that commit. Do not edit, build or publish. Full release verification is already running.\"}"
+    report = json"{\"commit\":\"368069f933731dea731cad6b039f9cb59929c977\",\"op_id\":\"01MB5BCAFAGN4C0KC82N116BBD\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-singularity-031-release-rebased.den]]\",\"reported_by\":\"seat:01MB5AYR6VHQ57PR1NTYRRYXZ7\",\"summary\":\"Singularity 0.3.31 passed the task assertion (exit 0) on clean HEAD 368069f933731dea731cad6b039f9cb59929c977. The manifest and sole bboxy450-term lock entry both replace 0.3.30. This supersedes the pre-rebase SHA. No source edits, builds or publication.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T08:01:44.859Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 -c 'import tomllib as t; n=\\\"bboxy450-term\\\"; assert t.load(open(\\\"crates/\\\"+n+\\\"/Cargo.toml\\\",\\\"rb\\\"))[\\\"package\\\"][\\\"version\\\"]==\\\"0.3.31\\\" and [p[\\\"version\\\"] for p in t.load(open(\\\"Cargo.lock\\\",\\\"rb\\\"))[\\\"package\\\"] if p[\\\"name\\\"]==n]==[\\\"0.3.31\\\"]'\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:28edaea1f7fbb57aaca95b9c358af95257f5cbde06eacc0ed4f91dcbfbd70d8b\",\"frontmatter_digest\":\"sha256:2f75ccf55be852e8967728a5a4e03a8d2fc46899dc70e796c0bbaa4ccb1793c3\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"DUu9HbUvlDJl/hNaJMJbUSOQxKMnS2GhjTXlYG5MUSFem/l6EfeCeBBlSozGKL009ZpRXAJj2es3R624Iq6KBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14470\",\"event\":{\"id\":\"01MB5HX1GM3RXKVS04ZPE4C0GG\",\"sequence\":14470,\"hash\":\"6aefb03f09b5a1dff8c142f1dbeaa0ff777acc4dfbab50cfc4f72619898607af\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
