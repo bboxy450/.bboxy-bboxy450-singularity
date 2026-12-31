@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-body`
+
+task DenBody {
+  title "Render readable component bodies in Singularity atlas"
+  verify $ python3 verify_den_view.py
+  brief """
+    Outcome: present structured component bodies as readable coverage, source, dependency and file views. Acceptance: check Mermaid and larger records, desktop and mobile, keep source intact. Scope the shared viewer and its tests, deploy.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Replaced the raw component body view with file comparison, pinned sources, constraints, test names and coverage. Source remains exact.
+
+    ```json
+    {
+      "op_id": "01MB51PG005TQC2XYPZJYP8EB9",
+      "commit": "ec92f9499cde229cf140a41030e92ad5a5088d17",
+      "report": "[[reports/2026-12-30-den-body.den]]",
+      "verify_result": {
+        "command": "python3 verify_den_view.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Inspect a component without raw JSON",
+            "reference": "docs/den/public/den-view.js and verify_den_view.py. Python browser checks exit 0, Chrome production and WebKit locally at 1322, 1024, 390 and 320. Initial live search raced initialization, fixed test waits for input handler."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB51PNMCSBH7MHR6S865FNFT\"}"
+    created = json"\"2026-12-31T03:09:27.433Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB515STD2P8Y5849TWP008SM\""
+    number = json"1794292861629698"
+    report = json"{\"commit\":\"ec92f9499cde229cf140a41030e92ad5a5088d17\",\"op_id\":\"01MB51PG005TQC2XYPZJYP8EB9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-body.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Replaced the raw component body view with file comparison, pinned sources, constraints, test names and coverage. Source remains exact.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T03:18:41.147Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 verify_den_view.py\",\"evidence\":[{\"criterion\":\"Inspect a component without raw JSON\",\"reference\":\"docs/den/public/den-view.js and verify_den_view.py. Python browser checks exit 0, Chrome production and WebKit locally at 1322, 1024, 390 and 320. Initial live search raced initialization, fixed test waits for input handler.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1e51c419860e784be6b60c5760e60332877f106db211a8272c9ef50ffc3c4f20\",\"frontmatter_digest\":\"sha256:ef389f9602f59db32f803802ce64c7cdffd15fe8fd1fb2d31619f467e033ebe5\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"EwpRgZv1JNwTWIF/GnGyQ5JI07YC+4CQaJ4gf+LwB9f+xfs0wjC4Sg4Zqy6lzRxnjq2e8lV7pX8G6OoY57PFBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14124\",\"event\":{\"id\":\"01MB51PQVC3ANKWJV4VV58S98C\",\"sequence\":14124,\"hash\":\"a7003341d79759a05b53a939fbc11fdd78af2eb457ddbc2390df471b82079534\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

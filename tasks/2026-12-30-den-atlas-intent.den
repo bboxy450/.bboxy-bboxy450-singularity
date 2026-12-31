@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-atlas-intent`
+
+task DenAtlasIntent {
+  title "Make the standalone Singularity graph explain each part"
+  verify $ make den-paper
+  brief """
+    Outcome: express intent and boundaries in every generated Singularity Den component, linked graph and offline bundle. Acceptance: all records retain edges and answer why and what without code, website shows intent and checks boot. Scope atlas generation, website and tests.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Authored design goals and constraints directly in component recipes, System and Prompt. Rebuild keeps its grimoire intent.
+
+    ```json
+    {
+      "op_id": "01MB51P5SDTDJZ3WGC6B8JA8RP",
+      "commit": "ec92f9499cde229cf140a41030e92ad5a5088d17",
+      "report": "[[reports/2026-12-30-den-atlas-intent.den]]",
+      "verify_result": {
+        "command": "make den-paper",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Read intent from the graph offline",
+            "reference": "docs/den/atlas.py and intent.py. make den-paper exit 0, 56 nodes, 174 edges and 1389 Rust files. Public Singularity.zip cmp exit 0. No source checkout needed to read it."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB51PBP61VFKKRJCFYGYF0G6\"}"
+    created = json"\"2026-12-31T03:11:02.564Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB518PY4GPM90V411PSWR3PZ\""
+    number = json"1794292861629701"
+    report = json"{\"commit\":\"ec92f9499cde229cf140a41030e92ad5a5088d17\",\"op_id\":\"01MB51P5SDTDJZ3WGC6B8JA8RP\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-atlas-intent.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Authored design goals and constraints directly in component recipes, System and Prompt. Rebuild keeps its grimoire intent.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T03:18:29.979Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make den-paper\",\"evidence\":[{\"criterion\":\"Read intent from the graph offline\",\"reference\":\"docs/den/atlas.py and intent.py. make den-paper exit 0, 56 nodes, 174 edges and 1389 Rust files. Public Singularity.zip cmp exit 0. No source checkout needed to read it.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:331e623fea80449a5dcc0677c8a072dde924a8802ee862fb7c52c3e0dd169c75\",\"frontmatter_digest\":\"sha256:a134ca5c80d82346dde669f465121236ee4b1c8ed2cff3bbfc56a25941205620\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"e06Qvgt2cTvpH5BvrC30MP7dTvMVU96hssBaWFpaPJO3azrfHxWna8sv8tFJ0gM4Y7VdT2W70iE1NQnvnABZDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14116\",\"event\":{\"id\":\"01MB51PCY8F32Q4VZDHYHZQ7EF\",\"sequence\":14116,\"hash\":\"59e3066a237164a00ec86463db1a372f47ec6060d010f08c6981b2089fab7423\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

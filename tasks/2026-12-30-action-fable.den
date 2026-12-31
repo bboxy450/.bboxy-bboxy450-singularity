@@ -1,0 +1,67 @@
+module tasks.`2026-12-30-action-fable`
+
+task ActionFable {
+  title "Design the live system view of the ISO trace with Fable"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Use Claude Fable as configured. User requests a separate SYSTEM IN ACTION page for the real e-den CREATE BOOTABLE ISO run. Deliver an original concrete visual design and interactive sequence in the style of the actual Singularity desktop, distinguish from /live/ existing timeline. Read site/live, site/index.html, lab/live and retained /Users/feral/mydev/eden-iso-01MB4J84/target/live/den.log, events.jsonl, live-desktop.log, live-image.log, live-boot.log, bios.log and uefi.log. Check session boundaries and give a small ready-to-adapt HTML/CSS sketch in report plus explicit copy and compelling interaction based on observable detail. No uploads or raw log dumps, no product edits, report promptly through task_report. Scope read-only own checkout plus listed evidence, 30 MiB. Verify git rev-parse HEAD. Simplicity first, use existing primitives and name what to remove.
+
+    ## Report from seat:01MB518FEZHK4TQ7KFEJH6VB6R
+
+    Design only, no product edits, worktree clean. Proposal for /action/: the captured first frame is an empty Singularity desktop (SWARM 0, TASKS 0, CHAT 0/0), so the page is that desktop and the run fills it: three sessions become three seats, the Den checks become tasks, the six real messages become chat, and it ends by cross-fading to the real capture. Session boundaries from events.jsonl: Desktop 0.000 to 14.989 s, Image 15.124 to 21.289 s, Boot 21.434 to 112.172 s, gaps 0.135 and 0.145 s, no overlap, 22 records each. 111.789 of 112.172 s carry no harness event, which is what separates this page from the /live/ event scrubber. Main interaction: BIOS and UEFI guests aligned at kernel zero with a draggable hairline; UEFI trails by about 1 s at every step yet presents first (30.566 vs 34.560) because the BIOS first present waited 5631 ms. Report holds explicit copy, a 6.2 KB self-contained HTML/CSS/JS sketch rendered once headless (play, pause, ticks, chat, zoom worked), six alternatives, and what to remove. Two extractor risks: guest serial logs carry an internal note naming a .bboxy/research path (also in the ISO binary), and raw events hold home paths and IDs; take lines by allowlist. Not done: race, final cross-fade and hotspots are specified but not in the sketch; UEFI squashfs/hostname times not extracted; no mobile layout.
+
+    ```json
+    {
+      "op_id": "01MB51FP48DF3Y1GX4F3WX3MJW",
+      "commit": "b011da7c4e2311d7b2ba201b0c25fe738aaa49a9",
+      "report": "[[reports/2026-12-30-action-fable.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Session boundaries checked",
+            "reference": "events.jsonl ts_ms: 0.000-14.989, 15.124-21.289, 21.434-112.172 s; 66 records, 22 per session"
+          },
+          {
+            "criterion": "HTML/CSS sketch, ready to adapt",
+            "reference": "reports/2026-12-30-action-fable.den section Sketch; render artifact 01MB51DRX3MHCW2TCCWSBETM46"
+          },
+          {
+            "criterion": "Explicit copy and interaction from observable detail",
+            "reference": "reports/2026-12-30-action-fable.den sections Copy, Interaction"
+          },
+          {
+            "criterion": "No product edits",
+            "reference": "git status --porcelain empty at b011da7c4e2311d7b2ba201b0c25fe738aaa49a9"
+          },
+          {
+            "criterion": "Names what to remove",
+            "reference": "reports/2026-12-30-action-fable.den section Removed"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB518FEZHK4TQ7KFEJH6VB6R\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB51GV0F609S06968M6ZPZQ6\"}"
+    created = json"\"2026-12-31T03:10:47.502Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB518834BVX316RKA2WFG5VN\""
+    number = json"1794292861629700"
+    report = json"{\"commit\":\"b011da7c4e2311d7b2ba201b0c25fe738aaa49a9\",\"op_id\":\"01MB51FP48DF3Y1GX4F3WX3MJW\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-30-action-fable.den]]\",\"reported_by\":\"seat:01MB518FEZHK4TQ7KFEJH6VB6R\",\"summary\":\"Design only, no product edits, worktree clean. Proposal for /action/: the captured first frame is an empty Singularity desktop (SWARM 0, TASKS 0, CHAT 0/0), so the page is that desktop and the run fills it: three sessions become three seats, the Den checks become tasks, the six real messages become chat, and it ends by cross-fading to the real capture. Session boundaries from events.jsonl: Desktop 0.000 to 14.989 s, Image 15.124 to 21.289 s, Boot 21.434 to 112.172 s, gaps 0.135 and 0.145 s, no overlap, 22 records each. 111.789 of 112.172 s carry no harness event, which is what separates this page from the /live/ event scrubber. Main interaction: BIOS and UEFI guests aligned at kernel zero with a draggable hairline; UEFI trails by about 1 s at every step yet presents first (30.566 vs 34.560) because the BIOS first present waited 5631 ms. Report holds explicit copy, a 6.2 KB self-contained HTML/CSS/JS sketch rendered once headless (play, pause, ticks, chat, zoom worked), six alternatives, and what to remove. Two extractor risks: guest serial logs carry an internal note naming a .bboxy/research path (also in the ISO binary), and raw events hold home paths and IDs; take lines by allowlist. Not done: race, final cross-fade and hotspots are specified but not in the sketch; UEFI squashfs/hostname times not extracted; no mobile layout.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T03:15:29.178Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"Session boundaries checked\",\"reference\":\"events.jsonl ts_ms: 0.000-14.989, 15.124-21.289, 21.434-112.172 s; 66 records, 22 per session\"},{\"criterion\":\"HTML/CSS sketch, ready to adapt\",\"reference\":\"reports/2026-12-30-action-fable.den section Sketch; render artifact 01MB51DRX3MHCW2TCCWSBETM46\"},{\"criterion\":\"Explicit copy and interaction from observable detail\",\"reference\":\"reports/2026-12-30-action-fable.den sections Copy, Interaction\"},{\"criterion\":\"No product edits\",\"reference\":\"git status --porcelain empty at b011da7c4e2311d7b2ba201b0c25fe738aaa49a9\"},{\"criterion\":\"Names what to remove\",\"reference\":\"reports/2026-12-30-action-fable.den section Removed\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:cf45adadbfe3a5f51427096704f9f9cce8f46c7795dcc88ebe4e8fb860cfe393\",\"frontmatter_digest\":\"sha256:116498e8737d19a3dae9c79377306d9da4d29fc020910d7fa4e019e580272c8b\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"yJI9hNuhdfRMjd5fBjoub0JDF4yi91gZPZFf4YaVrPtewFSj9U53mjBOpEuT3S1V/Q+d56TDQ6Zvx0K4Ii8mBQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14100\",\"event\":{\"id\":\"01MB51GWDG80WGKWMJ1R7DF6TS\",\"sequence\":14100,\"hash\":\"d43aac89f9f6ee3a333acf3d55bb374169c37d7851674c318e9b3e6c7ca8e022\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

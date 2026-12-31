@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-iso-system-action`
+
+task IsoSystemAction {
+  title "Show the real ISO run as a system in action"
+  verify $ python3 verify_action.py
+  brief """
+    Outcome: publish a separate system-in-action visualization from retained e-den ISO evidence with Claude Fable. Acceptance: interactive session traces, commands and boot milestones verified from original data on desktop and mobile, no private content. Scope Singularity website and tests.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Published https://bboxy450.lol/live/action/ using the retained run and Claude Fable design review. No new ISO build.
+
+    ```json
+    {
+      "op_id": "01MB51Q180JVN3732CAM3K2XS9",
+      "commit": "db1aec63432bf25b92f26fc2264b2432136a75c4",
+      "report": "[[reports/2026-12-30-iso-system-action.den]]",
+      "verify_result": {
+        "command": "python3 verify_action.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Inspect the ISO run one event at a time",
+            "reference": "site/live/action and site/verify_action.py. Original events.jsonl matched all 66 event times, sequences and types. sh site/build.sh and python3 verify_action.py local and --live exit 0, 1360/390/320, three profiles, commands, Python, BIOS and UEFI captures. Reused sanitized public data without copying raw logs."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB51Q6RVN0VJ5QJBBSKCYSCZ\"}"
+    created = json"\"2026-12-31T03:10:08.155Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB51720TKP7F4F0AYQJD7BD5\""
+    number = json"1794292861629699"
+    report = json"{\"commit\":\"db1aec63432bf25b92f26fc2264b2432136a75c4\",\"op_id\":\"01MB51Q180JVN3732CAM3K2XS9\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-iso-system-action.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Published https://bboxy450.lol/live/action/ using the retained run and Claude Fable design review. No new ISO build.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T03:18:57.678Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 verify_action.py\",\"evidence\":[{\"criterion\":\"Inspect the ISO run one event at a time\",\"reference\":\"site/live/action and site/verify_action.py. Original events.jsonl matched all 66 event times, sequences and types. sh site/build.sh and python3 verify_action.py local and --live exit 0, 1360/390/320, three profiles, commands, Python, BIOS and UEFI captures. Reused sanitized public data without copying raw logs.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:2ffbd66a21220a4fdb5ff76036b5e85184222748f752cc7fb470a6be51b66375\",\"frontmatter_digest\":\"sha256:8b1a0388a68d74323e20849db6d3e2bb67d38d49490e6f7b737ed05c5320fad6\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"jC+iUE22aBC1P4j3L5pD25ahlbjtF1knbpG+Nf63EbbQFbxL10DMIX+h42s+bg3Rx1lkbUi1Wzdv5jmxc9OuAw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14132\",\"event\":{\"id\":\"01MB51Q7ZW968963A5ZA8E0SN5\",\"sequence\":14132,\"hash\":\"a4622ebf0940b2ea500917b7336578a76f76ac85a614a5aac5d41acd1937839a\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

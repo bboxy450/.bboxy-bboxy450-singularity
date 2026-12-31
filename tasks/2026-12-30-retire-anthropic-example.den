@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-retire-anthropic-example`
+
+task RetireAnthropicExample {
+  title "Remove the Anthropic.den example from the Den site"
+  verify $ make den-paper
+  brief """
+    Outcome: remove the primitive Anthropic.den example and references from the Den website. Acceptance: build succeeds, sample unavailable on production and remaining graph examples work. Preserve profile functionality and historical releases.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Removed the ping example and its links from Den and Singularity. Existing releases unchanged.
+
+    ```json
+    {
+      "op_id": "01MB51NW4ENFE09G604BPPSYRE",
+      "commit": "b011da7c4e2311d7b2ba201b0c25fe738aaa49a9",
+      "report": "[[reports/2026-12-30-retire-anthropic-example.den]]",
+      "verify_result": {
+        "command": "make den-paper",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Retire Anthropic.den",
+            "reference": "make den-paper exit 0. Public /Anthropic.den HTTP 404. Standalone 8f97e5a8e1a95628ff83c193075dfa84907fde61 profile_test.py exit 0 using a mock direct provider and ACP."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB51P1PD040HZCVNTPYCBXY9\"}"
+    created = json"\"2026-12-31T03:08:23.285Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB513VBWGZPXK8DEF4B9KMEK\""
+    number = json"1794292861629697"
+    report = json"{\"commit\":\"b011da7c4e2311d7b2ba201b0c25fe738aaa49a9\",\"op_id\":\"01MB51NW4ENFE09G604BPPSYRE\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-retire-anthropic-example.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Removed the ping example and its links from Den and Singularity. Existing releases unchanged.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T03:18:19.732Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make den-paper\",\"evidence\":[{\"criterion\":\"Retire Anthropic.den\",\"reference\":\"make den-paper exit 0. Public /Anthropic.den HTTP 404. Standalone 8f97e5a8e1a95628ff83c193075dfa84907fde61 profile_test.py exit 0 using a mock direct provider and ACP.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:6992fe0150b0c1d528fd517ace453c92f413331c4857acc46dbba9121bde9457\",\"frontmatter_digest\":\"sha256:a9e8a3991697f580d5d2e1580478f5ed053baea4cb20d8213df6605fce46bf64\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"/tkpNLTdAlcItADEf7ulhaV33/M70KWbDuQ15lohm3/OSu+q2YaUB0Ky0QDciSo6zS4r+I8q62/8KEW7KaqaBg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14108\",\"event\":{\"id\":\"01MB51P2Y09DNWG4RKJNJ6YEE1\",\"sequence\":14108,\"hash\":\"72690bc0f8f7243ef08c814bbdc9a1db0415cb987e3f0501bf6d0d799a14e281\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
