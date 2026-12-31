@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-singularity-isos`
+
+task SingularityIsos {
+  title "Release the verified Singularity Live ISO"
+  verify $ shasum -a 256 -c Singularity.iso.sha256
+  brief """
+    Outcome: create bboxy450/singularity-isos public repository and release tested image there. Acceptance: signed release tag, signed checksum, remote verification. Only public image and documentation, no raw logs or private files.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    https://github.com/bboxy450/singularity-isos/releases/tag/v2026.12.30 published with signed checksum, bootable ISO and Den graph.
+
+    ```json
+    {
+      "op_id": "01MB4Q5N5C4193EEQ8DXKR1J2Y",
+      "commit": null,
+      "report": "[[reports/2026-12-30-singularity-isos.den]]",
+      "verify_result": {
+        "command": "shasum -a 256 -c Singularity.iso.sha256",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Singularity Live public ISO",
+            "reference": "https://github.com/bboxy450/singularity-isos/commit/260e403cffa6d83d7e23dbe9735b46ed136a1653 verified signed on main. Fresh download via curl and shasum -a 256 matched bb057cf0c740bc6a7a8586a59e99664a49d1e788c396c3bf93b017d7b6fcdfff. shasum -a 256 -c Singularity.iso.sha256 and gpg --verify exit 0. A first shell comparison could not parse process substitution, replaced with stre"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4Q5TYKSPCG1TM8FDQZ1JG8\"}"
+    created = json"\"2026-12-31T00:07:25.501Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4PRFT5VJV9QXSZY1RVSQ52\""
+    number = json"1794292861629684"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4Q5N5C4193EEQ8DXKR1J2Y\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-singularity-isos.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"https://github.com/bboxy450/singularity-isos/releases/tag/v2026.12.30 published with signed checksum, bootable ISO and Den graph.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T00:14:42.752Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"shasum -a 256 -c Singularity.iso.sha256\",\"evidence\":[{\"criterion\":\"Singularity Live public ISO\",\"reference\":\"https://github.com/bboxy450/singularity-isos/commit/260e403cffa6d83d7e23dbe9735b46ed136a1653 verified signed on main. Fresh download via curl and shasum -a 256 matched bb057cf0c740bc6a7a8586a59e99664a49d1e788c396c3bf93b017d7b6fcdfff. shasum -a 256 -c Singularity.iso.sha256 and gpg --verify exit 0. A first shell comparison could not parse process substitution, replaced with stre\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:482c643f2b4d679b8271cd7d566e80d8c207da6480e324acda782ded184216ae\",\"frontmatter_digest\":\"sha256:197f123e8c5ef3e2a1a07fc64cb9f989ea9ba93f2a778f499621264b4142b2dc\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"EmgxMBNTjgszBXJfM4yVXjfMXnOLiczZ2mG7AZ4cG64853nGd516eznmo0qmDL6WvICDDBqQ3PQpXAXHmVGQAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14027\",\"event\":{\"id\":\"01MB4Q5W5EMZWGWFZG8S5XBX70\",\"sequence\":14027,\"hash\":\"ca632b5ec78ce1116d94c7ad4a3c5ef78b447f88bdf788c854905eb86fdc3e4f\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

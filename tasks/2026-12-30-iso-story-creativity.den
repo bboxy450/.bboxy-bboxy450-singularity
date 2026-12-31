@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-iso-story-creativity`
+
+task IsoStoryCreativity {
+  title "Shape the bootable ISO trace in the Singularity site style"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Outcome: deliver one concrete vibrant technical visual treatment of the e-den ISO run, desktop and mobile. Read site/index.html, site/site.css, site/site.js and lab/live and read only the final run evidence at /Users/feral/mydev/eden-iso-01MB4J84/target/live/{events.jsonl,live-desktop.log,live-image.log,live-boot.log}. Author a small HTML/CSS sketch in your local report, naming the layout, copy and interactions to reveal Python and commands, staying true to observed evidence. Report promptly. No product edits, external actions, publishing, secrets or raw logs in report. Own isolated checkout, 30 MiB extra disk. Verify git rev-parse HEAD. Simplicity first, use existing primitives and name what to remove.
+
+    ## Report from seat:01MB4PRHGM7JX7H9K7K6NTE2G5
+
+    Delivered one treatment, 'One stick, three steps': three step cards under a true-scale time strip (15.0 s, 6.2 s, 90.7 s), with one four-way control that peels every card to den, python, command or observed, ending on the frame, the SHA-256 and `make live-iso`. Desktop is three columns; mobile is one column with a sticky 8 px strip and the control as a bottom bar. CSS only, no script, no new tokens; rendered at 1280 and 390 wide. No product edits, no commit, worktree clean. Two things to know before building: live-desktop.log has no wayland-client line, so the Desktop check is not witnessed in the files I was allowed to read; and events.jsonl profile_changed.model carries the builder's PATH and home directory, so it must never be rendered.
+
+    ```json
+    {
+      "op_id": "01MB4PZVJP102QR0AY7A4Y9XS1",
+      "commit": null,
+      "report": "[[reports/2026-12-30-iso-story-creativity.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "HEAD unchanged, worktree clean",
+            "reference": "e4f64dfeea740ca4c3db16012dcd0679a4920363"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB4PRHGM7JX7H9K7K6NTE2G5\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4Q3DG4QDMHB34JMMZ69HNP\"}"
+    created = json"\"2026-12-31T00:07:18.932Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4PR9M9KAW8B9QN217ANEYH\""
+    number = json"1794292861629683"
+    report = json"{\"commit\":null,\"op_id\":\"01MB4PZVJP102QR0AY7A4Y9XS1\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-30-iso-story-creativity.den]]\",\"reported_by\":\"seat:01MB4PRHGM7JX7H9K7K6NTE2G5\",\"summary\":\"Delivered one treatment, 'One stick, three steps': three step cards under a true-scale time strip (15.0 s, 6.2 s, 90.7 s), with one four-way control that peels every card to den, python, command or observed, ending on the frame, the SHA-256 and `make live-iso`. Desktop is three columns; mobile is one column with a sticky 8 px strip and the control as a bottom bar. CSS only, no script, no new tokens; rendered at 1280 and 390 wide. No product edits, no commit, worktree clean. Two things to know before building: live-desktop.log has no wayland-client line, so the Desktop check is not witnessed in the files I was allowed to read; and events.jsonl profile_changed.model carries the builder's PATH and home directory, so it must never be rendered.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T00:13:23.485Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"HEAD unchanged, worktree clean\",\"reference\":\"e4f64dfeea740ca4c3db16012dcd0679a4920363\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:e86a3848b61377bdc491efd78d53d5cff3a88e0542f283ba186b39e682e539b2\",\"frontmatter_digest\":\"sha256:a6cc44e8adfe8bc7b0f72ce335ac0d9421234f61142d398e9e425ee940e68d54\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"41NmPbADfmIpaQ0HAwKfsl4voWcyNrTZVHwc54t4OuNv6nARWcIXWrAypqxFjp/b9Bk073D/4m8Ll0GUxzJwCA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14019\",\"event\":{\"id\":\"01MB4Q3ESEF2DATK7ZS2DW0GNE\",\"sequence\":14019,\"hash\":\"a43e97bbdf5b59a7b113d25acd0a533d33a047862311a9e7d88a8f9e55196ddd\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
