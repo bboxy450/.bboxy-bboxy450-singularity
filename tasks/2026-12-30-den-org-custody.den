@@ -1,0 +1,46 @@
+module tasks.`2026-12-30-den-org-custody`
+
+task DenOrgCustody {
+  title "Den teams · custody"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: EXECUTOR. Trace existing Singularity role, seat and character/personality selection from Rust. Report actual fields, precedence, authority and one isolation test with path:line evidence. Only read own checkout crates and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/src. 15 MiB, no edits or builds. Acceptance: concise design with falsifier in report. Verify git rev-parse HEAD. Report promptly.
+
+    ## Report from seat:01MB590X6YMT890W684M6A3YP0
+
+    Explicit seat role precedes the harness default (crates/bbt-mux/src/logic/role_catalog.rs:119–141). No separate personality selector found. Added a static trace and proposed two-seat isolation test in the report. No code added or removed. git rev-parse HEAD exited 0 at db1aec63432bf25b92f26fc2264b2432136a75c4.
+
+    ```json
+    {
+      "op_id": "01MB5953MXAPQJ1X91YZBTR42W",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-org-custody.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB590X6YMT890W684M6A3YP0\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB596YEEN0KW0C34GSNZM63F\"}"
+    created = json"\"2026-12-31T05:26:28.136Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB590P6SY9J1EKEMNGB7X8TG\""
+    number = json"1794292861629712"
+    report = json"{\"commit\":null,\"op_id\":\"01MB5953MXAPQJ1X91YZBTR42W\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"executor\"},\"report\":\"[[reports/2026-12-30-den-org-custody.den]]\",\"reported_by\":\"seat:01MB590X6YMT890W684M6A3YP0\",\"summary\":\"Explicit seat role precedes the harness default (crates/bbt-mux/src/logic/role_catalog.rs:119–141). No separate personality selector found. Added a static trace and proposed two-seat isolation test in the report. No code added or removed. git rev-parse HEAD exited 0 at db1aec63432bf25b92f26fc2264b2432136a75c4.\",\"verify_revision\":0}"
+    role = json"\"executor\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:29:53.836Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:f716e3e51b3a333df281309677394f6d465a9a16314bafbb81596b125e4aab2d\",\"frontmatter_digest\":\"sha256:acf8554b531e2938269f73aa5eebb43f6b10893e6461c7bc77c1c64985a58a89\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"xR/xoAfOgJ/QmLzEcZL8wbdQ2FA1WD60NirKgxJsuM7YEjWysjKPJGCFNVJnNKzwRafdUUJVzX3oakXiKf2yCg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14169\",\"event\":{\"id\":\"01MB59702R51TMZRC0C5M57BNR\",\"sequence\":14169,\"hash\":\"4c28360a7228a1911fcaf2774848229e5723a855c5dd923bcd66264315ef728e\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

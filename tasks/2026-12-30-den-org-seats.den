@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-org-seats`
+
+task DenOrgSeats {
+  title "Run teams of named agents from one Den grimoire"
+  verify $ make smoke
+  brief """
+    Outcome: extend standalone Den to compose teams into an org, bind a seat to a role and character, feed Den records to agents. Acceptance: run mixed teams and verify prompt isolation, invalid graph rejection, backwards compatibility. Scope standalone Den grammar, runtime, examples and tests.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Standalone Den c7d520f adds swarm and seat declarations, role, character, profile inheritance and a typed feed using existing step ports. No extra org registry.
+
+    ```json
+    {
+      "op_id": "01MB59B43094YASKAWVDBHEY0R",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-org-seats.den]]",
+      "verify_result": {
+        "command": "make smoke",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Compile named swarms and checked Den feeds",
+            "reference": "https://github.com/bboxy450/bboxy450-den/commit/c7d520ff344793e8236ff334ca17c60c0d3f8f98 make smoke and make test exit 0. Observatory.den two Ash seats, eleven negative graphs, rejected malformed reply and direct fixture to ACP. Yarn/TLC Handoff 4 states 12 edges and broken control safety 5 states 15 edges. cargo nextest run --locked 77/77. Prompt isolation only, no grants."
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB59BA180RATPS1PE8J8B1NJ\"}"
+    created = json"\"2026-12-31T05:25:40.618Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB58Z7KWQCBMK0HNQXDZ7Q39\""
+    number = json"1794292861629710"
+    report = json"{\"commit\":null,\"op_id\":\"01MB59B43094YASKAWVDBHEY0R\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-org-seats.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Standalone Den c7d520f adds swarm and seat declarations, role, character, profile inheritance and a typed feed using existing step ports. No extra org registry.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:32:16.491Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make smoke\",\"evidence\":[{\"criterion\":\"Compile named swarms and checked Den feeds\",\"reference\":\"https://github.com/bboxy450/bboxy450-den/commit/c7d520ff344793e8236ff334ca17c60c0d3f8f98 make smoke and make test exit 0. Observatory.den two Ash seats, eleven negative graphs, rejected malformed reply and direct fixture to ACP. Yarn/TLC Handoff 4 states 12 edges and broken control safety 5 states 15 edges. cargo nextest run --locked 77/77. Prompt isolation only, no grants.\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:4e1349d7ca226e79b9b7e33a0450da4be966188ccf492d2d9a14c385feb61569\",\"frontmatter_digest\":\"sha256:5fe3d402fa19e5940becbf0fc315daa5061b79ea0b195051829e2c9915a301bd\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"0a64Ivu+vf8kN4kFyK9KQm52cD0qRqXGJWZsd76QqUpTy3xaqf3YTVEjWmmtf8Ee6Op8ZwhcLAiIzxsjpxDWBA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14181\",\"event\":{\"id\":\"01MB59BBAXAQEKWSW7NWNNVJRB\",\"sequence\":14181,\"hash\":\"506b415ec5d923cc50cfa43147a02eae1ba1f8deaa8690c1add603dbf96d8d6c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

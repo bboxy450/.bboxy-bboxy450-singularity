@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-run-snapshot`
+
+task DenRunSnapshot {
+  title "Save a resolved run graph and replay recorded Den outputs"
+  verify $ make test-replay
+  brief """
+    Outcome: distinguish dynamic input from resolved run graph and support deterministic reuse without repeating effects. Acceptance: snapshot actual inputs and outputs, verify replay without providers, reject changed state and damaged receipts. Scope Electric Den runtime, docs and tests.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Standalone Den saves linked task and output records, parent digests and completion order in compiled.den. Explicit --replay avoids fresh inference and effects.
+
+    ```json
+    {
+      "op_id": "01MB59FNR05QXCQ9HDJS4SJKRY",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-run-snapshot.den]]",
+      "verify_result": {
+        "command": "make test-replay",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Save and replay a resolved run graph",
+            "reference": "https://github.com/bboxy450/bboxy450-den/commit/1ec0af753ce3300f4df41c2ed297a268434a3f20 make test-replay, make test and cargo nextest run --locked exited 0. 77 tests passed. Replay with provider removed identical twice without writes. Changed and missing records refused. Yarn and TLC Snapshot 6 states 24 edges, broken control safety 10 states 40 edges. Local trusted records on"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB59FVJ1JWEXKE1H0FZTWMHK\"}"
+    created = json"\"2026-12-31T05:31:22.838Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB599NNBAYEB27R5XM36XCXZ\""
+    number = json"1794292861629717"
+    report = json"{\"commit\":null,\"op_id\":\"01MB59FNR05QXCQ9HDJS4SJKRY\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-run-snapshot.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Standalone Den saves linked task and output records, parent digests and completion order in compiled.den. Explicit --replay avoids fresh inference and effects.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:34:45.467Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"make test-replay\",\"evidence\":[{\"criterion\":\"Save and replay a resolved run graph\",\"reference\":\"https://github.com/bboxy450/bboxy450-den/commit/1ec0af753ce3300f4df41c2ed297a268434a3f20 make test-replay, make test and cargo nextest run --locked exited 0. 77 tests passed. Replay with provider removed identical twice without writes. Changed and missing records refused. Yarn and TLC Snapshot 6 states 24 edges, broken control safety 10 states 40 edges. Local trusted records on\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:1aa9a41f67880f157d27da14ebffc02e2100a284b96ba6fbc9fd8965638f9074\",\"frontmatter_digest\":\"sha256:0c03f147134b7793c4422d346b20f531b9d6d9559cda7e18bda2925a9ba15041\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"0TSu3MifGIP68TF3EnHfNgvKLLG3F8UIAq0KkCm7zqDJ0pDdFLdKh5GC0UbBlqvYOSLW/giW0/7NvaSp3lDVDg==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14189\",\"event\":{\"id\":\"01MB59FWTC435FVART5DQQYMBF\",\"sequence\":14189,\"hash\":\"b3cd0830f819350778cb0e425372b855371b809f6891014d439dbfb3cddf7296\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

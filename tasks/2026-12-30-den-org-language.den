@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-org-language`
+
+task DenOrgLanguage {
+  title "Den teams · language"
+  verify $ git rev-parse HEAD
+  brief """
+    ROLE: CREATIVITY. Propose one compact idiomatic .den spell for an org of teams feeding further Den to agents, using existing Den syntax. Show the example and say what to delete. Only read own checkout crates and /Users/feral/Library/Application Support/bboxy450-term/run/implementation-workspaces/checkouts/den-release-01MB2BP7/src. 15 MiB, no edits or builds. Acceptance: concise design with falsifier in report. Verify git rev-parse HEAD. Report promptly.
+
+    ## Report from seat:01MB590GPY626VN96X8B2AYAA7
+
+    Proposal: no new word. An org is a grimoire, a team is a step, the step's role is the team lead, and the lead feeds further Den by eden.dispatch of Den tasks; teams trade through needs/gives ports. The example uses only run, needs, gives, check. Delete: any org/team/member/roster kind, the nine advice step fields (prompt, spec, goal, concern, resource, access, cost, constraint, cloud), the workbook alias, the duplicated role list. Four falsifiers are in the report. Not executed: the final spell was never checked. Scope breach to know: a den.check probe ran cargo in my checkout and left a 117 MB target folder against the no-build and 15 MiB lines; I removed it and the scratch file. Worktree clean at db1aec634, no commits.
+
+    ```json
+    {
+      "op_id": "01MB59620K4ZFJNS4P30A66YF2",
+      "commit": null,
+      "report": "[[reports/2026-12-30-den-org-language.den]]",
+      "verify_result": {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "concise design with falsifier in report",
+            "reference": "reports/2026-12-30-den-org-language.den"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB590GPY626VN96X8B2AYAA7\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB596RJJWSBF2JAGPKCF0W39\"}"
+    created = json"\"2026-12-31T05:26:15.554Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB5909M6YFDAAKDTPVVJNAN3\""
+    number = json"1794292861629711"
+    report = json"{\"commit\":null,\"op_id\":\"01MB59620K4ZFJNS4P30A66YF2\",\"produced_by\":{\"class\":\"worker\",\"harness\":\"bboxy450-harness\",\"role\":\"creativity\"},\"report\":\"[[reports/2026-12-30-den-org-language.den]]\",\"reported_by\":\"seat:01MB590GPY626VN96X8B2AYAA7\",\"summary\":\"Proposal: no new word. An org is a grimoire, a team is a step, the step's role is the team lead, and the lead feeds further Den by eden.dispatch of Den tasks; teams trade through needs/gives ports. The example uses only run, needs, gives, check. Delete: any org/team/member/roster kind, the nine advice step fields (prompt, spec, goal, concern, resource, access, cost, constraint, cloud), the workbook alias, the duplicated role list. Four falsifiers are in the report. Not executed: the final spell was never checked. Scope breach to know: a den.check probe ran cargo in my checkout and left a 117 MB target folder against the no-build and 15 MiB lines; I removed it and the scratch file. Worktree clean at db1aec634, no commits.\",\"verify_revision\":0}"
+    role = json"\"creativity\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T05:29:47.882Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"git rev-parse HEAD\",\"evidence\":[{\"criterion\":\"concise design with falsifier in report\",\"reference\":\"reports/2026-12-30-den-org-language.den\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:03d7b9f737d90387546b43059277898660394085626319a2ebf6c28283e58bfd\",\"frontmatter_digest\":\"sha256:92283698363a69f154a0eae34f237f3d907fc01faa278f0a63228aef9f78ee31\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"dIii/5q8KkwtYtlQltHGhhs/tmxaAbHlmLOIffpJcD5XJdROAZOoHNVpqZBmiFaTN1zzy9YsAsGu2krz35AoDA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14165\",\"event\":{\"id\":\"01MB596T7ZKKDE8KTKDDEDNKA8\",\"sequence\":14165,\"hash\":\"fd614b799a79174c36369153fcbe96aace70d0aad7d9c80101d96fc30c47e07c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
