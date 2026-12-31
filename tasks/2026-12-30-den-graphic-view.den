@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-den-graphic-view`
+
+task DenGraphicView {
+  title "Open Den files as interactive diagrams on the website"
+  verify $ python3 verify_den_view.py
+  brief """
+    Outcome: click Den files on the public sites to explore an interactive graph with source and download. Acceptance: check file links, rendered relationships and keyboard access on desktop and mobile, deploy and verify. Scope website files only.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    Clickable Den records now open interactive diagrams with node details, links, source and download on Den and Singularity Live.
+
+    ```json
+    {
+      "op_id": "01MB4TN40VXK731VXKE7B5NTXA",
+      "commit": "cd0f9d62271eadf7420791fd2aef695a99d71796",
+      "report": "[[reports/2026-12-30-den-graphic-view.den]]",
+      "verify_result": {
+        "command": "python3 verify_den_view.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Den file viewer",
+            "reference": "docs/den/verify_den_view.py via uv with Playwright, local and --live, Chrome and WebKit exit 0 at 1322x1018 2x, 1024x640 1x, 390x780 2x, 320x620 1.5x. make den-paper, sh site/build.sh, git diff --cached --check, signed push, Wrangler deploy and remote byte comparisons exit 0. Clean worktree. docs/den/public/den-view.js shared through site/build.sh. Updated home and paper templa"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4TN9PT9YZ5GWDE8CR2XMVF\"}"
+    created = json"\"2026-12-31T01:08:11.678Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4T7RRNW163DJ3B8CVR7DXJ\""
+    number = json"1794292861629692"
+    report = json"{\"commit\":\"cd0f9d62271eadf7420791fd2aef695a99d71796\",\"op_id\":\"01MB4TN40VXK731VXKE7B5NTXA\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-den-graphic-view.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"Clickable Den records now open interactive diagrams with node details, links, source and download on Den and Singularity Live.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T01:15:35.215Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 verify_den_view.py\",\"evidence\":[{\"criterion\":\"Den file viewer\",\"reference\":\"docs/den/verify_den_view.py via uv with Playwright, local and --live, Chrome and WebKit exit 0 at 1322x1018 2x, 1024x640 1x, 390x780 2x, 320x620 1.5x. make den-paper, sh site/build.sh, git diff --cached --check, signed push, Wrangler deploy and remote byte comparisons exit 0. Clean worktree. docs/den/public/den-view.js shared through site/build.sh. Updated home and paper templa\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:09931eae62ec6221be9ac66556dd94e1dd2f4c8601c40717a7b64756af6ccb07\",\"frontmatter_digest\":\"sha256:a720bb855c7e62a06a338cb4f729a7e1378458b51a0ce2ee4bc4bd556006e9ad\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"By+45hkgsGqzDqi31SJ+fVn53ilojm0gKdfB8dgErM719VaClCTDCtiMTVgvKnxC5mBIpWhf0II1VyqJjbyrDw==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14062\",\"event\":{\"id\":\"01MB4TNB10Q6CJZ80FRF61SFYN\",\"sequence\":14062,\"hash\":\"b04c00ff63d3f6e6c46d0a4b7ef6388942869a3191a87fca79a450e64b4f84bf\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

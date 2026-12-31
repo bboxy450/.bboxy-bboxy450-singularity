@@ -1,0 +1,51 @@
+module tasks.`2026-12-30-atlas-viewport`
+
+task AtlasViewport {
+  title "Fit the Singularity atlas to smaller and Retina viewports"
+  verify $ python3 verify_den_view.py
+  brief """
+    Outcome: center Singularity and keep its controls reachable at different viewport sizes and pixel ratios. Acceptance: atlas CSS box matches viewport, search, reset and zoom work after resize. Scope atlas HTML, public site and regression test.
+
+    ## Report from seat:01MB47KP1NEN0X595SZBDK9A7S
+
+    https://den.bboxy450.lol/architecture/ now fits high-density and narrow windows and keeps search and zoom usable.
+
+    ```json
+    {
+      "op_id": "01MB4TMT1G7ZY6HEHSWA6FQ22P",
+      "commit": "cd0f9d62271eadf7420791fd2aef695a99d71796",
+      "report": "[[reports/2026-12-30-atlas-viewport.den]]",
+      "verify_result": {
+        "command": "python3 verify_den_view.py",
+        "exit_code": 0,
+        "evidence": [
+          {
+            "criterion": "Singularity atlas viewport",
+            "reference": "docs/den/verify_den_view.py via uv with Playwright, local and --live, Chrome and WebKit exit 0 at 1322x1018 2x, 1024x640 1x, 390x780 2x, 320x620 1.5x. make den-paper, sh site/build.sh, git diff --cached --check, signed push, Wrangler deploy and remote byte comparisons exit 0. Clean worktree. Pre-fix probe exited 1 with 2644x2036 CSS for 1322x1018. crates/bboxy450-den/atlas.html"
+          }
+        ]
+      }
+    }
+    ```
+    """
+
+  managed {
+    assignee = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"7Cme3AawOgKdcCJ3p3mfNxSR6kDD6cUs8gAjNzAd4UY=\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\"}"
+    closed = json"{\"by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"op_id\":\"01MB4TMZJB36D57HXMXB2K9EVB\"}"
+    created = json"\"2026-12-31T01:09:56.173Z\""
+    created_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    delegated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    id = json"\"01MB4TAYSRPT67Q66JG6E1N23Q\""
+    number = json"1794292861629693"
+    report = json"{\"commit\":\"cd0f9d62271eadf7420791fd2aef695a99d71796\",\"op_id\":\"01MB4TMT1G7ZY6HEHSWA6FQ22P\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2026-12-30-atlas-viewport.den]]\",\"reported_by\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"summary\":\"https://den.bboxy450.lol/architecture/ now fits high-density and narrow windows and keeps search and zoom usable.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01MB1HZGPBHGZZ24FCD3NW0JH2\""
+    updated = json"\"2026-12-31T01:15:24.884Z\""
+    updated_by = json"\"seat:01MB47KP1NEN0X595SZBDK9A7S\""
+    verify_result = json"{\"command\":\"python3 verify_den_view.py\",\"evidence\":[{\"criterion\":\"Singularity atlas viewport\",\"reference\":\"docs/den/verify_den_view.py via uv with Playwright, local and --live, Chrome and WebKit exit 0 at 1322x1018 2x, 1024x640 1x, 390x780 2x, 320x620 1.5x. make den-paper, sh site/build.sh, git diff --cached --check, signed push, Wrangler deploy and remote byte comparisons exit 0. Clean worktree. Pre-fix probe exited 1 with 2644x2036 CSS for 1322x1018. crates/bboxy450-den/atlas.html\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:b52099de96afb19569f4b94900d7854f18be4b312e990cf91c2d08db16ab3263\",\"frontmatter_digest\":\"sha256:e945c624045c30d573ebd9d9617d583ac77871e558e89257e403fae3f061f9a8\",\"signer\":\"seat:01MB47KP1NEN0X595SZBDK9A7S\",\"sig\":\"uldSfv+egX3Ey0OzFHERiAyONWGoOMzFtDtKxXeSMKNg3Qik7iBCjJBEnOSsF47klilZ2ktAOoIsKBXtFzFNAA==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14054\",\"event\":{\"id\":\"01MB4TN0XXMH5P5W3C53BG9YV2\",\"sequence\":14054,\"hash\":\"60d5c09bf07265e3b1c383d6b7d3b9a8c6c607e0365516d45d0d4cec0b878b39\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
