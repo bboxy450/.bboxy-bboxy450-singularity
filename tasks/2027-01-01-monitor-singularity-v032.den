@@ -1,0 +1,54 @@
+module tasks.MonitorRelease
+task MonitorRelease {
+ title "Monitor signed Singularity v0.3.32 release CI"
+ link "tasks/2026-12-31-singularity-v032-tag.den"
+ verify $ gh run view 53058559888 -R bboxy450/bboxy450-singularity-release-worker --json status,conclusion,attempt,jobs
+ brief """
+   Monitor GitHub release worker run 53058559888 through completion. Check the actual tag, local CI stage and final release assets or report failing check. Read only. No dispatch, rebuild or cancellation.
+   Confirmed release checkout at 424e4ec04485fbff943d1790d07839622311acbc. GitHub release worker attempt 1 running on singularity-mac-mini. Local ci-local.log reached formal C1FinalPublicAdmission, 32640 states and 223552 edges matched. Website job complete separately. Monitor execution 01MB7A5JYDMZXJT04EJRQVVS6G checks every 75 seconds and wakes on terminal result or sustained connection failure.
+   00:55 UTC. GitHub still in progress. CI receipt 1138 models, 48 crates, native/TLC parity held. Earlier batches 3180, 9 and 53 passed. Nextest 965-test batch running, two formal_nonvacuity processes active. df reported 1.8 GiB free, disk pressure risk. No intervention.
+   GitHub run 53058559888 attempt 1 failed 2027-01-01 01:20:45 UTC. The monitoring query exited 0 and returned conclusion failure. The release checkout was 424e4ec04485fbff943d1790d07839622311acbc. Native/TLC parity held on 1138 models and completed Nextest batches reported 4250 passes. Source target/ci-local.log:4701 LLVM reported No space left on device. Lines 4707–4723 Nextest could not list bboxy450-term::it (exit 70, permission denied), test-rich-gui-handoff error 104. ls -leO@ and file showed a 2320-byte non-executable data file, mode 0644. df -h showed 369 MiB free after failure. gh release view singularity-v0.3.32 -R bboxy450/releases exited 1 release not found. No retry or cleanup performed. Free space on the Mac mini and rebuild the incomplete output before retrying the same signed tag.
+
+   ## Report from seat:01MB6NJ2K249DN5RN5Y392JFP1
+
+   Monitoring complete. Release failed on disk exhaustion. No v0.3.32 binary published.
+
+   ```json
+   {
+     "op_id": "01MB7DDDFTSPG7GRSZ3H15D6JA",
+     "commit": null,
+     "report": "[[reports/2027-01-01-monitor-singularity-v032.den]]",
+     "verify_result": {
+       "command": "gh run view 53058559888 -R bboxy450/bboxy450-singularity-release-worker --json status,conclusion,attempt,jobs",
+       "exit_code": 0,
+       "evidence": [
+         {
+           "criterion": "Terminal CI outcome",
+           "reference": "https://github.com/bboxy450/bboxy450-singularity-release-worker/actions/runs/53058559888/job/164297645138"
+         }
+       ]
+     }
+   }
+   ```
+   """
+
+  managed {
+    assignee = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"1\",\"public_key\":\"a/k27vZTlp5dXYn6bLjJ+C6/MLCGfgJ1gS3DO/OzGt8=\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\"}"
+    closed = json"{\"by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"op_id\":\"01MB7DDGY7C7BYWZQFG91QJEGT\"}"
+    created = json"\"2027-01-01T00:24:51.433Z\""
+    created_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    delegated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    id = json"\"01MB7A548SR45DK3RP97M9BR5N\""
+    number = json"1794292861629867"
+    report = json"{\"commit\":null,\"op_id\":\"01MB7DDDFTSPG7GRSZ3H15D6JA\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"oracle\"},\"report\":\"[[reports/2027-01-01-monitor-singularity-v032.den]]\",\"reported_by\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"summary\":\"Monitoring complete. Release failed on disk exhaustion. No v0.3.32 binary published.\",\"verify_revision\":0}"
+    role = json"\"oracle\""
+    status = Done
+    swarm = json"\"01M7P04CW1T6KY8CMSS6DQM12Q\""
+    updated = json"\"2027-01-01T01:21:52.198Z\""
+    updated_by = json"\"seat:01MB6NJ2K249DN5RN5Y392JFP1\""
+    verify_result = json"{\"command\":\"gh run view 53058559888 -R bboxy450/bboxy450-singularity-release-worker --json status,conclusion,attempt,jobs\",\"evidence\":[{\"criterion\":\"Terminal CI outcome\",\"reference\":\"https://github.com/bboxy450/bboxy450-singularity-release-worker/actions/runs/53058559888/job/164297645138\"}],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8549dc207c8e5c9d871fad7dde646191193bb99f2fbc9adffcfe26a5dbd9191e\",\"frontmatter_digest\":\"sha256:2cdacfc2682547c53ff82ae0566dda377ccd8d5393fc2930a4b41c9de720443f\",\"signer\":\"seat:01MB6NJ2K249DN5RN5Y392JFP1\",\"sig\":\"iMatVV3psybQWANUosvPf+DU6Rb103PVO5mNvunTFPHQByaU0YDPa9QDOlVF11IaMlXIbm4mfApPQrZvPaC0BQ==\",\"log\":\"bboxy://activity/index-93ad8c65834c983167272adcebd708d5016d7d1135673e1090720e78289f698a/14965\",\"event\":{\"id\":\"01MB7DDJ62J9M0YM09M2QYF8AK\",\"sequence\":14965,\"hash\":\"cf56eecfef1390f937dd08bb4fd8de17390399cd46efb809cd5bc4ef7c2a11c0\"}}"
+    body_tail = json"\"\\n\""
+  }
+}
